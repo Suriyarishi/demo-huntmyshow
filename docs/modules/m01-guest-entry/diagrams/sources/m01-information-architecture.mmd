@@ -8,9 +8,10 @@ flowchart TD
     Guest -->|"Explore as Guest"| Loc["/location-permission (C03-A)\nUse Location | Choose Manually"]
     Loc -->|"Allow / Denied / Skip"| City["/select-city (C03-B/C/D)\nSearch · Popular · Review Confirm/Change"]
     City -->|"Confirmed / Selected"| Home
-    Home -.->|"Change City"| City
+    Home -.->|"Change City (Cancel Keeps Old)"| City
 
     Guest -.->|"Optional Sign In"| Login["/login (C02-A)\n+91 Mobile Entry (Mock)"]
     Home -.->|"Optional / Protected Gate"| Login
     Login --> OTP["/verify-otp (C02-B)\n6-Digit OTP · 30s Timer"]
-    OTP -->|"Verified (Recheck Hold if Checkout)"| Home
+    OTP -->|"Verified + City Saved"| Home
+    OTP -->|"Verified + No City"| Loc

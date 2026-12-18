@@ -33,9 +33,9 @@ flowchart TD
     OTP -->|"Dispatch ack / rate-limit error"| P14
     P14 -->|"30s mock timer & masked phone status"| Cust
 
-    Cust -->|"Submitted 6-digit OTP / cancel"| P15
+    Cust -->|"Submitted 6-digit OTP / change # / cancel"| P15
     P15 -->|"OTP verify request (mock)"| OTP
     OTP -->|"Auth token / invalid or expired"| P15
     P15 -->|"Write userId, guestFlag=false, token"| D1
-    P15 -->|"Auth status (success / error / cancel)"| Cust
+    P15 -->|"Auth status (success / no-challenge / cancel)"| Cust
     P15 -->|"Return token or cancel + hold-recheck signal"| P5Caller
