@@ -27,13 +27,8 @@ export const GuestEntryScreen: React.FC<Props> = ({ forcedState, staticMode = fa
   };
 
   return (
-    <ScreenFrame
-      frameId="HMS-Cust/C01-GuestEntry"
-      dataState={state}
-      ambient={isOffline ? 'none' : 'emerald'}
-      staticMode={staticMode}
-    >
-      <div className="flex flex-1 flex-col gap-4 px-5 pt-2">
+    <ScreenFrame frameId="HMS-Cust/C01-GuestEntry" dataState={state} ambient={isOffline ? 'none' : 'emerald'} staticMode={staticMode}>
+      <div className="flex flex-1 flex-col gap-4 px-5 pt-3">
         <header className="flex h-11 items-center gap-2.5">
           <img
             src="/assets/graphics/m01-guest-entry/hms-brand-mark.svg"
@@ -41,8 +36,8 @@ export const GuestEntryScreen: React.FC<Props> = ({ forcedState, staticMode = fa
             width={32}
             height={32}
           />
-          <span className="font-display text-[20px] font-extrabold tracking-[-0.025em] text-[#090A0F]">
-            Hunt<span className="text-[#027A30]">My</span>Show
+          <span className="font-display text-[20px] font-extrabold tracking-[-0.025em] text-[#F8FAFC]">
+            Hunt<span className="text-[#04BB49]">My</span>Show
           </span>
         </header>
 
@@ -53,20 +48,20 @@ export const GuestEntryScreen: React.FC<Props> = ({ forcedState, staticMode = fa
             </InlineAlert>
           )}
 
-          <div className="mt-4 flex w-full items-center justify-center rounded-[20px] border border-[#E2E8F0] bg-[#F4F6F9] px-3 py-5">
+          <div className="mt-4 flex w-full items-center justify-center">
             <div className="aspect-[16/9] w-full">
               <img src="/assets/graphics/m01-guest-entry/city-skyline-3d.svg" alt="" className="h-full w-full object-contain" />
             </div>
           </div>
 
           <div className="flex flex-col gap-3">
-            <span className="font-mono-tabular inline-flex w-fit items-center rounded-full border border-[#04BB49]/50 bg-[#E8F8EE] px-2.5 py-1 text-[11px] font-semibold leading-none text-[#027A30]">
+            <span className="font-mono-tabular inline-flex w-fit items-center rounded-full border border-[#04BB49]/40 bg-[#04BB49]/14 px-2.5 py-1 text-[11px] font-semibold leading-none text-[#6EE79B]">
               Guest-First Browsing
             </span>
-            <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#090A0F]">
+            <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#F8FAFC] sm:text-[28px] sm:leading-[34px]">
               Movies, concerts &amp; experiences
             </h1>
-            <p className="m-0 text-[14px] leading-[21px] text-[#475569]">
+            <p className="m-0 text-[14px] leading-[21px] text-[#94A3B8]">
               {isOffline
                 ? 'Sign-in requires connectivity. Guest city browsing stays available.'
                 : "Browse everything freely. Sign in only when you're ready to pay."}
@@ -80,7 +75,7 @@ export const GuestEntryScreen: React.FC<Props> = ({ forcedState, staticMode = fa
         <BtnSecondary disabled={isOffline} onClick={handleSignIn}>
           {isOffline ? 'Sign In (Offline)' : 'Sign In (Optional)'}
         </BtnSecondary>
-        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#64748B]">
+        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#94A3B8]/85">
           Demo preview · Illustrative mock data
         </p>
       </footer>

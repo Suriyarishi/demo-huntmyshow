@@ -2,28 +2,10 @@
 
 **Target Pipeline:** Google Antigravity → HTML-to-Design Pro → Figma Auto-Layout Components  
 **Active Scope:** **Customer App Only (`C01–C34`)** — Future Admin (`S01–S10`, `V01–V06`) and Venue Scanner (`V07`) references are quarantined in **Section 5**. Unapproved enhancement ideas are quarantined in **Section 6**.  
-**Aesthetic Direction:** **Always White / Light Mode + Android Mobile Frame** *(User-Confirmed Override, 18 Dec 2026 — supersedes provisional dark canvas for Customer App prototype & review views; `#04BB49` primary retained)*  
+**Aesthetic Direction:** **Nocturnal Cinema Dark Mode (`#090A0F` canvas, `#04BB49` primary) + Android Mobile Frame** *(Restored per user request on 18 Dec 2026: `"change to before theme mode"`; Android phone hardware bezel, centered punch-hole status bar, and bottom gesture bar retained.)*  
 **Blocker Note (`B1` Resolved):** `HuntMyShow_Customer_App_Flow_Skill.md` (V1.3, 18 Dec 2026) has been verified and reconciled against `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx`. See `docs/requirements/requirement-traceability-matrix.md` §1 for the 4-bucket governance legend (`Company-Confirmed V2.0`, `User-Confirmed`, `Design Recommendations`, `Pending Approvals`).
 
-### Active Light-Mode Token Override (`src/design-system/tokens.css`, User-Confirmed 18 Dec 2026)
-
-| Token Name | Hex / Value | Usage | Calculated Contrast |
-| :--- | :--- | :--- | :--- |
-| `--bg-canvas` | `#FFFFFF` | Primary Customer App white canvas (`color-scheme: light`) | Base |
-| `--bg-surface` | `#F4F6F9` | Cards, inputs, hero artwork panels | Subtle elevation |
-| `--bg-elevated` | `#E9EEF5` | Active chips/surfaces | Subtle elevation |
-| `--bg-desk` | `#EEF1F5` | Desktop studio backdrop behind Android bezel | Review stage |
-| `--brand-primary` | `#04BB49` | Primary CTAs, active dots/borders (`#090A0F` dark ink mandatory!) | `7.73:1` w/ `#090A0F` |
-| `--brand-primary-text` | `#027A30` | **Mandatory** accessible emerald text/link ink on white & `#E8F8EE` mint tint (raw `#04BB49` fails `2.56:1` on `#FFFFFF`) | `5.48:1` white / `4.99:1` mint |
-| `--brand-primary-tint` | `#E8F8EE` | Suggested-city card, active pills, demo OTP readout | — |
-| `--text-primary` | `#090A0F` | Headings, primary labels, CTA ink | `19.78:1` on `#FFFFFF` |
-| `--text-secondary` | `#475569` | Body copy, subtitles | `7.58:1` white / `7.00:1` surface |
-| `--text-muted` | `#64748B` | Captions, disclaimers, section eyebrows | `4.76:1` on `#FFFFFF` |
-| `--border-subtle` / `--border-strong` | `#E2E8F0` / `#CBD5E1` | Hairlines & input/button borders | Light UI chrome |
-
-**Android Mobile Frame Rules:** On desktop standalone views (`>= 520px`, outside iframe/`/figma-export`), wrap Customer App screens in a matte graphite Android bezel (`rounded-[46px]`, right-edge power & volume buttons, centered punch-hole front camera status bar `9:41` + Wi-Fi/Signal/Battery, and bottom gesture navigation pill). Inside `/prototype`, render one outer bezel around the iframe; on real phones (`< 520px`), render full-bleed `#FFFFFF` with status bar + gesture pill; inside `/figma-export`, frame each static artboard with a slim Android ring, punch-hole status bar, and gesture pill.
-
-*(Historical provisional dark tokens retained below for traceability only.)*
+**Android Mobile Frame Rules (Retained 18 Dec 2026):** On desktop standalone views (`>= 520px`, outside iframe/`/figma-export`), wrap Customer App screens in a matte graphite Android bezel (`rounded-[46px]`, right-edge power & volume buttons, centered punch-hole front camera status bar `9:41` + Wi-Fi/Signal/Battery, and bottom gesture navigation pill). Inside `/prototype`, render one outer bezel around the iframe; on real phones (`< 520px`), render full-bleed `#090A0F` with status bar + gesture pill; inside `/figma-export`, frame each static artboard with a slim Android ring, punch-hole status bar, and gesture pill.
 
 ---
 

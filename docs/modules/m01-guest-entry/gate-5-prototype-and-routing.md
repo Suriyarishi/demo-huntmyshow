@@ -1,13 +1,12 @@
 # Module 01 — Guest Entry & City Setup (`C01–C03`) · Gate 5: Interactive Prototype, Routing & Review Views
 
-> **Gate Status:** **Gate 5 — In Review (Updated: Always White Mode + Android Mobile Frame)** *(Awaiting Review & Approval Before Gate 6 QA, Accessibility Audit & Completion Report)*  
-> **Scope Guard:** Module 01 (`C01–C03`) React + Vite + TypeScript + Tailwind v4 interactive prototype **only**, plus minimal `/home` transition placeholder (Module 02 **not started**), custom 404 fallback, root redirect, and 3 internal UX review views (`/screen-directory`, `/prototype`, `/figma-export` — **outside customer navigation**). Zero backend/SMS/OTP/GPS/payment integrations. **`B2–B3`, `B5–B7` remain pending** *(note: `B4` light-mode direction explicitly requested by user on 18 Dec 2026 as **always white mode** `#FFFFFF` + **Android mobile frame**)*.
+> **Gate Status:** **Gate 5 — In Review (Dark Theme Restored + Android Mobile Frame Retained)** *(Awaiting Review & Approval Before Gate 6 QA, Accessibility Audit & Completion Report)*  
+> **Scope Guard:** Module 01 (`C01–C03`) React + Vite + TypeScript + Tailwind v4 interactive prototype **only**, plus minimal `/home` transition placeholder (Module 02 **not started**), custom 404 fallback, root redirect, and 3 internal UX review views (`/screen-directory`, `/prototype`, `/figma-export` — **outside customer navigation**). Zero backend/SMS/OTP/GPS/payment integrations. **`B2–B7` remain pending**.
 
-### 1A. User-Directed Theme & Device Frame Update (18 Dec 2026)
+### 1A. Theme & Device Frame Status (18 Dec 2026)
 
-- **Always White / Light Mode (`color-scheme: light`):** Enforced globally via `<meta name="color-scheme" content="light">`, `<meta name="theme-color" content="#FFFFFF">`, and [tokens.css](../../../src/design-system/tokens.css) (`#FFFFFF` canvas, `#F4F6F9` surface, `#090A0F` ink `19.78:1`, `#475569` secondary `7.58:1`, `#64748B` muted `4.76:1`, `#04BB49` button fill w/ `#090A0F` ink `7.73:1`, and **`#027A30` accessible green text `5.48:1` on white / `4.99:1` on `#E8F8EE` mint tint** — raw `#04BB49` text fails `2.56:1` on white).
-- **Android Mobile Frame:** Added `AndroidStatusBar` (centered punch-hole front camera, `9:41`, Wi-Fi/Signal/Battery), `AndroidNavPill` (bottom gesture bar), and matte graphite desktop bezel with right-edge power/volume hardware keys on standalone desktop routes (`>= 520px`), `/prototype`, and slim bezel rings on `/figma-export` artboards. Real mobile viewports (`< 520px`) remain full-bleed `#FFFFFF` with zero outer plastic frame.
-- **3D SVG Assets Verified on White:** All 6 original 3D SVGs in `public/assets/graphics/m01-guest-entry/` were rendered on `#FFFFFF` & `#F4F6F9` in Edge headless — sharp specular shadows & contrast, zero edits needed.
+- **Dark Cinematic Theme Restored (`color-scheme: dark`):** Per user request (`"change to before theme mode"`), restored `#090A0F` canvas, `#12141D` surface, `#1A1D2B` elevated, `#F8FAFC` text, `#94A3B8` secondary, `#04BB49` primary CTA fill with `#090A0F` dark ink (`7.73:1` calc).
+- **Android Mobile Frame Retained:** Kept `AndroidStatusBar` (centered punch-hole front camera, `9:41`, Wi-Fi/Signal/Battery), `AndroidNavPill` (bottom gesture bar), matte graphite desktop bezel with right-edge power/volume hardware keys on standalone desktop routes (`>= 520px`), `/prototype`, and slim bezel rings on `/figma-export` artboards. Real mobile viewports (`< 520px`) remain full-bleed `#090A0F` with zero outer bezel.
 
 ---
 

@@ -41,6 +41,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
     contextParam === 'checkout' ? '/booking/checkout' : '/home'
   );
 
+  // Determine effective screen state
   const derivedState =
     stateParam ??
     (demoOffline
@@ -75,6 +76,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
     return () => window.clearInterval(id);
   }, [staticMode]);
 
+  // Sync local error message when query state changes in preview
   useEffect(() => {
     if (stateParam) {
       setUiState(stateParam);
@@ -228,6 +230,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
     }
   };
 
+  // Separated actions per Gate 3 refinement: Change Number vs Cancel
   const handleChangeNumber = () => {
     navigate(`/login?context=${contextParam}&returnTo=${encodeURIComponent(returnTo)}`);
   };
@@ -245,12 +248,12 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
 
   return (
     <ScreenFrame frameId="HMS-Cust/C02-VerifyOtp" dataState={effectiveState} staticMode={staticMode}>
-      <div className="flex flex-1 flex-col gap-4 px-5 pt-2">
+      <div className="flex flex-1 flex-col gap-4 px-5 pt-3">
         <header className="flex h-11 items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleChangeNumber}
-            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#090A0F] hover:bg-[#F4F6F9]"
+            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#F8FAFC] hover:bg-white/5"
           >
             <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
             Change
@@ -262,14 +265,14 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
 
         {isNoChallenge ? (
           <main className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#FCD34D] bg-[#FFFBEB] text-[#B45309]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#FFB020]/35 bg-[#FFB020]/12 text-[#FCD34D]">
               <KeyRound size={26} strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <h1 className="font-display m-0 text-[24px] font-bold leading-[30px] text-[#090A0F]">
+              <h1 className="font-display m-0 text-[24px] font-bold leading-[30px] text-[#F8FAFC]">
                 No active verification code
               </h1>
-              <p className="m-0 max-w-[280px] text-[14px] leading-[21px] text-[#475569]">
+              <p className="m-0 max-w-[280px] text-[14px] leading-[21px] text-[#94A3B8]">
                 Direct access to verification requires starting from Login so a fresh mock code can be created.
               </p>
             </div>
@@ -277,17 +280,17 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
         ) : (
           <main className="flex flex-1 flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#090A0F]">
+              <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#F8FAFC]">
                 {isSuccess ? 'Mobile verified' : 'Verify OTP'}
               </h1>
-              <p className="m-0 text-[14px] leading-[21px] text-[#475569]">
+              <p className="m-0 text-[14px] leading-[21px] text-[#94A3B8]">
                 Enter the 6-digit demo code for{' '}
-                <strong className="font-mono-tabular whitespace-nowrap font-semibold text-[#090A0F]">{maskedPhone}</strong>
+                <strong className="font-mono-tabular whitespace-nowrap font-semibold text-[#F8FAFC]">{maskedPhone}</strong>
               </p>
               <button
                 type="button"
                 onClick={handleChangeNumber}
-                className="inline-flex min-h-[36px] w-fit cursor-pointer items-center rounded-[8px] px-0 text-[13px] font-semibold text-[#027A30] underline-offset-4 hover:underline"
+                className="inline-flex min-h-[36px] w-fit cursor-pointer items-center rounded-[8px] px-0 text-[13px] font-semibold text-[#6EE79B] underline-offset-4 hover:underline"
               >
                 Change Number
               </button>
@@ -338,7 +341,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
               </InlineAlert>
             )}
 
-            {/* Fluid 6-column OTP grid */}
+            {/* 6 segmented OTP inputs (fluid 6-col grid — fits 360px, 390px, 430px & container artboards cleanly) */}
             <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
               <legend className="sr-only">6-digit verification code</legend>
               <div className="grid grid-cols-6 gap-2">
@@ -361,23 +364,24 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
                     onPaste={handlePaste}
                     className={`font-mono-tabular h-[52px] w-full min-w-0 rounded-[12px] border text-center text-[20px] font-bold outline-none transition-colors ${
                       isSuccess
-                        ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+                        ? 'border-[#10B981] bg-[#10B981]/14 text-[#6EE7B7]'
                         : isInvalid
-                          ? 'border-[#DC2626] bg-[#FEF2F2] text-[#991B1B]'
+                          ? 'border-[#EF4444] bg-[#EF4444]/10 text-[#FCA5A5]'
                           : isExpired || isRateLimited || isOffline
-                            ? 'border-[#E2E8F0] bg-[#F4F6F9] text-[#94A3B8]'
+                            ? 'border-white/10 bg-[#12141D] text-[#64748B] opacity-65'
                             : d
-                              ? 'border-[#04BB49] bg-[#E8F8EE]/60 text-[#090A0F] focus:border-[#027A30]'
-                              : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#090A0F] focus:border-[#027A30]'
+                              ? 'border-[#04BB49]/75 bg-[#12141D] text-[#F8FAFC] focus:border-[#04BB49]'
+                              : 'border-white/16 bg-[#12141D] text-[#F8FAFC] focus:border-[#04BB49]'
                     }`}
                   />
                 ))}
               </div>
             </fieldset>
 
+            {/* Resend cooldown line */}
             {!isSuccess && (
               <div className="flex items-center justify-between pt-1 text-[13px]">
-                <span className="font-mono-tabular text-[#475569]">
+                <span className="font-mono-tabular text-[#94A3B8]">
                   {isExpired
                     ? 'Demo code expired'
                     : cooldownSec > 0
@@ -390,8 +394,8 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
                   onClick={handleResend}
                   className={`inline-flex min-h-[40px] items-center rounded-[10px] px-2 text-[13px] font-semibold ${
                     (cooldownSec > 0 && !isExpired) || isRateLimited || isOffline
-                      ? 'cursor-not-allowed text-[#94A3B8]'
-                      : 'cursor-pointer text-[#027A30] hover:underline'
+                      ? 'cursor-not-allowed text-[#64748B]'
+                      : 'cursor-pointer text-[#6EE79B] hover:underline'
                   }`}
                 >
                   Resend code
@@ -401,7 +405,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
 
             {isSuccess && (
               <div className="mt-2 flex items-center justify-center">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981] bg-[#ECFDF5] px-4 py-2 text-[13px] font-semibold text-[#065F46]">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#10B981]/50 bg-[#10B981]/14 px-4 py-2 text-[13px] font-semibold text-[#6EE7B7]">
                   <CheckCircle2 size={16} strokeWidth={2.2} aria-hidden="true" />
                   Verification complete
                 </span>
@@ -440,7 +444,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
             <BtnGhost onClick={handleCancel}>Cancel</BtnGhost>
           </>
         )}
-        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#64748B]">
+        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#94A3B8]/85">
           Zero OTPs or numbers stored in URL · Mock simulation
         </p>
       </footer>

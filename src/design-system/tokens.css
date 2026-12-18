@@ -1,27 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  /* Force light / white mode globally regardless of OS theme preference */
-  color-scheme: light;
+  /* Force dark cinematic theme globally (restored per user request) */
+  color-scheme: dark;
 
-  /* Working Light-Mode Design Tokens (User-requested always white mode + #04BB49 primary) */
-  --bg-canvas: #FFFFFF;
-  --bg-surface: #F4F6F9;
-  --bg-elevated: #E9EEF5;
-  --bg-desk: #EEF1F5;
+  /* Working design tokens — B2–B7 remain pending final founder approval */
+  --bg-canvas: #090A0F;
+  --bg-surface: #12141D;
+  --bg-elevated: #1A1D2B;
+  --bg-desk: #0D0F16;
   --brand-primary: #04BB49;
   --brand-primary-ink: #090A0F;
-  --brand-primary-text: #027A30; /* 5.48:1 on #FFFFFF, 4.99:1 on #E8F8EE */
-  --brand-primary-tint: #E8F8EE;
-  --brand-amber: #D97706;
+  --brand-amber: #FFB020;
   --brand-violet: #7C3AED;
-  --semantic-success: #065F46;
-  --semantic-danger: #DC2626;
-  --text-primary: #090A0F;
-  --text-secondary: #475569; /* 7.58:1 on #FFFFFF */
-  --text-muted: #64748B;     /* 4.76:1 on #FFFFFF */
-  --border-subtle: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --semantic-success: #10B981;
+  --semantic-danger: #EF4444;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -55,26 +52,26 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-/* Visible keyboard focus ring on light surfaces */
+/* Visible keyboard focus ring (>= 3:1 contrast against dark canvas) */
 :focus-visible {
-  outline: 2.5px solid #027A30;
+  outline: 2.5px solid var(--brand-primary);
   outline-offset: 2px;
 }
 
-/* Restrained light ambient tints (M01 C01 & C03-A) */
+/* Restrained ambient header tints (M01 C01 & C03-A) */
 .hms-ambient-emerald {
   background:
-    radial-gradient(300px 230px at 50% 6%, rgba(4, 187, 73, 0.14), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(320px 260px at 50% 8%, rgba(4, 187, 73, 0.22), rgba(9, 10, 15, 0) 72%),
     var(--bg-canvas);
 }
 
 .hms-ambient-violet {
   background:
-    radial-gradient(300px 230px at 50% 8%, rgba(124, 58, 237, 0.10), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(320px 240px at 50% 10%, rgba(124, 58, 237, 0.20), rgba(9, 10, 15, 0) 72%),
     var(--bg-canvas);
 }
 
-/* Standalone / embedded mobile white screen container */
+/* Standalone / embedded dark mobile screen container */
 .hms-mobile-shell {
   width: 100%;
   min-height: 100dvh;
@@ -92,7 +89,9 @@ body,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--bg-desk);
+  background:
+    radial-gradient(640px 420px at 50% 18%, rgba(4, 187, 73, 0.08), rgba(13, 15, 22, 0) 70%),
+    var(--bg-desk);
   padding: 28px 16px;
 }
 
@@ -102,11 +101,12 @@ body,
   max-width: 412px; /* 390px screen + 11px bezel each side */
   padding: 11px;
   border-radius: 46px;
-  background: linear-gradient(145deg, #2B2F3A 0%, #17191F 55%, #12141A 100%);
+  background: linear-gradient(145deg, #2D323E 0%, #191C24 55%, #111319 100%);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.14) inset,
-    0 24px 56px -14px rgba(15, 23, 42, 0.28),
-    0 8px 20px -6px rgba(15, 23, 42, 0.16);
+    0 0 0 1px rgba(0, 0, 0, 0.65),
+    0 28px 64px -16px rgba(0, 0, 0, 0.72),
+    0 10px 24px -8px rgba(0, 0, 0, 0.5);
 }
 
 /* Hardware side keys (Android Pixel/Galaxy right-edge layout) */
@@ -118,7 +118,7 @@ body,
   width: 3.5px;
   height: 46px;
   border-radius: 0 3px 3px 0;
-  background: #2D323E;
+  background: #333947;
 }
 .hms-android-device::after {
   content: '';
@@ -128,7 +128,7 @@ body,
   width: 3.5px;
   height: 82px;
   border-radius: 0 3px 3px 0;
-  background: #2D323E;
+  background: #333947;
 }
 
 .hms-android-screen {
@@ -137,11 +137,11 @@ body,
   border-radius: 35px;
   overflow-y: auto;
   overflow-x: hidden;
-  background: #FFFFFF;
+  background: var(--bg-canvas);
   display: flex;
   flex-direction: column;
   scrollbar-width: none;
-  box-shadow: 0 0 0 1px rgba(9, 10, 15, 0.12);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .hms-android-screen::-webkit-scrollbar {
   display: none;
@@ -157,16 +157,16 @@ body,
   display: none;
 }
 
-/* Embedded / small viewport overrides — avoid double bezel inside /prototype iframe or real phones */
+/* Real mobile viewport (< 520px): full-bleed dark app with zero outer plastic bezel */
 @media (max-width: 519px) {
   html,
   body,
   #root {
-    background-color: #FFFFFF;
+    background-color: var(--bg-canvas);
   }
   .hms-android-stage {
     padding: 0;
-    background: #FFFFFF;
+    background: var(--bg-canvas);
     justify-content: flex-start;
   }
   .hms-android-device {
@@ -207,7 +207,7 @@ body,
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  border: 2.5px solid #E2E8F0;
+  border: 2.5px solid rgba(255, 255, 255, 0.14);
   border-top-color: var(--brand-primary);
   animation: hms-spin 0.9s linear infinite;
 }
@@ -217,11 +217,11 @@ body,
     opacity: 1;
   }
   50% {
-    opacity: 0.5;
+    opacity: 0.45;
   }
 }
 .hms-skeleton {
-  background: #E2E8F0;
+  background: #1f2436;
   border-radius: 10px;
   animation: hms-pulse 1.5s ease-in-out infinite;
 }
