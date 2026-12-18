@@ -41,7 +41,6 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
   const isDisabled = rawState === 'disabled';
   const isInvalid = Boolean(errorMsg) || rawState === 'invalid';
 
-  // Ensure a preview draft exists if user arrives directly on checkout context in live mode
   useEffect(() => {
     if (staticMode) return;
     if (context === 'checkout' && !draft) {
@@ -49,7 +48,6 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
     }
   }, [staticMode, context, draft, ensureMockCheckoutDraft]);
 
-  // Live countdown ticker for checkout hold timer (frozen in staticMode)
   useEffect(() => {
     if (staticMode || context !== 'checkout') return;
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
@@ -57,7 +55,7 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
   }, [staticMode, context]);
 
   const holdRemainingSec = staticMode
-    ? 222 // Frozen 03:42 for deterministic /figma-export capture
+    ? 222
     : draft
       ? Math.max(0, Math.floor((draft.holdExpiresAt - nowMs) / 1000))
       : 222;
@@ -101,13 +99,13 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
           : rawState;
 
   return (
-    <ScreenFrame frameId="HMS-Cust/C02-Login" dataState={displayState}>
-      <div className="flex flex-1 flex-col gap-4 px-5 pt-3">
+    <ScreenFrame frameId="HMS-Cust/C02-Login" dataState={displayState} staticMode={staticMode}>
+      <div className="flex flex-1 flex-col gap-4 px-5 pt-2">
         <header className="flex h-11 items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleCancel}
-            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#F8FAFC] hover:bg-white/5"
+            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#090A0F] hover:bg-[#F4F6F9]"
           >
             <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
             Back
@@ -141,16 +139,16 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
           )}
 
           <div className="flex items-center justify-center py-1">
-            <div className={isOffline ? 'aspect-square w-[132px] opacity-65' : 'aspect-square w-[144px]'}>
+            <div className={isOffline ? 'aspect-square w-[132px] opacity-70' : 'aspect-square w-[144px]'}>
               <img src="/assets/graphics/m01-guest-entry/otp-shield-3d.svg" alt="" className="h-full w-full object-contain" />
             </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#F8FAFC]">
+            <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#090A0F]">
               {context === 'checkout' ? 'Sign in to complete booking' : 'Sign in with mobile'}
             </h1>
-            <p className="m-0 text-[14px] leading-[21px] text-[#94A3B8]">
+            <p className="m-0 text-[14px] leading-[21px] text-[#475569]">
               {context === 'checkout'
                 ? 'We need a verified number to issue your mock digital ticket.'
                 : 'Optional anytime. We’ll send a simulated 6-digit code.'}
@@ -158,17 +156,17 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
           </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-2" noValidate>
-            <label htmlFor="hms-mobile-input" className="text-[13px] font-semibold text-[#F8FAFC]">
+            <label htmlFor="hms-mobile-input" className="text-[13px] font-semibold text-[#090A0F]">
               Mobile number
             </label>
             <div
-              className={`flex h-[52px] items-center overflow-hidden rounded-[14px] border bg-[#12141D] ${
+              className={`flex h-[52px] items-center overflow-hidden rounded-[14px] border bg-[#FFFFFF] ${
                 isInvalid
-                  ? 'border-[#EF4444]'
-                  : 'border-white/16 focus-within:border-[#04BB49]'
-              } ${isOffline || isDisabled ? 'opacity-55' : ''}`}
+                  ? 'border-[#DC2626]'
+                  : 'border-[#CBD5E1] focus-within:border-[#027A30]'
+              } ${isOffline || isDisabled ? 'bg-[#F4F6F9] opacity-65' : ''}`}
             >
-              <span className="font-mono-tabular inline-flex h-full shrink-0 items-center border-r border-white/10 bg-[#1A1D2B] px-3.5 text-[14px] font-semibold text-[#F8FAFC]">
+              <span className="font-mono-tabular inline-flex h-full shrink-0 items-center border-r border-[#E2E8F0] bg-[#F4F6F9] px-3.5 text-[14px] font-semibold text-[#090A0F]">
                 +91
               </span>
               <input
@@ -187,13 +185,13 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
                 placeholder="98765 43210"
                 aria-invalid={isInvalid}
                 aria-describedby="hms-mobile-hint"
-                className="font-mono-tabular h-full w-full flex-1 border-0 bg-transparent px-3.5 text-[16px] tracking-[0.06em] text-[#F8FAFC] placeholder-[#94A3B8]/60 outline-none"
+                className="font-mono-tabular h-full w-full flex-1 border-0 bg-transparent px-3.5 text-[16px] tracking-[0.06em] text-[#090A0F] placeholder-[#94A3B8] outline-none"
               />
             </div>
             <p
               id="hms-mobile-hint"
               role={isInvalid ? 'alert' : undefined}
-              className={`m-0 text-[12.5px] leading-[17px] ${isInvalid ? 'text-[#FCA5A5]' : 'text-[#94A3B8]'}`}
+              className={`m-0 text-[12.5px] leading-[17px] ${isInvalid ? 'font-medium text-[#B91C1C]' : 'text-[#64748B]'}`}
             >
               {isInvalid
                 ? errorMsg ?? 'Enter a valid 10-digit Indian mobile number (starts with 6–9).'
@@ -204,17 +202,13 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
       </div>
 
       <footer className="hms-safe-footer flex flex-col gap-2 px-5 pt-3">
-        <BtnPrimary
-          loading={loading}
-          disabled={!canSubmit}
-          onClick={() => handleSubmit()}
-        >
+        <BtnPrimary loading={loading} disabled={!canSubmit} onClick={() => handleSubmit()}>
           {isOffline ? 'Unavailable Offline' : 'Send OTP'}
         </BtnPrimary>
         <BtnGhost onClick={handleCancel}>
           {context === 'checkout' ? 'Cancel & return' : 'Continue as Guest'}
         </BtnGhost>
-        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#94A3B8]/85">
+        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#64748B]">
           Mock OTP simulation · No SMS sent
         </p>
       </footer>

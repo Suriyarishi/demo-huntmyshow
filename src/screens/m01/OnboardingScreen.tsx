@@ -42,26 +42,27 @@ export const OnboardingScreen: React.FC<Props> = ({ forcedState, staticMode = fa
       frameId="HMS-Cust/C01-Onboarding"
       dataState={forcedState ?? `step-${activeIdx + 1}`}
       ambient={activeIdx === 0 ? 'violet' : 'emerald'}
+      staticMode={staticMode}
     >
-      <div className="flex flex-1 flex-col gap-4 px-5 pt-3">
+      <div className="flex flex-1 flex-col gap-4 px-5 pt-2">
         <header className="flex h-11 items-center justify-between gap-2">
           <div className="flex items-center gap-1.5" aria-label={`Slide ${activeIdx + 1} of ${slides.length}`}>
             {slides.map((s, i) => (
               <span
                 key={s.step}
                 className={`h-2 rounded-full transition-all ${
-                  i === activeIdx ? 'w-[22px] bg-[#04BB49]' : 'w-2 bg-[#334155]'
+                  i === activeIdx ? 'w-[22px] bg-[#04BB49]' : 'w-2 bg-[#CBD5E1]'
                 }`}
               />
             ))}
           </div>
-          <span className="font-mono-tabular text-[12px] font-medium text-[#94A3B8]">
+          <span className="font-mono-tabular text-[12px] font-medium text-[#64748B]">
             {activeIdx + 1} / {slides.length}
           </span>
           <button
             type="button"
             onClick={handleSkip}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-end rounded-[10px] px-2 text-[14px] font-semibold text-[#6EE79B] hover:opacity-85"
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-end rounded-[10px] px-2 text-[14px] font-semibold text-[#027A30] hover:bg-[#E8F8EE]"
           >
             Skip
           </button>
@@ -74,17 +75,17 @@ export const OnboardingScreen: React.FC<Props> = ({ forcedState, staticMode = fa
             </div>
           </div>
           <div className="flex flex-col gap-2.5 pb-2">
-            <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#F8FAFC] sm:text-[28px] sm:leading-[34px]">
+            <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#090A0F]">
               {slide.title}
             </h1>
-            <p className="m-0 text-[14px] leading-[21px] text-[#94A3B8]">{slide.subtitle}</p>
+            <p className="m-0 text-[14px] leading-[21px] text-[#475569]">{slide.subtitle}</p>
           </div>
         </main>
       </div>
 
-      <footer className="hms-safe-footer flex flex-col gap-2.5 px-5 pt-3.5">
+      <footer className="hms-safe-footer flex flex-col gap-2 px-5 pt-3.5">
         <BtnPrimary onClick={handleNext}>{slide.primaryCta}</BtnPrimary>
-        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#94A3B8]/85">
+        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#64748B]">
           Optional intro · Max 2 slides · Skip anytime
         </p>
       </footer>

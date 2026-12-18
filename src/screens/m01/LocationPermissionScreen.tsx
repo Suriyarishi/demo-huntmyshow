@@ -9,7 +9,7 @@ interface Props {
   staticMode?: boolean;
 }
 
-export const LocationPermissionScreen: React.FC<Props> = ({ forcedState }) => {
+export const LocationPermissionScreen: React.FC<Props> = ({ forcedState, staticMode = false }) => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const { cities, demoGpsOutcome, demoOffline, setSuggestedCity } = useAppState();
@@ -52,13 +52,18 @@ export const LocationPermissionScreen: React.FC<Props> = ({ forcedState }) => {
   const isUnavailable = activeState === 'unavailable';
 
   return (
-    <ScreenFrame frameId="HMS-Cust/C03-LocationPermission" dataState={activeState} ambient={isDenied || isUnavailable ? 'none' : 'emerald'}>
-      <div className="flex flex-1 flex-col gap-4 px-5 pt-3">
+    <ScreenFrame
+      frameId="HMS-Cust/C03-LocationPermission"
+      dataState={activeState}
+      ambient={isDenied || isUnavailable ? 'none' : 'emerald'}
+      staticMode={staticMode}
+    >
+      <div className="flex flex-1 flex-col gap-4 px-5 pt-2">
         <header className="flex h-11 items-center">
           <button
             type="button"
             onClick={() => navigate('/guest-entry')}
-            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#F8FAFC] hover:bg-white/5"
+            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#090A0F] hover:bg-[#F4F6F9]"
           >
             <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
             Back
@@ -83,16 +88,16 @@ export const LocationPermissionScreen: React.FC<Props> = ({ forcedState }) => {
           )}
 
           <div className="flex flex-1 items-center justify-center">
-            <div className={isDenied || isUnavailable ? 'aspect-square w-[176px] opacity-65' : 'aspect-square w-[232px]'}>
+            <div className={isDenied || isUnavailable ? 'aspect-square w-[176px] opacity-70' : 'aspect-square w-[228px]'}>
               <img src="/assets/graphics/m01-guest-entry/city-location-pin-3d.svg" alt="" className="h-full w-full object-contain" />
             </div>
           </div>
 
           <div className="flex flex-col gap-2.5 pb-1">
-            <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#F8FAFC] sm:text-[28px] sm:leading-[34px]">
+            <h1 className="font-display m-0 text-[26px] font-bold leading-[32px] tracking-[-0.02em] text-[#090A0F]">
               {isDenied ? 'Choose your city manually' : isUnavailable ? 'Pick your city instead' : 'Find shows near you'}
             </h1>
-            <p className="m-0 text-[14px] leading-[21px] text-[#94A3B8]">
+            <p className="m-0 text-[14px] leading-[21px] text-[#475569]">
               {isDenied
                 ? 'Browse popular sample cities or search by city or state.'
                 : isUnavailable
@@ -117,7 +122,7 @@ export const LocationPermissionScreen: React.FC<Props> = ({ forcedState }) => {
               Use my location
             </BtnPrimary>
             <BtnSecondary onClick={handleManual}>Choose city manually</BtnSecondary>
-            <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#94A3B8]/85">
+            <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#64748B]">
               Simulated location · Mock only
             </p>
           </>

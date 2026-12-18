@@ -27,7 +27,6 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
   const isPermissionDenied = stateParam === 'permission-denied';
   const isSelectedSuggested = stateParam === 'selected';
 
-  // Use real GPS suggestedCity when present, or illustrative Madurai fallback for deterministic review URL / static export
   const fallbackMadurai = useMemo(() => cities.find((c) => c.id === 'madurai') ?? cities[0], [cities]);
   const activeSuggestion =
     isSelectedSuggested ? (suggestedCity ?? fallbackMadurai) : suggestedCity;
@@ -72,28 +71,28 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
   };
 
   return (
-    <ScreenFrame frameId="HMS-Cust/C03-SelectCity" dataState={stateParam}>
-      <div className="flex flex-1 flex-col gap-3.5 px-5 pt-3">
+    <ScreenFrame frameId="HMS-Cust/C03-SelectCity" dataState={stateParam} staticMode={staticMode}>
+      <div className="flex flex-1 flex-col gap-3.5 px-5 pt-2">
         <header className="flex h-11 items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleCancelPreserveCity}
-            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#F8FAFC] hover:bg-white/5"
+            className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#090A0F] hover:bg-[#F4F6F9]"
             aria-label={savedCity ? `Cancel city change and keep ${savedCity.cityName}` : 'Back'}
           >
             <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />
             <span>{savedCity ? 'Cancel' : 'Back'}</span>
           </button>
-          <span className="font-mono-tabular text-[11px] font-medium text-[#94A3B8]">
+          <span className="font-mono-tabular text-[11px] font-medium text-[#64748B]">
             {savedCity ? `Saved: ${savedCity.cityName}` : 'No city saved'}
           </span>
         </header>
 
         <div className="flex flex-col gap-1">
-          <h1 className="font-display m-0 text-[24px] font-bold leading-[30px] tracking-[-0.02em] text-[#F8FAFC]">
+          <h1 className="font-display m-0 text-[24px] font-bold leading-[30px] tracking-[-0.02em] text-[#090A0F]">
             Select your city
           </h1>
-          <p className="m-0 text-[13px] leading-[19px] text-[#94A3B8]">
+          <p className="m-0 text-[13px] leading-[19px] text-[#475569]">
             Illustrative sample cities only (B7 launch list pending).
           </p>
         </div>
@@ -103,8 +102,8 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
           <label htmlFor="hms-city-search" className="sr-only">
             Search city or state
           </label>
-          <div className="flex h-12 items-center gap-2.5 rounded-[14px] border border-white/14 bg-[#12141D] px-3.5 focus-within:border-[#04BB49]">
-            <Search size={18} strokeWidth={1.75} className="shrink-0 text-[#94A3B8]" aria-hidden="true" />
+          <div className="flex h-12 items-center gap-2.5 rounded-[14px] border border-[#CBD5E1] bg-[#F4F6F9] px-3.5 focus-within:border-[#027A30] focus-within:bg-[#FFFFFF]">
+            <Search size={18} strokeWidth={1.85} className="shrink-0 text-[#64748B]" aria-hidden="true" />
             <input
               id="hms-city-search"
               type="search"
@@ -113,14 +112,14 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
               placeholder="Search city or state (e.g., Madurai)"
               disabled={isSkeleton}
               autoComplete="off"
-              className="w-full flex-1 border-0 bg-transparent text-[14px] text-[#F8FAFC] placeholder-[#94A3B8]/80 outline-none"
+              className="w-full flex-1 border-0 bg-transparent text-[14px] text-[#090A0F] placeholder-[#64748B] outline-none"
             />
             {query.length > 0 && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#1A1D2B] text-[#94A3B8] hover:text-[#F8FAFC]"
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#E2E8F0] text-[#475569] hover:text-[#090A0F]"
               >
                 <X size={15} strokeWidth={2} aria-hidden="true" />
               </button>
@@ -142,7 +141,7 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
           )}
 
           {isError && (
-            <div className="flex flex-col gap-3 rounded-[16px] border border-[#EF4444]/40 bg-[#EF4444]/10 p-4" role="alert">
+            <div className="flex flex-col gap-3 rounded-[16px] border border-[#FCA5A5] bg-[#FEF2F2] p-4" role="alert">
               <InlineAlert tone="danger" title="Couldn't load cities">
                 Network error while fetching city list. Retry or keep your previously saved city.
               </InlineAlert>
@@ -161,12 +160,12 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
             <div className="flex flex-col gap-3" aria-busy="true" aria-label="Loading sample cities">
               <div className="grid grid-cols-2 gap-2.5">
                 {[0, 1, 2, 3, 4, 5].map((n) => (
-                  <div key={n} className={staticMode ? 'h-[46px] rounded-[12px] bg-[#1F2436]' : 'hms-skeleton h-[46px]'} />
+                  <div key={n} className={staticMode ? 'h-[46px] rounded-[12px] bg-[#E2E8F0]' : 'hms-skeleton h-[46px]'} />
                 ))}
               </div>
               <div className="flex flex-col gap-2 pt-1">
                 {[0, 1, 2, 3].map((n) => (
-                  <div key={n} className={staticMode ? 'h-[48px] rounded-[12px] bg-[#181B29]' : 'hms-skeleton h-[48px]'} />
+                  <div key={n} className={staticMode ? 'h-[48px] rounded-[12px] bg-[#EDF2F7]' : 'hms-skeleton h-[48px]'} />
                 ))}
               </div>
             </div>
@@ -176,20 +175,20 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
           {!isSkeleton && !isError && activeSuggestion && !trimmed && (
             <section
               aria-label="Suggested city"
-              className="flex flex-col gap-3 rounded-[16px] border-[1.5px] border-[#04BB49]/75 bg-[#04BB49]/10 p-3.5"
+              className="flex flex-col gap-3 rounded-[16px] border-[1.5px] border-[#04BB49] bg-[#E8F8EE] p-3.5"
             >
               <div className="flex items-start gap-2.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#04BB49]/20 text-[#6EE79B]">
-                  <MapPin size={18} strokeWidth={2} aria-hidden="true" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFFFFF] text-[#027A30] shadow-xs">
+                  <MapPin size={18} strokeWidth={2.1} aria-hidden="true" />
                 </div>
                 <div className="flex flex-1 flex-col gap-0.5">
-                  <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6EE79B]">
+                  <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.04em] text-[#027A30]">
                     Suggested city (Simulated GPS)
                   </span>
-                  <strong className="font-display text-[17px] font-bold leading-5 text-[#F8FAFC]">
+                  <strong className="font-display text-[17px] font-bold leading-5 text-[#090A0F]">
                     {activeSuggestion.name}
                   </strong>
-                  <span className="text-[12.5px] text-[#94A3B8]">{activeSuggestion.state}</span>
+                  <span className="text-[12.5px] text-[#475569]">{activeSuggestion.state}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
@@ -203,13 +202,13 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
 
           {/* Empty state */}
           {showEmpty && (
-            <section className="flex flex-1 flex-col items-center justify-center gap-3 rounded-[16px] border border-white/8 bg-[#12141D] px-5 py-8 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#1A1D2B] text-[#94A3B8]">
+            <section className="flex flex-1 flex-col items-center justify-center gap-3 rounded-[16px] border border-[#E2E8F0] bg-[#F4F6F9] px-5 py-8 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#CBD5E1] bg-[#FFFFFF] text-[#475569]">
                 <Search size={22} strokeWidth={1.75} aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-1">
-                <h2 className="font-display m-0 text-[18px] font-bold text-[#F8FAFC]">No cities found</h2>
-                <p className="m-0 max-w-[240px] text-[13px] leading-[19px] text-[#94A3B8]">
+                <h2 className="font-display m-0 text-[18px] font-bold text-[#090A0F]">No cities found</h2>
+                <p className="m-0 max-w-[240px] text-[13px] leading-[19px] text-[#475569]">
                   No sample cities match “{query.trim()}”. Try Chennai, Madurai, or Bengaluru.
                 </p>
               </div>
@@ -222,7 +221,7 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
           {/* Popular 2-col chip grid (when not searching) */}
           {!isSkeleton && !isError && !showEmpty && !trimmed && (
             <section aria-label="Popular sample cities" className="flex flex-col gap-2">
-              <h2 className="font-mono-tabular m-0 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#94A3B8]">
+              <h2 className="font-mono-tabular m-0 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#64748B]">
                 Popular Cities (Sample)
               </h2>
               <div className="grid grid-cols-2 gap-2.5">
@@ -236,12 +235,12 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
                       aria-pressed={isSaved}
                       className={`inline-flex min-h-[46px] cursor-pointer items-center justify-between gap-2 rounded-[12px] border px-3 text-left text-[14px] font-semibold transition-colors ${
                         isSaved
-                          ? 'border-[#04BB49] bg-[#04BB49]/14 text-[#F8FAFC]'
-                          : 'border-white/10 bg-[#12141D] text-[#F8FAFC] hover:border-white/25 hover:bg-[#1A1D2B]'
+                          ? 'border-[#04BB49] bg-[#E8F8EE] text-[#090A0F]'
+                          : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#090A0F] hover:border-[#94A3B8] hover:bg-[#F4F6F9]'
                       }`}
                     >
                       <span className="truncate">{city.name}</span>
-                      {isSaved && <Check size={16} strokeWidth={2.25} className="shrink-0 text-[#04BB49]" aria-hidden="true" />}
+                      {isSaved && <Check size={16} strokeWidth={2.4} className="shrink-0 text-[#027A30]" aria-hidden="true" />}
                     </button>
                   );
                 })}
@@ -252,10 +251,10 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
           {/* All / Filtered sample cities list */}
           {!isSkeleton && !isError && !showEmpty && (
             <section aria-label={trimmed ? 'Search results' : 'All sample cities'} className="flex flex-col gap-2">
-              <h2 className="font-mono-tabular m-0 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#94A3B8]">
+              <h2 className="font-mono-tabular m-0 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#64748B]">
                 {trimmed ? `Results (${filteredCities.length})` : `All Sample Cities (${filteredCities.length})`}
               </h2>
-              <div className="flex flex-col overflow-hidden rounded-[14px] border border-white/8 bg-[#12141D]">
+              <div className="flex flex-col overflow-hidden rounded-[14px] border border-[#E2E8F0] bg-[#FFFFFF]">
                 {filteredCities.map((city, idx) => {
                   const isSaved = savedCity?.cityId === city.id;
                   return (
@@ -265,15 +264,15 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
                       onClick={() => handleSelectCity(city)}
                       aria-pressed={isSaved}
                       className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors ${
-                        idx > 0 ? 'border-t border-white/8' : ''
-                      } ${isSaved ? 'bg-[#04BB49]/12' : 'bg-transparent hover:bg-white/[0.04]'}`}
+                        idx > 0 ? 'border-t border-[#E2E8F0]' : ''
+                      } ${isSaved ? 'bg-[#E8F8EE]' : 'bg-[#FFFFFF] hover:bg-[#F4F6F9]'}`}
                     >
                       <span className="flex flex-col">
-                        <span className="text-[14px] font-semibold leading-5 text-[#F8FAFC]">{city.name}</span>
-                        <span className="text-[12px] leading-4 text-[#94A3B8]">{city.state}</span>
+                        <span className="text-[14px] font-semibold leading-5 text-[#090A0F]">{city.name}</span>
+                        <span className="text-[12px] leading-4 text-[#475569]">{city.state}</span>
                       </span>
                       {isSaved && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-[#04BB49]/45 bg-[#04BB49]/14 px-2 py-0.5 text-[11px] font-semibold text-[#6EE79B]">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#04BB49] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-semibold text-[#027A30]">
                           <Check size={12} strokeWidth={2.5} aria-hidden="true" />
                           Saved
                         </span>
@@ -288,16 +287,11 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
       </div>
 
       <footer className="hms-safe-footer flex flex-col gap-2 px-5 pt-2">
-        {savedCity && !isError && (
-          <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#94A3B8]/85">
-            Cancel keeps {savedCity.cityName} · Mock city storage only
-          </p>
-        )}
-        {!savedCity && (
-          <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#94A3B8]/85">
-            No GPS data transmitted · Mock city storage only
-          </p>
-        )}
+        <p className="font-mono-tabular m-0 text-center text-[11px] leading-[15px] text-[#64748B]">
+          {savedCity && !isError
+            ? `Cancel keeps ${savedCity.cityName} · Mock city storage only`
+            : 'No GPS data transmitted · Mock city storage only'}
+        </p>
       </footer>
     </ScreenFrame>
   );

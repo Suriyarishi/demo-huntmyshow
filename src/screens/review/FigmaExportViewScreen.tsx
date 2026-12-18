@@ -22,7 +22,6 @@ interface ArtboardSpec {
 }
 
 const ARTBOARDS: ArtboardSpec[] = [
-  // 1. Entry (C01) — 6 artboards
   { id: 'c01-splash-default', section: '1. Entry (C01)', screenGroup: 'C01', label: 'HMS-Cust/C01-Splash', state: 'default', width: 390, height: 844, render: () => <SplashScreen forcedState="default" staticMode /> },
   { id: 'c01-splash-offline', section: '1. Entry (C01)', screenGroup: 'C01', label: 'HMS-Cust/C01-Splash', state: 'offline', width: 390, height: 844, render: () => <SplashScreen forcedState="offline" staticMode /> },
   { id: 'c01-onboarding-1', section: '1. Entry (C01)', screenGroup: 'C01', label: 'HMS-Cust/C01-Onboarding', state: 'step-1 (1/2)', width: 390, height: 844, render: () => <OnboardingScreen forcedState="step-1" staticMode /> },
@@ -30,7 +29,6 @@ const ARTBOARDS: ArtboardSpec[] = [
   { id: 'c01-guest-default', section: '1. Entry (C01)', screenGroup: 'C01', label: 'HMS-Cust/C01-GuestEntry', state: 'default', width: 390, height: 844, render: () => <GuestEntryScreen forcedState="default" staticMode /> },
   { id: 'c01-guest-offline', section: '1. Entry (C01)', screenGroup: 'C01', label: 'HMS-Cust/C01-GuestEntry', state: 'offline', width: 390, height: 844, render: () => <GuestEntryScreen forcedState="offline" staticMode /> },
 
-  // 2. City Setup (C03) — 9 artboards
   { id: 'c03-loc-default', section: '2. City Setup (C03)', screenGroup: 'C03', label: 'HMS-Cust/C03-LocationPermission', state: 'default', width: 390, height: 844, render: () => <LocationPermissionScreen forcedState="default" staticMode /> },
   { id: 'c03-loc-denied', section: '2. City Setup (C03)', screenGroup: 'C03', label: 'HMS-Cust/C03-LocationPermission', state: 'permission-denied', width: 390, height: 844, render: () => <LocationPermissionScreen forcedState="permission-denied" staticMode /> },
   { id: 'c03-loc-unavailable', section: '2. City Setup (C03)', screenGroup: 'C03', label: 'HMS-Cust/C03-LocationPermission', state: 'unavailable', width: 390, height: 844, render: () => <LocationPermissionScreen forcedState="unavailable" staticMode /> },
@@ -41,7 +39,6 @@ const ARTBOARDS: ArtboardSpec[] = [
   { id: 'c03-city-error', section: '2. City Setup (C03)', screenGroup: 'C03', label: 'HMS-Cust/C03-SelectCity', state: 'error', width: 390, height: 844, render: () => <SelectCityScreen forcedState="error" staticMode /> },
   { id: 'c03-city-offline', section: '2. City Setup (C03)', screenGroup: 'C03', label: 'HMS-Cust/C03-SelectCity', state: 'offline', width: 390, height: 844, render: () => <SelectCityScreen forcedState="offline" staticMode /> },
 
-  // 3. Authentication (C02) — 10 artboards
   { id: 'c02-login-default', section: '3. Auth (C02)', screenGroup: 'C02', label: 'HMS-Cust/C02-Login', state: 'default', width: 390, height: 844, render: () => <LoginScreen forcedState="default" staticMode /> },
   { id: 'c02-login-checkout', section: '3. Auth (C02)', screenGroup: 'C02', label: 'HMS-Cust/C02-Login', state: 'checkout-gate (03:42 frozen)', width: 390, height: 844, render: () => <LoginScreen forcedState="checkout-gate" staticMode /> },
   { id: 'c02-login-invalid', section: '3. Auth (C02)', screenGroup: 'C02', label: 'HMS-Cust/C02-Login', state: 'invalid', width: 390, height: 844, render: () => <LoginScreen forcedState="invalid" staticMode /> },
@@ -53,10 +50,8 @@ const ARTBOARDS: ArtboardSpec[] = [
   { id: 'c02-otp-none', section: '3. Auth (C02)', screenGroup: 'C02', label: 'HMS-Cust/C02-VerifyOtp', state: 'no-challenge', width: 390, height: 844, render: () => <VerifyOtpScreen forcedState="no-challenge" staticMode /> },
   { id: 'c02-otp-success', section: '3. Auth (C02)', screenGroup: 'C02', label: 'HMS-Cust/C02-VerifyOtp', state: 'success', width: 390, height: 844, render: () => <VerifyOtpScreen forcedState="success" staticMode /> },
 
-  // 4. Transition Placeholder (M2) — 1 artboard
-  { id: 'm2-home-placeholder', section: '4. Transition (M2)', screenGroup: 'M2', label: 'HMS-Cust/M2-HomePlaceholder', state: 'placeholder', width: 390, height: 844, render: () => <HomePlaceholderScreen /> },
+  { id: 'm2-home-placeholder', section: '4. Transition (M2)', screenGroup: 'M2', label: 'HMS-Cust/M2-HomePlaceholder', state: 'placeholder', width: 390, height: 844, render: () => <HomePlaceholderScreen staticMode /> },
 
-  // 5. Responsive Proofs — 3 artboards
   { id: 'resp-guest-360', section: '5. Responsive Proofs', screenGroup: 'RESP', label: 'HMS-Cust/C01-GuestEntry', state: 'default (360×800)', width: 360, height: 800, render: () => <GuestEntryScreen forcedState="default" staticMode /> },
   { id: 'resp-otp-360', section: '5. Responsive Proofs', screenGroup: 'RESP', label: 'HMS-Cust/C02-VerifyOtp', state: 'default (360×800)', width: 360, height: 800, render: () => <VerifyOtpScreen forcedState="default" staticMode /> },
   { id: 'resp-city-430', section: '5. Responsive Proofs', screenGroup: 'RESP', label: 'HMS-Cust/C03-SelectCity', state: 'selected (430×932)', width: 430, height: 932, render: () => <SelectCityScreen forcedState="selected" staticMode /> },
@@ -102,39 +97,38 @@ export const FigmaExportViewScreen: React.FC = () => {
   };
 
   return (
-    <div data-export-mode="static" className="min-h-dvh bg-[#0D0F16] text-[#F8FAFC]">
+    <div data-export-mode="static" className="min-h-dvh bg-[#EEF1F5] text-[#090A0F]">
       <div className="mx-auto flex max-w-[1720px] flex-col gap-6 px-5 py-6">
-        {/* External Review Header — outside every artboard frame */}
-        <header className="flex flex-wrap items-start justify-between gap-4 rounded-[16px] border border-white/10 bg-[#12141D] p-5">
+        <header className="flex flex-wrap items-start justify-between gap-4 rounded-[16px] border border-[#E2E8F0] bg-[#FFFFFF] p-5 shadow-[0_1px_4px_rgba(15,23,42,0.04)]">
           <div className="flex flex-col gap-1.5">
-            <span className="font-mono-tabular inline-flex w-fit items-center gap-1.5 rounded-full border border-[#04BB49]/40 bg-[#04BB49]/12 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6EE79B]">
-              data-export-mode="static" · Animations &amp; Timers Frozen
+            <span className="font-mono-tabular inline-flex w-fit items-center gap-1.5 rounded-full border border-[#04BB49] bg-[#E8F8EE] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#027A30]">
+              data-export-mode="static" · Always White · Android Frame
             </span>
-            <h1 className="font-display m-0 text-[24px] font-bold leading-8 text-[#F8FAFC]">
+            <h1 className="font-display m-0 text-[24px] font-bold leading-8 text-[#090A0F]">
               HuntMyShow Figma Export Canvas — Module 01 ({visible.length}/{ARTBOARDS.length})
             </h1>
-            <p className="m-0 max-w-[740px] text-[13px] leading-5 text-[#94A3B8]">
-              Renders the exact same React screen components as the live prototype inside named static artboards with editable HTML &amp; inline SVG icons for <code className="text-[#CBD5E1]">html.to.design</code>. Actual Figma import testing is queued for Gate 6 (not claimed complete yet).
+            <p className="m-0 max-w-[740px] text-[13px] leading-5 text-[#475569]">
+              Renders the exact same React Android screen components in pure <code className="font-semibold text-[#090A0F]">#FFFFFF</code> light mode with punch-hole status bar, gesture pill, and frozen timers for <code className="font-semibold text-[#090A0F]">html.to.design</code>. Actual Figma import testing is queued for Gate 6.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/screen-directory"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-white/14 bg-[#1A1D2B] px-3.5 text-[13px] font-semibold text-[#F8FAFC] no-underline hover:border-white/30"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] border border-[#CBD5E1] bg-[#FFFFFF] px-3.5 text-[13px] font-semibold text-[#090A0F] no-underline hover:bg-[#F4F6F9]"
             >
               <List size={14} strokeWidth={2} aria-hidden="true" />
               Directory
             </Link>
             <Link
               to="/prototype?module=M1"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-[#04BB49] px-3.5 text-[13px] font-semibold text-[#090A0F] no-underline hover:opacity-95"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[10px] bg-[#04BB49] px-3.5 text-[13px] font-semibold text-[#090A0F] no-underline hover:brightness-95"
             >
               <Play size={14} strokeWidth={2.2} aria-hidden="true" />
               Interactive Prototype
             </Link>
           </div>
 
-          <div className="flex w-full flex-wrap items-center gap-2 border-t border-white/8 pt-3" role="tablist" aria-label="Filter artboards">
+          <div className="flex w-full flex-wrap items-center gap-2 border-t border-[#E2E8F0] pt-3" role="tablist" aria-label="Filter artboards">
             {FILTERS.map((f) => {
               const active = screenFilter === f.key;
               return (
@@ -147,7 +141,7 @@ export const FigmaExportViewScreen: React.FC = () => {
                   className={`min-h-[34px] cursor-pointer rounded-full border px-3 text-[12px] font-semibold transition-colors ${
                     active
                       ? 'border-[#04BB49] bg-[#04BB49] text-[#090A0F]'
-                      : 'border-white/12 bg-[#1A1D2B] text-[#94A3B8] hover:border-white/25 hover:text-[#F8FAFC]'
+                      : 'border-[#CBD5E1] bg-[#F4F6F9] text-[#475569] hover:border-[#94A3B8] hover:text-[#090A0F]'
                   }`}
                 >
                   {f.label}
@@ -157,29 +151,31 @@ export const FigmaExportViewScreen: React.FC = () => {
           </div>
         </header>
 
-        {/* Named Static Artboards */}
         <main className="flex flex-col gap-10">
           {sections.map(([sectionTitle, list]) => (
             <section key={sectionTitle} className="flex flex-col gap-4">
-              <h2 className="font-display m-0 border-b border-white/10 pb-2 text-[19px] font-bold text-[#F8FAFC]">
+              <h2 className="font-display m-0 border-b border-[#CBD5E1] pb-2 text-[19px] font-bold text-[#090A0F]">
                 {sectionTitle}
               </h2>
               <div className="flex flex-wrap items-start gap-7">
                 {list.map((ab) => (
                   <figure key={ab.id} className="m-0 flex flex-col gap-2">
                     <figcaption className="flex items-center justify-between gap-2 px-1">
-                      <span className="font-mono-tabular text-[11.5px] font-semibold text-[#F8FAFC]">{ab.label}</span>
-                      <span className="font-mono-tabular text-[11px] text-[#94A3B8]">
+                      <span className="font-mono-tabular text-[11.5px] font-semibold text-[#090A0F]">{ab.label}</span>
+                      <span className="font-mono-tabular text-[11px] text-[#64748B]">
                         {ab.state} · {ab.width}×{ab.height}
                       </span>
                     </figcaption>
-                    <div
-                      data-artboard={ab.id}
-                      data-viewport={`${ab.width}x${ab.height}`}
-                      className="hms-artboard-inner overflow-hidden rounded-[18px] border border-white/14 bg-[#090A0F]"
-                      style={{ width: ab.width, height: ab.height }}
-                    >
-                      {ab.render()}
+                    {/* Sleek Android bezel ring around every static artboard */}
+                    <div className="rounded-[34px] bg-[#1E2128] p-[7px] shadow-[0_12px_30px_-8px_rgba(15,23,42,0.22)]">
+                      <div
+                        data-artboard={ab.id}
+                        data-viewport={`${ab.width}x${ab.height}`}
+                        className="hms-artboard-inner overflow-hidden rounded-[28px] bg-[#FFFFFF]"
+                        style={{ width: ab.width, height: ab.height }}
+                      >
+                        {ab.render()}
+                      </div>
                     </div>
                   </figure>
                 ))}
