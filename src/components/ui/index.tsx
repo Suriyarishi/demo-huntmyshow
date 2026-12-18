@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -204,6 +204,13 @@ export const ScreenFrame: React.FC<{
         : 'bg-[#FFFFFF]';
 
   const embedded = staticMode || isEmbeddedContext();
+
+  // Dynamic route title for WCAG 2.4.2 (Page Titled) — skipped in /figma-export static canvas
+  useEffect(() => {
+    if (staticMode) return;
+    const shortName = frameId.replace(/^HMS-Cust\//, '').replace(/^[A-Z0-9]+-/, '');
+    document.title = `${shortName} — HuntMyShow`;
+  }, [frameId, staticMode]);
 
   const innerScreen = (
     <div
