@@ -121,13 +121,3 @@ Apply strictly to active Customer App screens (`C01–C34`):
 | Concept ID | Concept Name | Original Draft Reference | Reason Preserved Separately | Approval Status |
 | :-: | :--- | :--- | :--- | :---: |
 | `FUT-AI-01` | **AI Smart Pick Halo** (`--brand-violet` halo & `AI-Pick` pulsing ring on `SeatNode` in `C13`), plus **Best View Auto-Pick**, **AI mood suggestions**, and **automatic coupon matching** | Earlier draft of Design System §1 & §3; Flow Skill §3 | Removed from active Phase 1 Customer App tokens & `SeatNode` spec; conflicts with V2.0 p.09 scope boundary excluding AI features | **Unapproved — Excluded** |
-
----
-
-## 7. Standing Visual Reference Benchmark *(User-Provided, 18 Dec 2026)*
-
-* **Pinterest Reference Search:** https://in.pinterest.com/search/pins/?q=movie%20ticket%20booking%20mobile%20app%20screens&rs=typed
-* **Usage Policy (Originality First):** Consult this reference strictly for **screen composition, whitespace, card density, poster-to-CTA hierarchy, booking summary clarity, seat-map ergonomics, and ticket-stub polish**.
-  * **Always preserve** HuntMyShow's original visual identity (`#04BB49` primary w/ `#090A0F` ink, `#027A30` emerald text on white, **always white mode**, **Android mobile frame**, and clean white-theme custom vector SVGs).
-  * **Never** embed external/Pinterest images, copy competitor branding, or adopt BookMyShow red/grey palettes.
-  * **Access Honesty:** If Pinterest gates unauthenticated browsing behind login or anti-bot checks, do not bypass or pretend pins were inspected — request uploaded screenshots of specific pins the user wants mirrored structurally.

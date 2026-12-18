@@ -21,7 +21,7 @@ export const HomePlaceholderScreen: React.FC<Props> = ({ staticMode = false }) =
           <button
             type="button"
             onClick={() => navigate('/select-city?returnTo=/home')}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-[#F4F6F9] px-3 text-[13px] font-semibold text-[#090A0F] hover:border-[#04BB49]"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-[#F4F6F9] px-3 text-[13px] font-semibold text-[#090A0F] hover:border-[#04BB49]"
             aria-label={`Change city, current city ${cityLabel}`}
           >
             <MapPin size={15} strokeWidth={2} className="text-[#027A30]" aria-hidden="true" />

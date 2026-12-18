@@ -1,20 +1,19 @@
 {
   "module": "M01-guest-entry",
-  "gate": "Gate 5 — In Review (White-Theme Vector Set)",
+  "gate": "Gate 4 — In Review",
   "status": "provisional-pending-approval",
-  "style": "clean-light-theme-editorial-vector",
   "lightingDirection": "upper-left",
+  "perspective": "three-quarter-isometric",
   "tokenPalette": {
     "brandPrimary": "#04BB49",
     "brandPrimaryInk": "#090A0F",
-    "brandPrimaryText": "#027A30",
-    "brandMintTint": "#E8F8EE",
-    "brandAmber": "#F59E0B",
-    "brandAmberTint": "#FEF3C7",
-    "brandLavenderTint": "#F3E8FF",
-    "bgCanvas": "#FFFFFF",
-    "bgSurface": "#F4F6F9",
-    "borderSubtle": "#CBD5E1"
+    "brandAmber": "#FFB020",
+    "brandViolet": "#7C3AED",
+    "bgCanvas": "#090A0F",
+    "bgSurface": "#12141D",
+    "bgElevated": "#1A1D2B",
+    "textPrimary": "#F8FAFC",
+    "textSecondary": "#94A3B8"
   },
   "assets": [
     {

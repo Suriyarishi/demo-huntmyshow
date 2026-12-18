@@ -1,36 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" aria-hidden="true">
   <defs>
-    <linearGradient id="hms-m01-pin-body" x1="88" y1="44" x2="176" y2="176" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#19D15C"/>
-      <stop offset="100%" stop-color="#04BB49"/>
+    <radialGradient id="hms-m01-pin-glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#04BB49" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hms-m01-pin-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hms-m01-pin-tile" x1="40" y1="148" x2="214" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#252B40"/>
+      <stop offset="100%" stop-color="#12141D"/>
     </linearGradient>
-    <linearGradient id="hms-m01-pin-map" x1="60" y1="154" x2="196" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F1F5F9"/>
+    <linearGradient id="hms-m01-pin-body" x1="86" y1="36" x2="174" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BF580"/>
+      <stop offset="48%" stop-color="#04BB49"/>
+      <stop offset="100%" stop-color="#026E2C"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-pin-sheen" x1="92" y1="44" x2="132" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <!-- Airy pastel halo -->
-  <circle cx="128" cy="118" r="88" fill="#E8F8EE" fill-opacity="0.72"/>
 
-  <!-- Light crisp isometric map tile (NO dark navy block!) -->
-  <polygon points="128,150 202,182 128,214 54,182" fill="#E2E8F0" transform="translate(0 7)"/>
-  <polygon points="128,148 202,180 128,212 54,180" fill="url(#hms-m01-pin-map)" stroke="#CBD5E1" stroke-width="2.5"/>
-  <!-- Soft emerald radar rings on light map -->
-  <ellipse cx="128" cy="179" rx="44" ry="18" fill="none" stroke="#04BB49" stroke-opacity="0.32" stroke-width="2"/>
-  <ellipse cx="128" cy="179" rx="22" ry="9" fill="#04BB49" fill-opacity="0.16" stroke="#04BB49" stroke-opacity="0.55" stroke-width="1.8"/>
-  <!-- Subtle map grid lines -->
-  <line x1="92" y1="164" x2="164" y2="196" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 5"/>
-  <line x1="164" y1="164" x2="92" y2="196" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <circle cx="128" cy="120" r="102" fill="url(#hms-m01-pin-glow)"/>
 
-  <!-- Clean white-rimmed Emerald Location Pin -->
-  <path d="M128 176 C128 176 172 132 172 95 C172 69.6 152.3 50 128 50 C103.7 50 84 69.6 84 95 C84 132 128 176 128 176 Z" fill="url(#hms-m01-pin-body)" stroke="#FFFFFF" stroke-width="4"/>
-  <!-- Soft upper-left highlight arc -->
-  <path d="M101 92 C101 76 112 64 126 63" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
-  <!-- Inner classic white pin cutout (clean Material map-pin silhouette) -->
-  <circle cx="128" cy="94" r="15" fill="#FFFFFF"/>
-  <circle cx="128" cy="94" r="15" fill="none" stroke="#027A30" stroke-opacity="0.14" stroke-width="2"/>
+  <!-- Angled isometric dark map tile base -->
+  <g>
+    <!-- Base thickness -->
+    <polygon points="128,142 222,182 128,224 34,182" transform="translate(0,9)" fill="#090A0F" stroke="#1E293B" stroke-width="1"/>
+    <!-- Top face -->
+    <polygon points="128,136 222,176 128,216 34,176" fill="url(#hms-m01-pin-tile)" stroke="#334155" stroke-width="1.2"/>
+    <!-- Subtle map roads -->
+    <path d="M74 159 L178 194" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+    <path d="M180 158 L78 195" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+    <path d="M110 144 L152 206" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Concentric location pulse rings -->
+    <ellipse cx="128" cy="175" rx="44" ry="18" fill="none" stroke="#04BB49" stroke-width="1.8" opacity="0.34"/>
+    <ellipse cx="128" cy="175" rx="26" ry="11" fill="#04BB49" fill-opacity="0.16" stroke="#04BB49" stroke-width="2" opacity="0.72"/>
+  </g>
 
-  <!-- Minimal floating dots -->
-  <circle cx="72" cy="88" r="4" fill="#04BB49" fill-opacity="0.45"/>
-  <circle cx="188" cy="108" r="4.5" fill="#F59E0B" fill-opacity="0.65"/>
+  <!-- Contact shadow under floating pin -->
+  <ellipse cx="128" cy="175" rx="18" ry="7" fill="url(#hms-m01-pin-shadow)"/>
+
+  <!-- Hovering 3D emerald location pin -->
+  <g transform="translate(0,-6)">
+    <!-- Back extrusion offset for subtle 3/4 thickness -->
+    <path d="M128 38 C94 38 72 62 72 92 C72 129 128 176 128 176 C128 176 184 129 184 92 C184 62 162 38 128 38 Z" transform="translate(5,4)" fill="#025E26" opacity="0.88"/>
+    <!-- Main pin body -->
+    <path d="M128 38 C94 38 72 62 72 92 C72 129 128 176 128 176 C128 176 184 129 184 92 C184 62 162 38 128 38 Z" fill="url(#hms-m01-pin-body)"/>
+    <!-- Upper-left glossy highlight -->
+    <path d="M128 45 C99 45 81 66 81 91 C81 103 87 116 95 128 C91 102 99 68 128 52 Z" fill="url(#hms-m01-pin-sheen)"/>
+    <!-- Center dark aperture ring + amber star bead -->
+    <circle cx="128" cy="92" r="24" fill="#090A0F" fill-opacity="0.86"/>
+    <circle cx="128" cy="92" r="18" fill="#12141D" stroke="#F8FAFC" stroke-opacity="0.18" stroke-width="1.2"/>
+    <circle cx="128" cy="92" r="8" fill="#FFB020"/>
+    <circle cx="125.5" cy="89.5" r="2.6" fill="#FFF7DF"/>
+  </g>
 </svg>

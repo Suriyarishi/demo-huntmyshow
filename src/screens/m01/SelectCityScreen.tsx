@@ -119,7 +119,7 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#E2E8F0] text-[#475569] hover:text-[#090A0F]"
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#E2E8F0] text-[#475569] hover:text-[#090A0F]"
               >
                 <X size={15} strokeWidth={2} aria-hidden="true" />
               </button>

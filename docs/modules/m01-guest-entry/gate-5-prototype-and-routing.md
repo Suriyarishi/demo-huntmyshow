@@ -1,13 +1,13 @@
 # Module 01 — Guest Entry & City Setup (`C01–C03`) · Gate 5: Interactive Prototype, Routing & Review Views
 
-> **Gate Status:** **Gate 5 — Approved (18 Dec 2026)** *(Continued to [Gate 6 UX Audit & Completion Report](gate-6-ux-audit-and-completion-report.md))*  
+> **Gate Status:** **Gate 5 — In Review (Updated: Always White Mode + Android Mobile Frame)** *(Awaiting Review & Approval Before Gate 6 QA, Accessibility Audit & Completion Report)*  
 > **Scope Guard:** Module 01 (`C01–C03`) React + Vite + TypeScript + Tailwind v4 interactive prototype **only**, plus minimal `/home` transition placeholder (Module 02 **not started**), custom 404 fallback, root redirect, and 3 internal UX review views (`/screen-directory`, `/prototype`, `/figma-export` — **outside customer navigation**). Zero backend/SMS/OTP/GPS/payment integrations. **`B2–B3`, `B5–B7` remain pending** *(note: `B4` light-mode direction explicitly requested by user on 18 Dec 2026 as **always white mode** `#FFFFFF` + **Android mobile frame**)*.
 
 ### 1A. User-Directed Theme & Device Frame Update (18 Dec 2026)
 
 - **Always White / Light Mode (`color-scheme: light`):** Enforced globally via `<meta name="color-scheme" content="light">`, `<meta name="theme-color" content="#FFFFFF">`, and [tokens.css](../../../src/design-system/tokens.css) (`#FFFFFF` canvas, `#F4F6F9` surface, `#090A0F` ink `19.78:1`, `#475569` secondary `7.58:1`, `#64748B` muted `4.76:1`, `#04BB49` button fill w/ `#090A0F` ink `7.73:1`, and **`#027A30` accessible green text `5.48:1` on white / `4.99:1` on `#E8F8EE` mint tint** — raw `#04BB49` text fails `2.56:1` on white).
 - **Android Mobile Frame:** Added `AndroidStatusBar` (centered punch-hole front camera, `9:41`, Wi-Fi/Signal/Battery), `AndroidNavPill` (bottom gesture bar), and matte graphite desktop bezel with right-edge power/volume hardware keys on standalone desktop routes (`>= 520px`), `/prototype`, and slim bezel rings on `/figma-export` artboards. Real mobile viewports (`< 520px`) remain full-bleed `#FFFFFF` with zero outer plastic frame.
-- **Vector Graphics Redesigned for White Theme (6/6):** Rebuilt all 6 SVGs in `public/assets/graphics/m01-guest-entry/` (`hms-brand-mark.svg`, `entertainment-discovery-3d.svg`, `movie-ticket-3d.svg`, `city-skyline-3d.svg`, `city-location-pin-3d.svg`, `otp-shield-3d.svg`) in a cohesive **clean white-theme editorial vector style** (white cards/phone/map surfaces, soft `#E8F8EE` mint halos, `#CBD5E1` hairlines, `#04BB49` emerald accents, soft lavender/amber highlights — removing dark navy blocks & heavy shadows). Validated `0` XML/hygiene errors, `13/13` unique IDs, `1.6–3.9 KB` each (`16.8 KB` total).
+- **3D SVG Assets Verified on White:** All 6 original 3D SVGs in `public/assets/graphics/m01-guest-entry/` were rendered on `#FFFFFF` & `#F4F6F9` in Edge headless — sharp specular shadows & contrast, zero edits needed.
 
 ---
 
@@ -79,4 +79,4 @@
 - **Vercel Deployment:** [vercel.json](../../../vercel.json) is ready; **NOT deployed to Vercel yet**.
 - **Module 02–07 & `B2–B7`:** Unchanged — `M2–M7` remain `Not Started` (`/home` is a transition placeholder only), and founder decisions `B2–B7` remain pending.
 
-**Approved (18 Dec 2026):** Approved by user. Continued to **Gate 6 — UX Audit, Accessibility Verification & Completion Report ([gate-6-ux-audit-and-completion-report.md](gate-6-ux-audit-and-completion-report.md))**.
+**Stop & Await Gate 5 Review:** Reply with **`Approve Gate 5`** (or any adjustments) to proceed to **Gate 6 — UX Audit, Accessibility Testing & Completion Report (Module 01 Only)**.

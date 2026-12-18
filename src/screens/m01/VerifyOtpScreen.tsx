@@ -287,7 +287,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
               <button
                 type="button"
                 onClick={handleChangeNumber}
-                className="inline-flex min-h-[44px] w-fit cursor-pointer items-center rounded-[8px] px-1 -ml-1 text-[13px] font-semibold text-[#027A30] underline-offset-4 hover:underline"
+                className="inline-flex min-h-[36px] w-fit cursor-pointer items-center rounded-[8px] px-0 text-[13px] font-semibold text-[#027A30] underline-offset-4 hover:underline"
               >
                 Change Number
               </button>
@@ -388,7 +388,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
                   type="button"
                   disabled={(cooldownSec > 0 && !isExpired) || isRateLimited || isOffline}
                   onClick={handleResend}
-                  className={`inline-flex min-h-[44px] items-center rounded-[10px] px-2 text-[13px] font-semibold ${
+                  className={`inline-flex min-h-[40px] items-center rounded-[10px] px-2 text-[13px] font-semibold ${
                     (cooldownSec > 0 && !isExpired) || isRateLimited || isOffline
                       ? 'cursor-not-allowed text-[#94A3B8]'
                       : 'cursor-pointer text-[#027A30] hover:underline'
