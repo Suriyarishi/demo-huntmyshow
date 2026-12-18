@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  /* Working design tokens — B2–B7 remain pending final founder approval */
+  --bg-canvas: #090A0F;
+  --bg-surface: #12141D;
+  --bg-elevated: #1A1D2B;
+  --brand-primary: #04BB49;
+  --brand-primary-ink: #090A0F;
+  --brand-amber: #FFB020;
+  --brand-violet: #7C3AED;
+  --semantic-success: #10B981;
+  --semantic-danger: #EF4444;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --radius-card: 16px;
+  --radius-btn: 14px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus ring (>= 3:1 contrast against dark canvas) */
+:focus-visible {
+  outline: 2.5px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Restrained ambient header tints (M01 C01 & C03-A) */
+.hms-ambient-emerald {
+  background:
+    radial-gradient(320px 260px at 50% 8%, rgba(4, 187, 73, 0.22), rgba(9, 10, 15, 0) 72%),
+    var(--bg-canvas);
+}
+
+.hms-ambient-violet {
+  background:
+    radial-gradient(320px 240px at 50% 10%, rgba(124, 58, 237, 0.20), rgba(9, 10, 15, 0) 72%),
+    var(--bg-canvas);
+}
+
+/* Safe-area-aware mobile customer shell */
+.hms-mobile-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 520px) {
+  .hms-mobile-shell.hms-framed-desktop {
+    min-height: 100dvh;
+    border-left: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+  }
+}
+
+.hms-safe-footer {
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Gentle spinner when motion allowed */
+@keyframes hms-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hms-spinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2.5px solid rgba(255, 255, 255, 0.14);
+  border-top-color: var(--brand-primary);
+  animation: hms-spin 0.9s linear infinite;
+}
+
+@keyframes hms-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.hms-skeleton {
+  background: #1f2436;
+  border-radius: 10px;
+  animation: hms-pulse 1.5s ease-in-out infinite;
+}
+
+/* Reduced motion & static Figma Export freeze mode */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hms-spinner,
+  .hms-skeleton {
+    animation: none !important;
+  }
+}
+
+[data-export-mode="static"] *,
+[data-export-mode="static"] *::before,
+[data-export-mode="static"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Exact artboard sizing when embedded inside /figma-export */
+.hms-artboard-inner .hms-mobile-shell {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  height: 100%;
+  border-left: 0;
+  border-right: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.hms-artboard-inner .hms-mobile-shell::-webkit-scrollbar {
+  display: none;
+}

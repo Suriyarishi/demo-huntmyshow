@@ -1,0 +1,21 @@
+{
+  "maxSlides": 2,
+  "slides": [
+    {
+      "step": 1,
+      "title": "Discover what's on around you",
+      "subtitle": "Movies, concerts, stand-up, theatre & more in one place — tailored to your city.",
+      "artwork": "/assets/graphics/m01-guest-entry/entertainment-discovery-3d.svg",
+      "ambientClass": "hms-ambient-violet",
+      "primaryCta": "Next"
+    },
+    {
+      "step": 2,
+      "title": "Book seats, add snacks, breeze in",
+      "subtitle": "Browse freely as a guest. Sign in only when you're ready to pay.",
+      "artwork": "/assets/graphics/m01-guest-entry/movie-ticket-3d.svg",
+      "ambientClass": "hms-ambient-emerald",
+      "primaryCta": "Get Started"
+    }
+  ]
+}

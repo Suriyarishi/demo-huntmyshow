@@ -1,6 +1,6 @@
 # Module 01 — Guest Entry & City Setup (`C01–C03`) · Gate 4: High-Fidelity Design & Original 3D SVG Assets
 
-> **Gate Status:** **Gate 4 — In Review** *(Awaiting Visual Review & Approval Before Gate 5 Prototype)*  
+> **Gate Status:** **Gate 4 — Approved (18 Dec 2026)** *(Proceeded to [Gate 5 Interactive Prototype](gate-5-prototype-and-routing.md))*  
 > **Scope Guard:** Static high-fidelity HTML/CSS artboards + **6** original 3D-style SVG assets **only**. Zero React application code (`src/`), zero dependencies (`package.json`, `node_modules/`), zero Module 02 build, zero Vercel deployment (`vercel.json`). All **45** planned routes preserved; `/home` remains a minimal transition placeholder. **`B2–B7` remain pending** — provisional tokens & illustrative mock data are not treated as final founder approvals.
 
 ---
@@ -113,4 +113,4 @@ All assets use **native SVG paths, shapes, gradients, and restrained filters** �
   - Inspected **29/29 artboards** across 5 Edge headless captures (`ab_r1.png`, `ab_r2.png`, `ab_r3.png`, `ab_r4.png`, `ab_extra.png`) → replaced Unicode `‹` on 5 artboards with consistent inline `18px`/`20px` chevron `<svg stroke-width="1.75">`; corrected artboard header count from `25` → `29`.
 - **Scope & Hygiene Check:** `src/` absent · `package.json` absent · `node_modules/` absent · `vercel.json` absent · Module 02 not started · all `45` routes preserved · `B2–B7` remain pending.
 
-**Stop & Await Visual Review:** Reply with **`Approve Gate 4`** (or visual tweaks) before starting **Gate 5 (Interactive Prototype, `/screen-directory`, `/prototype`, `/figma-export` — Module 01 Only)**.
+**Approved (18 Dec 2026):** Visual review approved by user. Continued to **Gate 5 — Interactive Prototype & Named URL Routing ([gate-5-prototype-and-routing.md](gate-5-prototype-and-routing.md))**.
