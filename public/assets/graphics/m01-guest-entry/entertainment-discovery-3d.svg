@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" aria-hidden="true">
+  <defs>
+    <radialGradient id="hms-m01-disc-glow" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#04BB49" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#7C3AED" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hms-m01-disc-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hms-m01-disc-slate" x1="58" y1="68" x2="188" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#282E42"/>
+      <stop offset="100%" stop-color="#12141D"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-disc-side" x1="60" y1="160" x2="180" y2="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1D2B"/>
+      <stop offset="100%" stop-color="#090A0F"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-disc-clap" x1="56" y1="54" x2="196" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2CF074"/>
+      <stop offset="58%" stop-color="#04BB49"/>
+      <stop offset="100%" stop-color="#028234"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-disc-violet" x1="158" y1="42" x2="218" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-disc-amber" x1="36" y1="120" x2="96" y2="194" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD066"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-disc-beam" x1="128" y1="32" x2="128" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB020" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFB020" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ambient floor halo -->
+  <circle cx="128" cy="128" r="108" fill="url(#hms-m01-disc-glow)"/>
+  <ellipse cx="128" cy="210" rx="78" ry="16" fill="url(#hms-m01-disc-shadow)"/>
+
+  <!-- Spotlight cone behind clapper -->
+  <polygon points="108,34 152,34 210,192 48,192" fill="url(#hms-m01-disc-beam)"/>
+
+  <!-- Floating music/concert badge (upper right, 3D disc) -->
+  <g transform="translate(174,62) rotate(12)">
+    <ellipse cx="3" cy="6" rx="28" ry="28" fill="#3B1377"/>
+    <circle cx="0" cy="0" r="28" fill="url(#hms-m01-disc-violet)"/>
+    <circle cx="0" cy="0" r="22" fill="none" stroke="#F8FAFC" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M-4 8 V-10 L10 -13 V4" fill="none" stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-7" cy="9" r="4.5" fill="#F8FAFC"/>
+    <circle cx="7" cy="5" r="4.5" fill="#F8FAFC"/>
+  </g>
+
+  <!-- Hero 3D clapperboard (3/4 tilt, upper-left lighting) -->
+  <g transform="translate(122,138) rotate(-8)">
+    <!-- Side/thickness extrusion -->
+    <rect x="-62" y="-32" width="128" height="86" rx="16" fill="url(#hms-m01-disc-side)" stroke="#334155" stroke-width="1"/>
+    <!-- Front slate face -->
+    <rect x="-68" y="-40" width="128" height="86" rx="16" fill="url(#hms-m01-disc-slate)" stroke="#475569" stroke-width="1.2"/>
+    <!-- Inner subtle inset panel -->
+    <rect x="-56" y="-22" width="104" height="56" rx="10" fill="#090A0F" fill-opacity="0.55" stroke="#334155" stroke-opacity="0.65" stroke-width="1"/>
+    <!-- Minimal slate rows -->
+    <rect x="-46" y="-11" width="46" height="6" rx="3" fill="#94A3B8" opacity="0.55"/>
+    <rect x="-46" y="4" width="66" height="5" rx="2.5" fill="#475569" opacity="0.7"/>
+    <rect x="-46" y="16" width="38" height="5" rx="2.5" fill="#04BB49" opacity="0.85"/>
+    <!-- Play diamond emblem on right -->
+    <circle cx="26" cy="14" r="14" fill="#04BB49" opacity="0.18"/>
+    <path d="M22 7 L34 14 L22 21 Z" fill="#04BB49"/>
+
+    <!-- Hinged top clapper arm (open dynamic angle) -->
+    <g transform="translate(-66,-42) rotate(-18)">
+      <rect x="0" y="-18" width="128" height="22" rx="7" fill="#026B2B" transform="translate(4,4)"/>
+      <rect x="0" y="-20" width="128" height="22" rx="7" fill="url(#hms-m01-disc-clap)"/>
+      <!-- Crisp dark diagonal stripes -->
+      <path d="M18 -20 L30 -20 L18 2 L6 2 Z" fill="#090A0F" opacity="0.78"/>
+      <path d="M46 -20 L58 -20 L46 2 L34 2 Z" fill="#090A0F" opacity="0.78"/>
+      <path d="M74 -20 L86 -20 L74 2 L62 2 Z" fill="#090A0F" opacity="0.78"/>
+      <path d="M102 -20 L114 -20 L102 2 L90 2 Z" fill="#090A0F" opacity="0.78"/>
+      <!-- Top edge highlight -->
+      <line x1="8" y1="-17" x2="120" y2="-17" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <!-- Hinge pin -->
+    <circle cx="-58" cy="-36" r="5" fill="#F8FAFC"/>
+    <circle cx="-58" cy="-36" r="2.2" fill="#12141D"/>
+  </g>
+
+  <!-- Foreground amber star badge (lower left depth anchor) -->
+  <g transform="translate(64,166) rotate(-14)">
+    <rect x="-22" y="-20" width="46" height="46" rx="14" fill="#92400E" transform="translate(3,5)"/>
+    <rect x="-23" y="-23" width="46" height="46" rx="14" fill="url(#hms-m01-disc-amber)"/>
+    <path d="M0 -12 L3.4 -4.1 L12 -3.3 L5.5 2.4 L7.4 10.9 L0 6.4 L-7.4 10.9 L-5.5 2.4 L-12 -3.3 L-3.4 -4.1 Z" fill="#090A0F"/>
+    <path d="M-16 -14 Q0 -21 16 -14" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small floating accent spheres -->
+  <circle cx="52" cy="80" r="6" fill="#FFB020" opacity="0.9"/>
+  <circle cx="50" cy="78" r="2" fill="#FFF7DF"/>
+  <circle cx="204" cy="158" r="7" fill="#04BB49" opacity="0.88"/>
+  <circle cx="202" cy="156" r="2.2" fill="#B9FAD1"/>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" aria-hidden="true">
+  <defs>
+    <radialGradient id="hms-m01-tkt-glow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#04BB49" stop-opacity="0.26"/>
+      <stop offset="60%" stop-color="#FFB020" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hms-m01-tkt-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hms-m01-tkt-back" x1="44" y1="68" x2="206" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD066"/>
+      <stop offset="55%" stop-color="#FFB020"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-tkt-front" x1="46" y1="88" x2="210" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28EE71"/>
+      <stop offset="52%" stop-color="#04BB49"/>
+      <stop offset="100%" stop-color="#027D31"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-tkt-edge" x1="48" y1="158" x2="210" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#015C24"/>
+      <stop offset="100%" stop-color="#013D18"/>
+    </linearGradient>
+    <linearGradient id="hms-m01-tkt-sheen" x1="60" y1="80" x2="152" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="128" cy="126" r="108" fill="url(#hms-m01-tkt-glow)"/>
+  <ellipse cx="128" cy="212" rx="84" ry="15" fill="url(#hms-m01-tkt-shadow)"/>
+
+  <!-- Back amber VIP ticket -->
+  <g transform="translate(134,116) rotate(-18)">
+    <path d="M-82 -42 H82 A12 12 0 0 1 94 -30 V-10 A11 11 0 0 0 94 12 V30 A12 12 0 0 1 82 42 H-82 A12 12 0 0 1 -94 30 V12 A11 11 0 0 0 -94 -10 V-30 A12 12 0 0 1 -82 -42 Z" transform="translate(3,6)" fill="#78350F" opacity="0.72"/>
+    <path d="M-82 -42 H82 A12 12 0 0 1 94 -30 V-10 A11 11 0 0 0 94 12 V30 A12 12 0 0 1 82 42 H-82 A12 12 0 0 1 -94 30 V12 A11 11 0 0 0 -94 -10 V-30 A12 12 0 0 1 -82 -42 Z" fill="url(#hms-m01-tkt-back)"/>
+    <line x1="40" y1="-36" x2="40" y2="36" stroke="#78350F" stroke-width="2" stroke-dasharray="4 5" opacity="0.5"/>
+    <rect x="-72" y="-22" width="76" height="9" rx="4.5" fill="#090A0F" opacity="0.28"/>
+    <rect x="-72" y="-6" width="52" height="7" rx="3.5" fill="#090A0F" opacity="0.2"/>
+    <circle cx="66" cy="0" r="10" fill="#090A0F" opacity="0.16"/>
+  </g>
+
+  <!-- Front signature 3D emerald ticket -->
+  <g transform="translate(126,144) rotate(8)">
+    <!-- Extruded thickness edge -->
+    <path d="M-86 -44 H86 A14 14 0 0 1 100 -30 V-12 A12 12 0 0 0 100 12 V30 A14 14 0 0 1 86 44 H-86 A14 14 0 0 1 -100 30 V12 A12 12 0 0 0 -100 -12 V-30 A14 14 0 0 1 -86 -44 Z" transform="translate(0,8)" fill="url(#hms-m01-tkt-edge)"/>
+    <!-- Front face -->
+    <path d="M-86 -44 H86 A14 14 0 0 1 100 -30 V-12 A12 12 0 0 0 100 12 V30 A14 14 0 0 1 86 44 H-86 A14 14 0 0 1 -100 30 V12 A12 12 0 0 0 -100 -12 V-30 A14 14 0 0 1 -86 -44 Z" fill="url(#hms-m01-tkt-front)"/>
+    <!-- Specular sheen strip -->
+    <path d="M-86 -42 H32 L-16 42 H-86 A12 12 0 0 1 -98 30 V13 A14 14 0 0 0 -98 -13 V-30 A12 12 0 0 1 -86 -42 Z" fill="url(#hms-m01-tkt-sheen)"/>
+    <!-- Inner frame hairline -->
+    <rect x="-78" y="-32" width="110" height="64" rx="8" fill="#090A0F" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1"/>
+    <!-- Left stylized cinema bar graphics (no embedded essential text!) -->
+    <rect x="-66" y="-20" width="54" height="9" rx="4.5" fill="#090A0F" opacity="0.88"/>
+    <rect x="-66" y="-4" width="84" height="6" rx="3" fill="#090A0F" opacity="0.45"/>
+    <rect x="-66" y="8" width="62" height="6" rx="3" fill="#090A0F" opacity="0.32"/>
+    <rect x="-66" y="20" width="32" height="5" rx="2.5" fill="#FFB020"/>
+
+    <!-- Perforation line -->
+    <line x1="42" y1="-38" x2="42" y2="38" stroke="#090A0F" stroke-width="2.2" stroke-dasharray="4 5" stroke-linecap="round" opacity="0.38"/>
+
+    <!-- Stylized QR stub motif on right (decorative blocks, NOT a real QR) -->
+    <g transform="translate(55,-20)">
+      <rect x="0" y="0" width="30" height="30" rx="5" fill="#090A0F" fill-opacity="0.88"/>
+      <rect x="5" y="5" width="7" height="7" rx="1.2" fill="#F8FAFC"/>
+      <rect x="18" y="5" width="7" height="7" rx="1.2" fill="#F8FAFC"/>
+      <rect x="5" y="18" width="7" height="7" rx="1.2" fill="#F8FAFC"/>
+      <rect x="18" y="18" width="3" height="3" fill="#04BB49"/>
+      <rect x="22" y="22" width="3" height="3" fill="#FFB020"/>
+    </g>
+    <rect x="57" y="16" width="26" height="5" rx="2.5" fill="#090A0F" opacity="0.5"/>
+  </g>
+
+  <!-- Subtle check seal floating top-left -->
+  <g transform="translate(64,76)">
+    <circle cx="0" cy="4" r="19" fill="#064E3B" opacity="0.65"/>
+    <circle cx="0" cy="0" r="19" fill="#12141D" stroke="#04BB49" stroke-width="3"/>
+    <path d="M-7 0.5 L-2 5.5 L8 -5.5" fill="none" stroke="#04BB49" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Minimal floating sparks -->
+  <circle cx="206" cy="70" r="5" fill="#FFB020"/>
+  <circle cx="46" cy="186" r="4.5" fill="#7C3AED"/>
+</svg>

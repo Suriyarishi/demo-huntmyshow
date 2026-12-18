@@ -1,6 +1,6 @@
 # Module 01 — Guest Entry & City Setup (`C01–C03`) · Gate 3: UX Architecture & Wireframe Direction
 
-> **Gate Status:** **Gate 3 — In Review** *(Awaiting Designer Approval Before Gate 4 High-Fidelity Design & 3D SVG Graphics)*  
+> **Gate Status:** **Gate 3 — Approved (18 Dec 2026)** · Proceeded to **Gate 4**. Seat-hold microcopy corrected to communicate that the timer continues during sign-in and seats may expire.  
 > **Scope Guard:** Low-fidelity structural wireframes & UX specs **only**. Zero high-fidelity styled UI, zero 3D SVG graphics (`public/assets/`), zero application code/dependencies, and zero Module 02 build.  
 > **Provisional Tokens & Pending Items:** Working brand tokens (`#04BB49` / `#090A0F` dark theme) and **`B2–B7`** remain pending. All OTP parameters and sample cities are **illustrative**. All **45** planned routes preserved.
 
@@ -233,7 +233,7 @@
 | `/onboarding` Slide 2 | `Book seats, add snacks, breeze in` | `Browse freely as a guest. Sign in only when you pay.` | `Get Started` · `Skip` |
 | `/guest-entry` | `Movies, concerts & experiences` | `Browse everything freely. Sign in only when you're ready to pay.` | `Explore as Guest` · `Sign In` |
 | `/login` default | `Sign in with mobile` | `Demo preview — no real SMS or OTP is sent.` | `Send OTP` · `Cancel` |
-| `/login` checkout gate | `Sign in to finish booking` | `Your selected seats and timer stay saved during sign-in.` | `Send OTP` · `Cancel` |
+| `/login` checkout gate | `Sign in to finish booking` | `Your seat-hold timer continues during sign-in — complete verification before time runs out or seats may expire.` | `Send OTP` · `Cancel` |
 | `/login` invalid | *(inline error)* | `Enter a valid 10-digit Indian mobile number (starts with 6–9).` | `Send OTP` (disabled) |
 | `/login` offline | `You're offline` | `Connect to the internet to request a demo OTP.` | `Send OTP` (disabled) |
 | `/verify-otp` default | `Verify mobile number` | `Enter the 6-digit demo code for +91 ••••• 43210.` | `Verify & Continue` · `Change Number` · `Cancel` |
