@@ -1,6 +1,6 @@
 # Module 01 — Guest Entry & City Setup (`C01–C03`) · Gate 1: Requirements & Scope
 
-> **Gate Status:** **Gate 1 — In Review** *(Awaiting Designer Approval Before Gate 2)*  
+> **Gate Status:** **Gate 1 — Approved (18 Dec 2026)** · Refinements locked: **max 2 optional onboarding slides** with visible `Skip`, guest browsing without mandatory login, all OTP parameters & sample cities strictly **illustrative**, 7 named URLs preserved, **`B2–B7` remain pending**. Proceeded to **Gate 2**.  
 > **Scope Guard:** Documentation only. Zero application code, zero screens, zero `src/` files, zero `public/assets/` 3D SVG illustrations, and zero dependencies installed. Unselected modules (`M2–M7`) remain destinations only (`/home` renders solely as a minimal transition placeholder pending `M2`).  
 > **Sources Reconciled:** `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` (p.02), `HuntMyShow_Customer_App_Flow_Skill.md` (§6), `huntmyshow_design_system_skill.md`, `HuntMyShow_3D_SVG_Graphics_Skill.md`, `docs/project-plan/screen-route-registry.md`, and `docs/requirements/requirement-traceability-matrix.md`.
 

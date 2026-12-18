@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" width="1240" height="720" role="img" aria-labelledby="dfd2m1-title">
-  <title id="dfd2m1-title">DFD Level 2 — 1.0 Guest Entry, City &amp; Auth Gate (Preview)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 740" width="1240" height="740" role="img" aria-labelledby="dfd2m1-title">
+  <title id="dfd2m1-title">DFD Level 2 — 1.0 Guest Entry, City &amp; Auth Gate (Gate 2)</title>
   <defs>
     <marker id="dfd2m1-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94A3B8"/></marker>
     <marker id="dfd2m1-arr-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#04BB49"/></marker>
@@ -7,32 +7,32 @@
     <marker id="dfd2m1-arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#EF4444"/></marker>
     <marker id="dfd2m1-arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/></marker>
   </defs>
-  <rect x="0" y="0" width="1240" height="720" rx="16" fill="#090A0F" stroke="#334155" stroke-width="1"/>
-  <text x="32" y="38" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">DFD Level 2 — 1.0 Guest Entry, City &amp; Auth Gate (Preview)</text>
-  <text x="32" y="58" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">Sub-processes 1.1–1.5 · Strictly balanced with Level 1 Process 1.0 · Preview only (awaiting Gate 1–2)</text>
+  <rect x="0" y="0" width="1240" height="740" rx="16" fill="#090A0F" stroke="#334155" stroke-width="1"/>
+  <text x="32" y="38" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">DFD Level 2 — 1.0 Guest Entry, City &amp; Auth Gate (Gate 2)</text>
+  <text x="32" y="58" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">Sub-processes 1.1–1.5 · City Confirm/Change + Hold-Recheck · Balanced with Level 1 Process 1.0</text>
   <path d="M 1111.0 27 a 8 3 0 1 0 16 0 a 8 3 0 1 0 -16 0 v 9 a 8 3 0 0 0 16 0 v -9" fill="#12141D" stroke="#7C3AED" stroke-width="1.4"/>
   <text x="1133.0" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Data Store</text>
   <rect x="943.5" y="24" width="16" height="14" rx="7" fill="#1A1D2B" stroke="#04BB49" stroke-width="1.5"/>
   <text x="965.5" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Sub-Process 1.1–1.5</text>
   <rect x="802.0" y="24" width="16" height="14" rx="3" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
   <text x="824.0" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">External Entity</text>
-  <path d="M 222.5 351.0 L 295.0 330.0 L 385.0 125.0 L 440.0 125.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#dfd2m1-arr-primary)"/>
-  <path d="M 440.0 134.4 L 420.0 145.0 L 315.0 342.0 L 222.5 355.2" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 680.0 125.0 L 780.0 125.0 L 1168.0 125.0 L 1168.0 350.0 L 1140.0 365.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-start="url(#dfd2m1-arr-muted)" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 222.5 356.7 L 310.0 348.0 L 400.0 250.0 L 440.0 247.1" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#dfd2m1-arr-primary)"/>
-  <path d="M 227.5 223.0 L 440.0 241.1" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-start="url(#dfd2m1-arr-muted)" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 940.0 214.0 L 680.0 240.2" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 560.0 276.0 L 560.0 334.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 680.0 365.0 L 940.0 365.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 440.0 364.2 L 222.5 360.6" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#dfd2m1-arr-primary)"/>
-  <path d="M 227.5 459.8 L 440.0 488.8" fill="none" stroke="#FFB020" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#dfd2m1-arr-amber)"/>
-  <path d="M 222.5 366.0 L 295.0 380.0 L 400.0 485.0 L 440.0 490.9" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#dfd2m1-arr-primary)"/>
-  <path d="M 440.0 507.7 L 430.0 520.0 L 295.0 555.0 L 227.5 561.8" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-start="url(#dfd2m1-arr-muted)" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 440.0 500.1 L 430.0 505.0 L 265.0 392.0 L 222.5 371.8" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 222.5 372.0 L 275.0 395.0 L 350.0 620.0 L 440.0 620.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-start="url(#dfd2m1-arr-primary)" marker-end="url(#dfd2m1-arr-primary)"/>
-  <path d="M 440.0 611.5 L 227.5 571.6" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-start="url(#dfd2m1-arr-muted)" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 680.0 620.0 L 780.0 620.0 L 1168.0 620.0 L 1168.0 382.0 L 1140.0 365.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
-  <path d="M 440.0 633.8 L 440.0 645.0 L 135.0 645.0 L 135.0 490.0 L 135.0 484.0" fill="none" stroke="#FFB020" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#dfd2m1-arr-amber)"/>
+  <path d="M 222.5 351.0 L 295.0 330.0 L 385.0 125.0 L 450.0 125.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#dfd2m1-arr-primary)"/>
+  <path d="M 450.0 133.9 L 420.0 145.0 L 315.0 342.0 L 222.5 355.2" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 700.0 125.0 L 780.0 125.0 L 1168.0 125.0 L 1168.0 350.0 L 1140.0 365.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-start="url(#dfd2m1-arr-muted)" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 222.5 356.7 L 310.0 348.0 L 400.0 250.0 L 450.0 247.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-start="url(#dfd2m1-arr-primary)" marker-end="url(#dfd2m1-arr-primary)"/>
+  <path d="M 227.5 222.9 L 450.0 241.1" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-start="url(#dfd2m1-arr-muted)" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 940.0 214.1 L 700.0 239.8" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 575.0 276.0 L 575.0 334.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 700.0 365.0 L 940.0 365.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 450.0 364.2 L 222.5 360.5" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#dfd2m1-arr-primary)"/>
+  <path d="M 227.5 459.6 L 450.0 488.8" fill="none" stroke="#FFB020" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#dfd2m1-arr-amber)"/>
+  <path d="M 222.5 366.0 L 295.0 380.0 L 400.0 485.0 L 450.0 491.1" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#dfd2m1-arr-primary)"/>
+  <path d="M 450.0 506.9 L 430.0 520.0 L 295.0 555.0 L 227.5 561.8" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-start="url(#dfd2m1-arr-muted)" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 450.0 499.7 L 430.0 505.0 L 265.0 392.0 L 222.5 371.8" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 222.5 372.0 L 275.0 395.0 L 350.0 620.0 L 450.0 620.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-start="url(#dfd2m1-arr-primary)" marker-end="url(#dfd2m1-arr-primary)"/>
+  <path d="M 450.0 611.4 L 227.5 571.4" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-start="url(#dfd2m1-arr-muted)" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 700.0 620.0 L 780.0 620.0 L 1168.0 620.0 L 1168.0 382.0 L 1140.0 365.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#dfd2m1-arr-muted)"/>
+  <path d="M 509.2 651.0 L 440.0 655.0 L 135.0 655.0 L 135.0 490.0 L 135.0 484.0" fill="none" stroke="#FFB020" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#dfd2m1-arr-amber)"/>
   <rect x="47.5" y="324.0" width="175.0" height="72.0" rx="4" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
   <rect x="47.5" y="324.0" width="6" height="72.0" rx="2" fill="#FFB020"/>
   <text x="138.0" y="356.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Customer</text>
@@ -48,21 +48,21 @@
   <rect x="42.5" y="426.0" width="185.0" height="58.0" rx="29.0" fill="#1A1D2B" stroke="#FFB020" stroke-width="2"/>
   <text x="135.0" y="451.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">5.0 Checkout</text>
   <text x="135.0" y="466.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(Auth Gate Caller)</text>
-  <rect x="440.0" y="94.0" width="240.0" height="62.0" rx="31.0" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
-  <text x="560.0" y="121.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.1 Initialize App</text>
-  <text x="560.0" y="136.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">&amp; Check Session</text>
-  <rect x="440.0" y="214.0" width="240.0" height="62.0" rx="31.0" fill="#1A1D2B" stroke="#04BB49" stroke-width="2"/>
-  <text x="560.0" y="241.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.2 Detect or</text>
-  <text x="560.0" y="256.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Search City</text>
-  <rect x="440.0" y="334.0" width="240.0" height="62.0" rx="31.0" fill="#1A1D2B" stroke="#04BB49" stroke-width="2"/>
-  <text x="560.0" y="361.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.3 Persist City</text>
-  <text x="560.0" y="376.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">&amp; Guest Context</text>
-  <rect x="440.0" y="464.0" width="240.0" height="62.0" rx="31.0" fill="#1A1D2B" stroke="#04BB49" stroke-width="2"/>
-  <text x="560.0" y="491.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.4 Validate Mobile</text>
-  <text x="560.0" y="506.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">&amp; Send OTP</text>
-  <rect x="440.0" y="589.0" width="240.0" height="62.0" rx="31.0" fill="#1A1D2B" stroke="#04BB49" stroke-width="2"/>
-  <text x="560.0" y="616.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.5 Verify OTP &amp;</text>
-  <text x="560.0" y="631.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Upgrade Session</text>
+  <rect x="450.0" y="94.0" width="250.0" height="62.0" rx="31.0" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
+  <text x="575.0" y="121.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.1 Initialize App</text>
+  <text x="575.0" y="136.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">&amp; Check Session</text>
+  <rect x="450.0" y="214.0" width="250.0" height="62.0" rx="31.0" fill="#1A1D2B" stroke="#04BB49" stroke-width="2"/>
+  <text x="575.0" y="241.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.2 Detect, Review</text>
+  <text x="575.0" y="256.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">or Search City</text>
+  <rect x="450.0" y="334.0" width="250.0" height="62.0" rx="31.0" fill="#1A1D2B" stroke="#04BB49" stroke-width="2"/>
+  <text x="575.0" y="361.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.3 Persist Confirmed</text>
+  <text x="575.0" y="376.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">City &amp; Guest Context</text>
+  <rect x="450.0" y="464.0" width="250.0" height="62.0" rx="31.0" fill="#1A1D2B" stroke="#04BB49" stroke-width="2"/>
+  <text x="575.0" y="491.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.4 Validate Mobile</text>
+  <text x="575.0" y="506.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">&amp; Send OTP (Mock)</text>
+  <rect x="450.0" y="589.0" width="250.0" height="62.0" rx="31.0" fill="#1A1D2B" stroke="#04BB49" stroke-width="2"/>
+  <text x="575.0" y="616.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">1.5 Verify OTP &amp;</text>
+  <text x="575.0" y="631.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Upgrade Session</text>
   <path d="M 940.0 336.0 a 100.0 8 0 1 0 200.0 0 v 58.0 a 100.0 8 0 0 1 -200.0 0 z" fill="#12141D" stroke="#7C3AED" stroke-width="1.5"/>
   <ellipse cx="1040.0" cy="336.0" rx="100.0" ry="8" fill="#1A1D2B" stroke="#7C3AED" stroke-width="1.5"/>
   <text x="1040.0" y="365.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">D1 Session, City</text>
@@ -71,39 +71,40 @@
   <ellipse cx="1040.0" cy="185.0" rx="100.0" ry="8" fill="#1A1D2B" stroke="#7C3AED" stroke-width="1.5"/>
   <text x="1040.0" y="210.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">D2 Catalog</text>
   <text x="1040.0" y="225.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(Cities Slice)</text>
-  <rect x="295.9" y="145.5" width="118.2" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
-  <text x="355.0" y="158.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">skip / guest entry</text>
-  <rect x="363.6" y="180.5" width="82.8" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
-  <text x="405.0" y="193.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">setup prompt</text>
+  <rect x="292.9" y="145.5" width="118.2" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
+  <text x="352.0" y="158.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">max 2 skip / guest</text>
+  <rect x="345.9" y="180.5" width="118.2" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
+  <text x="405.0" y="193.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">saved-city / setup</text>
   <rect x="853.9" y="108.5" width="112.3" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
   <text x="910.0" y="121.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">read/init session</text>
-  <rect x="292.9" y="282.5" width="124.1" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
-  <text x="355.0" y="295.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">GPS choice / search</text>
+  <rect x="267.3" y="280.5" width="165.4" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
+  <text x="350.0" y="293.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">suggest / confirm / search</text>
   <rect x="231.8" y="214.5" width="112.3" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
   <text x="288.0" y="227.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">perm req / coords</text>
-  <rect x="750.9" y="208.5" width="118.2" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
-  <text x="810.0" y="221.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">cities master list</text>
-  <rect x="495.0" y="295.5" width="130.0" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
-  <text x="560.0" y="308.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">selected city record</text>
-  <rect x="748.0" y="355.5" width="124.1" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
-  <text x="810.0" y="368.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">write cityId + name</text>
-  <rect x="278.9" y="355.5" width="112.3" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
-  <text x="335.0" y="368.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">city confirmation</text>
-  <rect x="245.8" y="464.5" width="112.3" height="19.0" rx="5" fill="#090A0F" stroke="#FFB020" stroke-width="0.8" opacity="0.96"/>
-  <text x="302.0" y="477.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">auth gate trigger</text>
-  <rect x="294.8" y="410.5" width="100.5" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
-  <text x="345.0" y="423.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">mobile / resend</text>
-  <rect x="317.7" y="525.5" width="94.6" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
-  <text x="365.0" y="538.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">dispatch / ack</text>
-  <rect x="355.0" y="436.5" width="130.0" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
-  <text x="420.0" y="449.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">timer / masked phone</text>
-  <rect x="239.9" y="502.5" width="124.1" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
-  <text x="302.0" y="515.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">OTP digits / result</text>
+  <rect x="767.6" y="208.5" width="88.7" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
+  <text x="812.0" y="221.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">sample cities</text>
+  <rect x="507.1" y="295.5" width="135.9" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
+  <text x="575.0" y="308.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">confirmed city record</text>
+  <rect x="750.0" y="355.5" width="124.1" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
+  <text x="812.0" y="368.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">write cityId + name</text>
+  <rect x="267.1" y="355.5" width="135.9" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
+  <text x="335.0" y="368.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">city confirm -&gt; /home</text>
+  <rect x="251.8" y="464.5" width="100.5" height="19.0" rx="5" fill="#090A0F" stroke="#FFB020" stroke-width="0.8" opacity="0.96"/>
+  <text x="302.0" y="477.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">gate + returnTo</text>
+  <rect x="277.1" y="410.5" width="135.9" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
+  <text x="345.0" y="423.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">+91 / resend / cancel</text>
+  <rect x="302.9" y="525.5" width="124.1" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
+  <text x="365.0" y="538.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">mock dispatch / ack</text>
+  <rect x="360.9" y="436.5" width="118.2" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
+  <text x="420.0" y="449.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">30s timer / masked</text>
+  <rect x="237.0" y="502.5" width="130.0" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
+  <text x="302.0" y="515.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">6-digit OTP / result</text>
   <rect x="272.1" y="598.5" width="135.9" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
   <text x="340.0" y="611.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">verify / token or err</text>
   <rect x="848.0" y="600.5" width="124.1" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
   <text x="910.0" y="613.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">write userId, token</text>
-  <rect x="208.8" y="648.5" width="112.3" height="19.0" rx="5" fill="#090A0F" stroke="#FFB020" stroke-width="0.8" opacity="0.96"/>
-  <text x="265.0" y="661.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">return auth token</text>
-  <text x="32" y="696" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Balanced with L1 Process 1.0 (Customer, Loc, OTP, D1, D2, and 5.0 Auth Gate trigger/return).</text>
+  <rect x="223.8" y="652.0" width="112.3" height="32.0" rx="5" fill="#090A0F" stroke="#FFB020" stroke-width="0.8" opacity="0.96"/>
+  <text x="280.0" y="665.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">token or cancel +</text>
+  <text x="280.0" y="678.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">hold-recheck</text>
+  <text x="32" y="716" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">M01 Gate 2 verified. Balanced with L1 Process 1.0. Zero EE-&gt;DS links; zero PII in URLs.</text>
 </svg>

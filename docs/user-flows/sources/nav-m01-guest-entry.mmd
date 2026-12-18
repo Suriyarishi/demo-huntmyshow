@@ -2,7 +2,7 @@ flowchart TD
     Launch["First / App Launch (C01 Splash)"] --> RetCheck{"Returning User\n& Saved City?"}
     RetCheck -->|"Yes"| Home["Home (C04)\n(Placeholder Pending M2)"]
     RetCheck -->|"No (First Launch)"| OnbCheck{"Show Optional\nOnboarding?"}
-    OnbCheck -->|"View Slides"| Onb["Optional Onboarding\n(Skip From Any Slide)"]
+    OnbCheck -->|"View Slides"| Onb["Optional Onboarding\n(Max 2 Slides · Skip Visible)"]
     OnbCheck -->|"Skip"| Guest["Guest Browsing Entry\n(Explore as Guest)"]
     Onb -->|"Skip / Done"| Guest
 

@@ -106,7 +106,7 @@ export interface ScreenRouteEntry {
 | Module | Req ID | Screen Name | Route Path | Concrete Mock URL | Component Name | Auth Req | Mock Data Dependencies | Supported Interaction States (`?state=`) | Status |
 | :-: | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
 | `M1` | `C01` | Splash / Entry | `/splash` | `/splash` | `SplashScreen` | `guest-or-auth` | `session.mock` | `default`, `loading`, `returning`, `offline` | `Not Started` |
-| `M1` | `C01` | Optional Onboarding | `/onboarding` | `/onboarding` | `OnboardingScreen` | `guest-or-auth` | `onboarding.mock.json` | `default`, `step-1`, `step-2`, `step-3`, `reduced-motion` | `Not Started` |
+| `M1` | `C01` | Optional Onboarding | `/onboarding` | `/onboarding` | `OnboardingScreen` | `guest-or-auth` | `onboarding.mock.json` | `default`, `step-1`, `step-2`, `reduced-motion` *(max 2 slides; Skip visible on both)* | `Not Started` |
 | `M1` | `C01` | Guest Browsing Entry | `/guest-entry` | `/guest-entry` | `GuestEntryScreen` | `guest-or-auth` | `session.mock` | `default`, `loading`, `offline` | `Not Started` |
 | `M1` | `C02` | Login (Mobile Number) | `/login` | `/login?context=checkout` | `LoginScreen` | `public` | `auth.mock` | `default`, `invalid`, `loading`, `error`, `disabled`, `offline` *(no phone in URL)* | `Not Started` |
 | `M1` | `C02` | Verify OTP | `/verify-otp` | `/verify-otp?state=invalid` | `VerifyOtpScreen` | `public` | `auth.mock` | `default`, `invalid`, `expired`, `rate-limited`, `loading`, `success`, `error`, `offline` *(no OTP/phone in URL)* | `Not Started` |

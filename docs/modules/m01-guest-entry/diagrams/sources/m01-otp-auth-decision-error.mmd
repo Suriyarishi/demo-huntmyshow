@@ -1,0 +1,27 @@
+flowchart TD
+    Entry["Entry: Optional (/guest-entry, /profile)\nor Checkout Gate (/booking/checkout)"] --> Login["Login Screen (/login)\n+91 10-Digit Input (Mock)"]
+    Login --> Cancel1["Cancel / Back"] --> RetCancel["Return to Caller Draft\n(No State Lost)"]
+    Login --> NetCheck{"Online?"}
+    NetCheck -->|"Offline"| OffErr["Offline Banner +\nDisable Send OTP"]
+    OffErr --> Login
+    NetCheck -->|"Online"| ValMob{"Valid 10-Digit\nMobile (Mock)?"}
+    ValMob -->|"Invalid"| MobErr["Inline Validation Error\n(Fix Input)"]
+    MobErr --> Login
+    ValMob -->|"Valid"| Send["Send Mock OTP\n(30s Resend Cooldown)"]
+    Send --> RateChk{"Rate-Limited?"}
+    RateChk -->|"Yes"| RateErr["Wait Cooldown Banner\n(Resend Locked)"]
+    RateErr --> Verify["Verify OTP (/verify-otp)\n6-Digit Input (Zero PII in URL)"]
+    RateChk -->|"No"| Verify
+
+    Verify --> Cancel2["Cancel / Change Number"] --> Login
+    Verify --> Resend["Resend After 30s Timer"] --> Send
+    Verify --> SubChk{"Mock OTP\nVerification?"}
+    SubChk -->|"Invalid Code"| InvErr["Invalid OTP Inline Error\n(Clear / Retry)"]
+    InvErr --> Verify
+    SubChk -->|"Expired Code"| ExpErr["Expired OTP Notice +\nResend OTP CTA"]
+    ExpErr --> Send
+    SubChk -->|"Verified"| Ctx{"Checkout\nContext?"}
+    Ctx -->|"No (Account / Optional)"| HomeOrRet["Validated Local ?returnTo=\nor /home Placeholder"]
+    Ctx -->|"Yes (Checkout Gate)"| HoldChk{"Remaining Hold\nStill Valid?"}
+    HoldChk -->|"Yes"| Chk["Return to /booking/checkout\n(Draft Preserved)"]
+    HoldChk -->|"Expired"| Slots["Show Expired Hold Notice\n-> /movies or Slot Picker (C11)"]

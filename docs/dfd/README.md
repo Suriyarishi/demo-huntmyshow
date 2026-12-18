@@ -8,7 +8,7 @@ DFDs represent **processes, external entities, data stores, and data packets** �
 | :-: | :--- | :--- | :--- |
 | Level 0 | Context Diagram (`0.0 HuntMyShow Customer App`) | [dfd-level-0-context.mmd](sources/dfd-level-0-context.mmd) | [dfd-level-0-context.svg](exports/dfd-level-0-context.svg) |
 | Level 1 | Module-Level Data Flow (`1.0–7.0`, `D1–D7`) | [dfd-level-1-modules.mmd](sources/dfd-level-1-modules.mmd) | [dfd-level-1-modules.svg](exports/dfd-level-1-modules.svg) |
-| Level 2 *(Preview)* | `1.0 Guest Entry, City & Auth Gate` (`1.1–1.5`) | [dfd-level-2-m1-guest-entry.mmd](sources/dfd-level-2-m1-guest-entry.mmd) | [dfd-level-2-m1-guest-entry.svg](exports/dfd-level-2-m1-guest-entry.svg) |
+| Level 2 *(Gate 2)* | `1.0 Guest Entry, City & Auth Gate` (`1.1–1.5`) | [dfd-level-2-m1-guest-entry.mmd](sources/dfd-level-2-m1-guest-entry.mmd) | [dfd-level-2-m1-guest-entry.svg](exports/dfd-level-2-m1-guest-entry.svg) |
 
 *(Level 2 DFDs for `2.0–7.0` will be authored strictly at Gate 2 when each respective module is authorized.)*
 

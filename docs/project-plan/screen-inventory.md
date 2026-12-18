@@ -6,7 +6,7 @@
 
 | ID | Screen Group | Mod | Figma Frame ID | Sub-Screens / Bottom Sheets / Dialogs | Key Requirements & States |
 | :-: | :--- | :-: | :--- | :--- | :--- |
-| `C01` | Splash / Entry | M1 | `HMS-Cust/C01-Splash` | Splash · Optional 2–3 slide onboarding · Guest continue | Auto-route returning users; zero forced login |
+| `C01` | Splash / Entry | M1 | `HMS-Cust/C01-Splash` | Splash · **Max 2 optional skippable onboarding slides** · Guest continue | Auto-route returning users; zero forced login |
 | `C02` | Login / Sign-Up (OTP) | M1 *(gate)* | `HMS-Cust/C02-LoginOTP` | Mobile input · OTP input · Resend timer · Error dialog · Checkout-gate sheet | Guest gate at `C19`, Wallet, Gifts, Profile; preserves caller draft |
 | `C03` | City Selection | M1 | `HMS-Cust/C03-CitySelect` | Location primer · Suggested city review (confirm/change) · Popular cities · Search list · Permission-denied fallback | Also opens as quick-switch sheet from header |
 | `C04` | Home | M2 | `HMS-Cust/C04-Home` | Hero carousel · Category strip · Recommended · Sponsored scrolling ad banners | Clearly badge ads; city + search accessible |
