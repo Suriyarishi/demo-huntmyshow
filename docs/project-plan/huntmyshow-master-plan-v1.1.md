@@ -12,7 +12,7 @@
 | 1 | **Mandatory Source Verification** | Re-checked workspace. Confirmed `HuntMyShow_Customer_App_Flow_Skill.md` (`B1`) and existing Work Status Sheet (`B2`) are **still missing**. Flagged as hard blockers before Gate 1 / implementation. |
 | 2 | **Scope Confirmation** | Locked Customer App only (`M1–M7`, `C01–C34`). Explicitly excluded Admin (`S01–S10`, `V01–V06`), Scanner (`V07`), group booking, split-bill, standalone food delivery, AI features (`AI-Pick` excluded), real backend integrations, and unapproved commercial rules. |
 | 3 | **Design System Refinement** | Updated working palette: `#04BB49` primary + **`#090A0F` mandatory primary button text** (white prohibited — fails `2.56:1`), `#090A0F` canvas, `#12141D` surface, `#1A1D2B` elevated, `#F8FAFC` text, `#94A3B8` secondary. Added non-color semantic rules & visual restraint. |
-| 4 | **Technical Prototype Stack** | Locked working stack: **React, Vite, TypeScript, Tailwind CSS, CSS variable tokens, Lucide icons (`strokeWidth={1.75}` inline `<svg>`), original custom SVG illustrations, local mock JSON, CSS micro-interactions**. Zero unnecessary dependencies. |
+| 4 | **Technical Prototype Stack** | Locked working stack: **React, Vite, TypeScript, React Router DOM (`BrowserRouter`), Tailwind CSS, CSS variable tokens, Lucide icons (`strokeWidth={1.75}` inline `<svg>`), original custom SVG illustrations, local mock JSON, CSS micro-interactions**. Zero unnecessary dependencies; `vercel.json` SPA rewrite planned for Vercel preview deployment. |
 | 5 | **Separate Documentation & SVG Exports** | Split planning into dedicated docs under `docs/` covering IA, sitemap, DFD L0/L1/L2 preview, journeys, nav/decision/state/error flows, dependencies, screen inventory, and RTM — **13 editable `.mmd` Mermaid sources + 13 readable, XML-validated, zero-overlap dark-mode `.svg` exports** (visually QA'd via Edge headless, including `nav-m01-guest-entry` and end-to-end `nav-movie-booking-flow`). |
 | 6 | **DFD Balancing Validation** | Strict 9-entity match across L0 ↔ L1; zero EE→DS links; zero black-hole/miracle processes; internal `5.0 ↔ 1.0` auth gate balanced cleanly with L2 `1.4/1.5`. |
 | 7 | **Accessibility Honesty Rule** | Removed any implied WCAG compliance claim. Contrast figures are labeled **design-phase calculations only**; compliance testing happens at **Gate 6** on the live implemented prototype. |
@@ -42,7 +42,8 @@
 - [information-architecture.md](information-architecture.md) — Dual booking paradigms, 5-layer IA, navigation architecture, `M1–M7` hierarchy
 - [module-dependency-map.md](module-dependency-map.md) — Upstream/downstream matrix, screen route guards, `D1–D7` data store ownership
 - [screen-inventory.md](screen-inventory.md) — Complete `C01–C34` screen groups, Figma `HMS-Cust/` IDs, 10 mandatory + domain interaction states
-- [approval-gates-and-stack.md](approval-gates-and-stack.md) — Gates 1–6 protocol, React/Vite/TS/Tailwind/Lucide stack, refined tokens, UX laws & Gate 6 accessibility test plan
+- [screen-route-registry.md](screen-route-registry.md) — **Named Screen Routing Architecture (`BrowserRouter`), full `C01–C34` URL registry, planned `src/routes/routeRegistry.ts` schema, `/screen-directory` UX review console, preview states & `vercel.json` SPA fallback**
+- [approval-gates-and-stack.md](approval-gates-and-stack.md) — Gates 1–6 protocol, React/Vite/TS/React Router/Tailwind/Lucide stack, refined tokens, UX laws & Gate 6 accessibility test plan
 - [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) — Full `V2.0` → Module → `C01–C34` → DFD → Flow → Planned SVG → Out-of-scope & Blocker log
 - [work-status-sheet.md](../work-status/work-status-sheet.md) — Baseline 12-column tracker
 

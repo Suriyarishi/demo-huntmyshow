@@ -1,7 +1,7 @@
 # HuntMyShow — Screen Inventory (`C01–C34`, V1.1)
 
 **Note:** Per `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` p.08, the **34 screen groups** represent the functional design inventory — not a fixed Figma frame count. Sub-screens, bottom sheets, dialogs, and interaction states expand frame count during Gate 3–5. **No screens have been designed or implemented yet.**  
-**Governance Note:** `C01–C34` screen requirements are **Company-Confirmed (V2.0)**; specific UI layout proposals (e.g., `Skip Food →` styling, punch above 68% seam, `#090A0F` button ink) are **Design Recommendations**; commercial/policy parameters remain **Pending Founder Decisions** — see [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1.
+**Governance Note:** `C01–C34` screen requirements are **Company-Confirmed (V2.0)**; specific UI layout proposals (e.g., `Skip Food →` styling, punch above 68% seam, `#090A0F` button ink) are **Design Recommendations**; commercial/policy parameters remain **Pending Founder Decisions** — see [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1. **Named URL routing & preview states:** see [screen-route-registry.md](screen-route-registry.md).
 
 | ID | Screen Group | Mod | Figma Frame ID | Sub-Screens / Bottom Sheets / Dialogs | Key Requirements & States |
 | :-: | :--- | :-: | :--- | :--- | :--- |

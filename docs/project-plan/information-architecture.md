@@ -73,7 +73,12 @@ HuntMyShow does **not** force cinema assumptions onto non-movie listings. The di
 ### 3.4 Secondary Modals & Bottom Sheets
 - `C03` City quick-switch · `C02` Checkout/account OTP login gate · `C16` Food variant sheet & cart drawer · `C18` Offer terms sheet · `C24` Wallet insufficient balance helper · `C27` Prototype scan simulator panel · `C33` Directions handoff sheet · `C34` Third-party cab handoff sheet
 
-### 3.5 Responsive Website Parity Hook (Future Scope Note)
+### 3.5 Named Screen Routing & Internal UX Review Console
+- Every full-page screen exposes a unique lowercase kebab-case URL via **React Router DOM (`BrowserRouter`)** with dynamic IDs (`:movieId`, `:eventId`, `:venueId`, `:showId`, `:slotId`, `:bookingId`, `:ticketId`, `:giftId`, `:offerId`) and zero sensitive info (OTPs, phone numbers, tokens) in URLs — see [screen-route-registry.md](screen-route-registry.md).
+- **`/home` Transition Placeholder Rule:** Until Module 02 is approved, `/home` renders only a minimal transition placeholder.
+- **`/screen-directory` (Internal Review Only):** Module-grouped UX review page with copy/open actions, search & module filters, status & preview states — **never** exposed in customer tabs, header, or profile navigation.
+
+### 3.6 Responsive Website Parity Hook (Future Scope Note)
 Desktop web parity is not built in this Customer App phase, but flex/grid layouts and locked aspect ratios (`2:3`, `16:9`, `1:1`) keep the same 5 top-level sections convertible to a horizontal desktop header later.
 
 ---

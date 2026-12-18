@@ -10,8 +10,8 @@ No module begins until the user explicitly provides its **module name** (and man
 | **Gate 2** | **DFD, User Flows & Screen Inventory** | Module-specific DFD Level 2 (`.mmd` + `.svg`) balanced against Level 1, user flows, decision/state/error flows, screen & sheet list (Phases C–D) | User approves balanced DFD & flows |
 | **Gate 3** | **UX Architecture & Wireframe Direction** | Layout hierarchy, content grouping, component mapping, responsive constraints, UX laws rationale (Phase E) | User approves structural direction |
 | **Gate 4** | **High-Fidelity Design & SVG Graphics** | Design tokens applied (`#04BB49` / `#090A0F` dark theme), original module-only 3D SVG assets & Manifest entries (Phases F–G) | User approves visuals & SVG assets |
-| **Gate 5** | **Interactive Prototype & Navigation** | React/Vite/TS/Tailwind module screens, local mock JSON data, CSS micro-interactions, navigation wiring & state toggles (Phases H–I) | User approves interactive flows |
-| **Gate 6** | **UX Audit, Accessibility Testing & Completion Report** | Live browser QA, keyboard/focus/screen-reader/reduced-motion/contrast/responsive verification, Work Status Sheet update, Completion Report (Phases J–K) | User approves module completion |
+| **Gate 5** | **Interactive Prototype & Navigation** | React/Vite/TS/React Router DOM/Tailwind module screens, `src/routes/routeRegistry.ts` updates, `/screen-directory` active links (implemented only), `/home` minimal placeholder while M02 unbuilt, local mock JSON, CSS micro-interactions & navigation wiring (Phases H–I) | User approves interactive flows & direct URL previews |
+| **Gate 6** | **UX Audit, Accessibility Testing & Completion Report** | Live browser QA, keyboard/focus/screen-reader/reduced-motion/contrast/responsive verification, Vercel build + `vercel.json` SPA deep-link/404/root-relative asset checks, Work Status Sheet update, Completion Report (Phases J–K) | User approves module completion |
 
 ---
 
@@ -20,6 +20,8 @@ No module begins until the user explicitly provides its **module name** (and man
 | Layer | Choice | Notes / Constraints |
 | :--- | :--- | :--- |
 | Framework | **React** + **TypeScript** | Componentized UI, typed mock schemas & state machines |
+| Routing | **React Router DOM (`BrowserRouter`)** | Unique lowercase kebab-case named URLs per screen, dynamic entity params, `?state=` review params, browser history/refresh parity, zero PII in URLs (see [screen-route-registry.md](screen-route-registry.md)) |
+| Hosting / Preview | **Vercel (`vercel.json` SPA fallback)** | Rewrite `/(.*) → /index.html` for direct nested-route access & refresh (created at implementation gate, not yet) |
 | Build Tool | **Vite** | Fast dev server & static bundle; zero server backend |
 | Styling | **Tailwind CSS** + **CSS Variable Design Tokens** | Tokens centralized in `src/design-system/tokens.css` (mapped 1-to-1 to Design System Skill) |
 | Functional Icons | **Lucide Icons** (`lucide-react`) | Renders inline `<svg>` with `strokeWidth={1.75}` — aligns with HTML-to-Design Pro Figma inline SVG rule; zero emoji icons |
