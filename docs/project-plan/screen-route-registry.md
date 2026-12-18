@@ -1,7 +1,7 @@
 # HuntMyShow — Named Screen Routing Architecture & Route Registry (V1.3)
 
 > **Status:** Planning Specification Only (V1.3) — **No application code, `src/routes/routeRegistry.ts`, `vercel.json`, or `react-router-dom` package created/installed yet.**  
-> **Missing Mandatory Input (`B1` — Still Open):** `HuntMyShow_Customer_App_Flow_Skill.md` is **not** in the workspace (`Test-Path` = `False`). `B1` cannot be resolved until the file is supplied and reconciled against V2.0.  
+> **Source Status (`B1` Resolved):** `HuntMyShow_Customer_App_Flow_Skill.md` has been verified and reconciled against `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx`.  
 > **Route Total:** **45 routes** = **40 Customer App routes** (`C01–C34`) + **3 System / Internal routes** (`/`, `/screen-directory`, `*`) + **2 New Internal Review routes** (`/prototype`, `/figma-export`).  
 > **Governance Separation:** See [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1 for the 4-bucket split (`Company-Confirmed`, `User-Confirmed`, `Design Recommendations`, `Pending Approvals`).
 
@@ -111,7 +111,7 @@ export interface ScreenRouteEntry {
 | `M1` | `C02` | Login (Mobile Number) | `/login` | `/login?context=checkout` | `LoginScreen` | `public` | `auth.mock` | `default`, `invalid`, `loading`, `error`, `disabled`, `offline` *(no phone in URL)* | `Not Started` |
 | `M1` | `C02` | Verify OTP | `/verify-otp` | `/verify-otp?state=invalid` | `VerifyOtpScreen` | `public` | `auth.mock` | `default`, `invalid`, `expired`, `rate-limited`, `loading`, `success`, `error`, `offline` *(no OTP/phone in URL)* | `Not Started` |
 | `M1` | `C03` | Location Permission Primer | `/location-permission` | `/location-permission?state=denied` | `LocationPermissionScreen` | `guest-or-auth` | `location.mock` | `default`, `loading`, `granted`, `denied`, `unavailable`, `offline` | `Not Started` |
-| `M1` | `C03` | Select / Search City | `/select-city` | `/select-city?state=empty` | `SelectCityScreen` | `guest-or-auth` | `cities.mock.json`, `location.mock` | `default`, `loading`, `skeleton`, `empty`, `selected`, `error`, `offline`, `permission-denied` | `Not Started` |
+| `M1` | `C03` | Select / Search City | `/select-city` | `/select-city?state=empty` | `SelectCityScreen` | `guest-or-auth` | `cities.mock.json`, `location.mock` | `default`, `loading`, `skeleton`, `empty`, `selected` *(review suggested city: confirm or change)*, `error`, `offline`, `permission-denied` | `Not Started` |
 
 ### 5.3 Module 02 — Discovery & Search (7 Customer Routes, `C04–C10`)
 
@@ -161,7 +161,7 @@ export interface ScreenRouteEntry {
 
 | Module | Req ID | Screen Name | Route Path | Concrete Mock URL | Component Name | Auth Req | Mock Data Dependencies | Supported Interaction States (`?state=`) | Status |
 | :-: | :-: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: |
-| `M6` | `C28` | My Bookings Hub | `/my-bookings` | `/my-bookings?tab=upcoming` | `MyBookingsScreen` | `guest-or-auth` | `bookings.mock.json` | `default`, `guest`, `loading`, `skeleton`, `empty`, `error`, `offline` | `Not Started` |
+| `M6` | `C28` | My Bookings Hub *(incl. Pending Verification cards — no QR while unresolved)* | `/my-bookings` | `/my-bookings?tab=upcoming` | `MyBookingsScreen` | `guest-or-auth` | `bookings.mock.json` | `default`, `guest`, `pending-verification`, `unavailable`, `loading`, `skeleton`, `empty`, `error`, `offline` | `Not Started` |
 | `M6` | `C26` | Premium 3D Digital Ticket | `/tickets/:ticketId` | `/tickets/tkt-hms-0101-a` | `Ticket3DScreen` | `auth-required` | `tickets.mock.json`, `bookings.mock.json` | `default`, `valid`, `used`, `cancelled`, `offline`, `reduced-motion`, `not-found`, `error` | `Not Started` |
 | `M6` | `C27` | Ticket-Punch Validation *(sim only; no V07 app)* | `/tickets/:ticketId/validation` | `/tickets/tkt-hms-0101-a/validation?state=valid-punch` | `TicketPunchScreen` | `auth-required` | `tickets.mock.json` | `valid-punch`, `used`, `already-used`, `invalid`, `wrong-show`, `expired`, `cancelled`, `reduced-motion` | `Not Started` |
 | `M6` | `C29` | Gift Your Tickets (Send) | `/tickets/:ticketId/gift` | `/tickets/tkt-hms-0101-a/gift` | `GiftSendScreen` | `auth-required` | `tickets.mock.json`, `gifts.mock.json` | `default`, `ineligible`, `pending`, `accepted`, `unsuccessful`, `expired`, `offline` | `Not Started` |

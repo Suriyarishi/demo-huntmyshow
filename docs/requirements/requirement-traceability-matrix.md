@@ -1,7 +1,7 @@
 # HuntMyShow — Requirement Traceability Matrix (RTM, V1.3)
 
-**Source Authority:** `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` (Version 2.0, 16 Dec 2026)  
-**Missing Mandatory Input (`B1` — Open Blocker):** `HuntMyShow_Customer_App_Flow_Skill.md` — **NOT present in workspace; content NOT invented. `B1` remains open until the file is supplied, read, and reconciled against V2.0.**  
+**Source Authority:** `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` (Version 2.0, 16 Dec 2026) + verified `HuntMyShow_Customer_App_Flow_Skill.md` (V1.3, 18 Dec 2026)  
+**Blocker `B1` Status:** **RESOLVED** — `HuntMyShow_Customer_App_Flow_Skill.md` verified in project root and reconciled against V2.0 (34 `C` IDs, 45 routes, 6 gates aligned). **`B2–B7` remain pending.**  
 **Scope:** Customer App Only (`C01–C34`, **45 planned routes**: 40 customer + 3 system + 2 internal review). Admin (`S01–S10`, `V01–V06`), Scanner App (`V07`), Group Booking, Split-Bill, Standalone Food Delivery, and AI features are **Out of Scope**.
 
 ---
@@ -34,12 +34,12 @@
 - Recommended module sequence `M1 → M7` and baseline 12-column Work Status Sheet (`B2`).
 
 ### 1.4 Pending Approvals *(Founder / User Open Items)*
-- **`B1` (Open Blocker):** Supply **`HuntMyShow_Customer_App_Flow_Skill.md`** so it can be read & reconciled with V2.0 (only resolve `B1` after verifying the file!).
+- **`B1` (`RESOLVED` — 18 Dec 2026):** `HuntMyShow_Customer_App_Flow_Skill.md` verified in workspace root and reconciled with V2.0 `.docx` (`C01–C34`, 45 routes, 6 gates).
 - **`B2`:** Confirm adopting `docs/work-status/work-status-sheet.md`.
 - **`B3`:** `--semantic-success` (`#10B981`) vs. `#04BB49` (`1.01:1` collision): keep icon/outline separation or shift success hue?
 - **`B4`:** Confirm light mode (`#F7F8FC`) deferred from dark-only prototype (`#04BB49` fails `2.41:1` on `#F7F8FC`).
 - **`B5`:** Confirm `C27` punch-hole placement above the 68% perforation seam.
-- **`B6`:** Confirm `V2.0` responsive desktop website parity deferred while executing Customer App only.
+- **`B6`:** Confirm `V2.0` responsive desktop website parity deferred while executing Customer App only *(note: a desktop preview of the mobile app does **not** satisfy website parity)*.
 - **`B7`:** Final brand logo, typography, secondary colors, launch cities, venue partners, commission rules, food fulfilment rules, ad pricing, coupon sponsor eligibility, wallet provider/limits/benefits/split-pay, refund policy, gift eligibility/expiry/transfer rules, and cab referral partners.
 - **`FUT-AI-01`:** AI Smart Pick halo / `AI-Pick` `SeatNode` *(Unapproved future concept — quarantined in `huntmyshow_design_system_skill.md` §6)*.
 
@@ -52,9 +52,9 @@
 | `UX-DIR` | Internal Screen Directory *(hidden)* | M0 | `/screen-directory` | — | — | — | Planned |
 | `UX-PROTO` | Internal Prototype View *(hidden)* | M0 | `/prototype` | — | — | — | Planned |
 | `UX-FIGMA` | Internal Figma Export View *(hidden)* | M0 | `/figma-export` | — | — | — | Planned |
-| `C01` | Splash / entry, onboarding, guest browse | M1 | `/splash`, `/onboarding`, `/guest-entry` | `1.1` | `nav-m01-guest-entry`, `application-sitemap` | `hms-brand-mark.svg`, `city-skyline-3d.svg` | Planned (`B1`) |
-| `C02` | Login / OTP gate at checkout | M1 *(gate)* | `/login`, `/verify-otp` | `1.4–1.5` | `nav-m01-guest-entry`, `decision-checkout-auth-payment`, `error-recovery-flows` | `otp-shield-3d.svg` | Planned (`B1`) |
-| `C03` | City selection & GPS fallback | M1 | `/location-permission`, `/select-city` | `1.2–1.3` | `nav-m01-guest-entry`, `application-sitemap`, `error-recovery-flows` | `city-location-pin-3d.svg` | Planned (`B1`) |
+| `C01` | Splash / entry, onboarding, guest browse | M1 | `/splash`, `/onboarding`, `/guest-entry` | `1.1` | `nav-m01-guest-entry`, `application-sitemap` | `hms-brand-mark.svg`, `city-skyline-3d.svg` | Awaiting Module Selection |
+| `C02` | Login / OTP gate at checkout | M1 *(gate)* | `/login`, `/verify-otp` | `1.4–1.5` | `nav-m01-guest-entry`, `decision-checkout-auth-payment`, `error-recovery-flows` | `otp-shield-3d.svg` | Awaiting Module Selection |
+| `C03` | City selection, confirm/change & GPS fallback | M1 | `/location-permission`, `/select-city` | `1.2–1.3` | `nav-m01-guest-entry`, `application-sitemap`, `error-recovery-flows` | `city-location-pin-3d.svg` | Awaiting Module Selection |
 | `C04` | Home + ad placements *(M01 placeholder)* | M2 | `/home` | `2.0` | `application-sitemap`, `nav-m01-guest-entry`, `nav-movie-booking-flow`, `nav-event-ga-flow` | `cat-*-3d.svg` (7) | Planned |
 | `C05` | Movies listing | M2 | `/movies` | `2.0` | `nav-movie-booking-flow` | `cat-movies-3d.svg`, `empty-search-3d.svg` | Planned |
 | `C06` | Movie details (cinema template) | M2 | `/movies/:movieId` | `2.0` | `nav-movie-booking-flow`, `nav-last-mile-handoff` | — | Planned |
@@ -79,7 +79,7 @@
 | `C25` | Coupon reward (mock 20%) | M5 | `/rewards/coupon/:offerId` | `5.0` | `nav-movie-booking-flow`, `decision-checkout-auth-payment` | `coupon-ticket-3d.svg` | Planned (`B7`) |
 | `C26` | Premium 3D ticket | M6 | `/tickets/:ticketId` | `6.0` | `nav-movie-booking-flow`, `state-ticket-punch-lifecycle`, `error-recovery-flows` | `ticket-stub-ornament-3d.svg` | Planned |
 | `C27` | Ticket-punch animation (sim scan) | M6 | `/tickets/:ticketId/validation` | `6.0` | `nav-movie-booking-flow`, `state-ticket-punch-lifecycle` | `ticket-stub-ornament-3d.svg` | Planned (`B5`) |
-| `C28` | My Bookings *(includes pending-pay refs)* | M6 | `/my-bookings` | `6.0` | `application-sitemap`, `decision-checkout-auth-payment`, `state-gift-ownership-lifecycle` | `empty-bookings-3d.svg` | Planned |
+| `C28` | My Bookings *(incl. `Pending verification` — no QR while unresolved)* | M6 | `/my-bookings` | `6.0` | `application-sitemap`, `decision-checkout-auth-payment`, `state-gift-ownership-lifecycle` | `empty-bookings-3d.svg` | Planned |
 | `C29` | Gift your tickets (send) | M6 | `/tickets/:ticketId/gift` | `6.0` | `state-gift-ownership-lifecycle` | `gift-box-ticket-3d.svg` | Planned (`B7`) |
 | `C30` | Receive / claim gift (exclusive) | M6 | `/gifts/claim/:giftId` | `6.0` | `state-gift-ownership-lifecycle` | `gift-box-ticket-3d.svg` | Planned (`B7`) |
 | `C31` | Cancellation / refund | M6 | `/bookings/:bookingId/cancel` | `6.0` | `state-ticket-punch-lifecycle` | — | Planned (`B7`) |
@@ -98,6 +98,6 @@
 | Standalone Entry Scanner App (`V07`) | V2.0 p.06 / Design System §5 | Excluded (`C27` simulates scan trigger only) |
 | Group Booking & Split-Bill | User-Confirmed Scope | Excluded |
 | Standalone Food Delivery & Advertiser Self-Service Portal | V2.0 p.03 / p.07 / p.09 | Excluded |
-| **`FUT-AI-01` — AI Smart Pick Halo / `AI-Pick` SeatNode** | Design System §6 / V2.0 p.09 | Removed from active tokens/components; preserved as **Unapproved — Excluded** |
+| **`FUT-AI-01` — AI Smart Pick / Best View Auto-Pick / AI mood / auto coupon matching** | Design System §6 / Flow Skill §3 / V2.0 p.09 | Removed from active tokens/components; preserved as **Unapproved — Excluded** |
 | User Reviews & Advanced Loyalty | V2.0 p.09 | Excluded |
 | Real Backend / Live Payment / QR Auth / Partner APIs | V2.0 p.09 | Local mock JSON & simulated state only |

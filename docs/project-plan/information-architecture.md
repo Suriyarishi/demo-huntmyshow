@@ -1,6 +1,6 @@
 # HuntMyShow — Product Information Architecture (V1.1)
 
-**Status:** Conditionally Approved Architecture — **V1.3 Documentation** (Pending Missing `HuntMyShow_Customer_App_Flow_Skill.md` `B1` & Module Selection)  
+**Status:** **Ready for Module Selection — V1.3 Documentation** (`B1` Resolved: `HuntMyShow_Customer_App_Flow_Skill.md` verified & reconciled; `B2–B7` open)  
 **Scope:** Customer App Only (`C01–C34`) · 7 Modules · **45 Planned Routes** (40 Customer + 3 System + 2 Internal Review)  
 **Governance Separation:** 4-bucket split (`Company-Confirmed`, `User-Confirmed`, `Design Recommendations`, `Pending Approvals`) — see [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1.  
 **Benchmark:** BookMyShow functional UX only (original HuntMyShow nocturnal green `#04BB49` identity)
@@ -22,7 +22,7 @@ HuntMyShow does **not** force cinema assumptions onto non-movie listings. The di
 
 1. **Entry & Context Layer (`M1`)**
    - Brand splash & optional onboarding → Guest browsing enabled immediately
-   - Active city context (GPS-assisted or manual fallback; always editable from discovery)
+   - Active city context (GPS-assisted with **suggested-city review, confirm, or change** — plus immediate manual fallback if denied/unavailable; always editable from discovery)
    - Deferred authentication (`C02` OTP Login Gate — skipped at entry, enforced at Checkout `C19`, Wallet `C22–C24`, Gifts `C29–C30`, and Booking actions)
 2. **Discovery & Evaluation Layer (`M2`)**
    - Home (`C04`): City pill, Search icon, Hero featured rail, Category grid, Recommended cards, clearly badged Sponsored scrolling ad placements

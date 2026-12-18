@@ -3,7 +3,7 @@
 **Target Pipeline:** Google Antigravity → HTML-to-Design Pro → Figma Auto-Layout Components  
 **Active Scope:** **Customer App Only (`C01–C34`)** — Future Admin (`S01–S10`, `V01–V06`) and Venue Scanner (`V07`) references are quarantined in **Section 5**. Unapproved enhancement ideas are quarantined in **Section 6**.  
 **Aesthetic Direction (Working Proposal — Pending Final Founder Approval):** Nocturnal Cinema & Electric Emerald (`#04BB49` Primary, Original HuntMyShow Brand Identity)  
-**Blocker Note:** `HuntMyShow_Customer_App_Flow_Skill.md` is missing from the repository (`B1`); flow references below are derived solely from `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` until supplied or waived.
+**Blocker Note (`B1` Resolved):** `HuntMyShow_Customer_App_Flow_Skill.md` (V1.3, 18 Dec 2026) has been verified and reconciled against `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx`. See `docs/requirements/requirement-traceability-matrix.md` §1 for the 4-bucket governance legend (`Company-Confirmed V2.0`, `User-Confirmed`, `Design Recommendations`, `Pending Approvals`).
 
 ---
 
@@ -100,4 +100,4 @@ Apply strictly to active Customer App screens (`C01–C34`):
 
 | Concept ID | Concept Name | Original Draft Reference | Reason Preserved Separately | Approval Status |
 | :-: | :--- | :--- | :--- | :---: |
-| `FUT-AI-01` | **AI Smart Pick Halo** (`--brand-violet` halo & `AI-Pick` pulsing ring on `SeatNode` in `C13`) | Earlier draft of Design System §1 & §3 | Removed from active Phase 1 Customer App tokens & `SeatNode` spec; conflicts with V2.0 p.09 scope boundary excluding AI features | **Unapproved — Excluded** |
+| `FUT-AI-01` | **AI Smart Pick Halo** (`--brand-violet` halo & `AI-Pick` pulsing ring on `SeatNode` in `C13`), plus **Best View Auto-Pick**, **AI mood suggestions**, and **automatic coupon matching** | Earlier draft of Design System §1 & §3; Flow Skill §3 | Removed from active Phase 1 Customer App tokens & `SeatNode` spec; conflicts with V2.0 p.09 scope boundary excluding AI features | **Unapproved — Excluded** |

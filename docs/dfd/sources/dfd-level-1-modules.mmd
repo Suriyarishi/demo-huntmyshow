@@ -58,7 +58,7 @@ flowchart TD
     P5 <-->|"Pay req / status, offer, txn ref"| Pay
     P5 <-->|"Recharge/debit / balance & promo"| Wal
     P5 <-->|"Wallet cache sync"| D5
-    P5 -->|"Confirmed booking & tickets"| D6
+    P5 -->|"Confirmed or pending-pay ref"| D6
 
     Cust -->|"View ticket, gift, cancel, help"| P6
     P6 -->|"3D ticket, punch, gift, refund, help"| Cust

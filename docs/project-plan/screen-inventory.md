@@ -1,13 +1,14 @@
 # HuntMyShow — Screen Inventory (`C01–C34`, V1.3)
 
 **Note:** Per `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` p.08, the **34 screen groups** represent the functional design inventory — not a fixed Figma frame count. Sub-screens, bottom sheets, dialogs, and interaction states expand frame count during Gate 3–5. **No screens have been designed or implemented yet.**  
+**Wider Brief Note:** V2.0 also requires responsive website parity (tracked as open decision **`B6`**; a mobile preview on desktop does not satisfy website parity).  
 **Governance Note:** `C01–C34` screen requirements are **Company-Confirmed (V2.0)**; specific UI layout proposals (e.g., `Skip Food →` styling, punch above 68% seam, `#090A0F` button ink) are **Design Recommendations**; commercial/policy parameters remain **Pending Founder Decisions** — see [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1. **Named URL routing & preview states:** see [screen-route-registry.md](screen-route-registry.md).
 
 | ID | Screen Group | Mod | Figma Frame ID | Sub-Screens / Bottom Sheets / Dialogs | Key Requirements & States |
 | :-: | :--- | :-: | :--- | :--- | :--- |
 | `C01` | Splash / Entry | M1 | `HMS-Cust/C01-Splash` | Splash · Optional 2–3 slide onboarding · Guest continue | Auto-route returning users; zero forced login |
 | `C02` | Login / Sign-Up (OTP) | M1 *(gate)* | `HMS-Cust/C02-LoginOTP` | Mobile input · OTP input · Resend timer · Error dialog · Checkout-gate sheet | Guest gate at `C19`, Wallet, Gifts, Profile; preserves caller draft |
-| `C03` | City Selection | M1 | `HMS-Cust/C03-CitySelect` | Location primer · Popular cities · Search list · Permission-denied fallback | Also opens as quick-switch sheet from header |
+| `C03` | City Selection | M1 | `HMS-Cust/C03-CitySelect` | Location primer · Suggested city review (confirm/change) · Popular cities · Search list · Permission-denied fallback | Also opens as quick-switch sheet from header |
 | `C04` | Home | M2 | `HMS-Cust/C04-Home` | Hero carousel · Category strip · Recommended · Sponsored scrolling ad banners | Clearly badge ads; city + search accessible |
 | `C05` | Movies | M2 | `HMS-Cust/C05-Movies` | Now Showing / Upcoming tabs · Language/Genre/Format filter sheet | `2:3` poster ratio; availability state |
 | `C06` | Movie Details | M2 | `HMS-Cust/C06-MovieDetail` | Subtle hero tint · Synopsis · Cast/cert/duration/format · Venue directions link · `Book Tickets` | Movie-only metadata template |
@@ -32,11 +33,11 @@
 | `C25` | Coupon Reward | M5 | `HMS-Cust/C25-CouponReward` | Post-booking reward card · Code copy · Validity/T&C · Used/Expired states | Sample `20%` marked mock data only |
 | `C26` | Premium 3D Ticket | M6 | `HMS-Cust/C26-3DTicket` | `Ticket3DCard` (perforation at 68%) · Legible QR · Per-ticket swipe carousel | Reduced-motion static fallback; offline cached view |
 | `C27` | Ticket-Punch Animation | M6 | `HMS-Cust/C27-TicketPunch` | Prototype validation simulator · `PunchHoleOverlay` above 68% seam · `TICKET USED` stamp · Scan error banners | Never punches on failed scan; per-ticket state |
-| `C28` | My Bookings | M6 | `HMS-Cust/C28-MyBookings` | 5 tabs: Upcoming, Past, Used, Cancelled, Gifted/Received · Order detail sheet | Auth-guarded with friendly guest empty state |
+| `C28` | My Bookings | M6 | `HMS-Cust/C28-MyBookings` | 5 tabs (Upcoming, Past, Used, Cancelled, Gifted/Received) · **`Pending verification` card** (ref, status, `Check status`, `Help`; **no QR issued while unresolved**) · Unavailable & guest sign-in states | Auth-guarded with friendly guest empty state |
 | `C29` | Gift Your Tickets | M6 | `HMS-Cust/C29-GiftSend` | Eligible ticket picker · Recipient name/contact · Optional note · Review & Send · Status tracker | Pending/accepted/unsuccessful/expired |
 | `C30` | Receive a Gift | M6 | `HMS-Cust/C30-GiftClaim` | Claim preview · Accept/Decline confirm · Ownership transfer receipt | Exclusive ownership — sender revoked on accept |
 | `C31` | Cancellation / Refund | M6 | `HMS-Cust/C31-CancelRefund` | Eligibility check · Ticket/item picker · Refund breakdown · Policy · Status tracker | Pending/completed/failed/unavailable |
-| `C32` | Support / Policies | M6 | `HMS-Cust/C32-Support` | Booking-linked help · FAQs · Lost ticket & gift support · Contact form · Legal/Privacy/Refund | Reachable from `C10` & `C28` |
+| `C32` | Support / Policies | M6 | `HMS-Cust/C32-Support` | Booking-linked help (**incl. unresolved payment help**) · FAQs · Lost ticket & gift support · Contact form · Legal/Privacy/Refund | Reachable from `C10`, `C20` & `C28` |
 | `C33` | Get Directions | M7 | `HMS-Cust/C33-Directions` | Venue address card · `Open in Google Maps` preview sheet · Permission/app-missing fallback · Copy address | External handoff only |
 | `C34` | Book a Cab | M7 | `HMS-Cust/C34-BookCab` | Third-party partner notice (prefilled dest) · Partner picker mock · Unavailable state | Zero HuntMyShow-operated cab service |
 

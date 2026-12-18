@@ -1,22 +1,24 @@
 flowchart TD
-    Launch["First / App Launch (C01 Splash)"] --> RetCheck{"Returning User\n& City Set?"}
-    RetCheck -->|"Yes"| Home["Home (C04)\n(Active City Loaded)"]
+    Launch["First / App Launch (C01 Splash)"] --> RetCheck{"Returning User\n& Saved City?"}
+    RetCheck -->|"Yes"| Home["Home (C04)\n(Placeholder Pending M2)"]
     RetCheck -->|"No (First Launch)"| OnbCheck{"Show Optional\nOnboarding?"}
-    OnbCheck -->|"View Slides"| Onb["Optional Onboarding\n(2-3 Skippable Slides)"]
-    OnbCheck -->|"Skip"| Guest["Guest Browsing Entry\n(No Forced Login)"]
+    OnbCheck -->|"View Slides"| Onb["Optional Onboarding\n(Skip From Any Slide)"]
+    OnbCheck -->|"Skip"| Guest["Guest Browsing Entry\n(Explore as Guest)"]
     Onb -->|"Skip / Done"| Guest
 
-    Guest --> CityStart["City Selection (C03)\nLocation Primer"]
-    CityStart --> LocPerm{"Allow Location\nPermission?"}
-    LocPerm -->|"Allow"| GPSDetect["Auto-Detect City\n(Simulated GPS)"]
-    GPSDetect -->|"City Found"| Persist["Persist City &\nGuest Context"]
-    GPSDetect -->|"Lookup Failed"| Manual["Popular Cities &\nManual City Search"]
-    LocPerm -->|"Deny / Skip"| Manual
+    Guest --> CityStart["City Setup (C03-A)\nLocation Primer"]
+    CityStart --> LocPerm{"Use Location or\nChoose Manually?"}
+    LocPerm -->|"Use Location"| GPSDetect{"City Detected\n(Simulated GPS)?"}
+    GPSDetect -->|"Yes"| Suggest["Review Suggested City\n(C03-D: Confirm / Change)"]
+    Suggest -->|"Confirm"| Persist["Save Selected City\n& Guest Context"]
+    Suggest -->|"Change"| Manual["Popular Cities &\nManual City Search (C03-B/C)"]
+    GPSDetect -->|"Denied / Unavailable"| Manual
+    LocPerm -->|"Manual"| Manual
 
     Manual --> SearchMatch{"City Selected\n/ Match Found?"}
-    SearchMatch -->|"No Match"| NoMatch["Empty State +\nClear / Popular Chips"]
+    SearchMatch -->|"No Match"| NoMatch["No Cities Found\n+ Clear Search"]
     NoMatch --> Manual
-    SearchMatch -->|"Yes"| Persist
+    SearchMatch -->|"Select"| Persist
     Persist --> Home
 
-    Home -.->|"Optional Sign-In / Checkout Gate"| OTP["Deferred OTP Auth (C02)"]
+    Home -.->|"Optional / Checkout Gate"| OTP["Deferred OTP Auth (C02)\n(Recheck Hold on Return)"]

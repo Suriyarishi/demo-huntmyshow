@@ -3,7 +3,7 @@ flowchart TD
     Sum --> AuthCheck{"Authenticated?"}
     AuthCheck -->|"Guest"| Gate["OTP Login Gate (C02)"]
     Gate -->|"Cancel"| Sum
-    Gate -->|"Verified (Cart Kept)"| Pay["Checkout (C19)"]
+    Gate -->|"Verified (Cart Kept, Recheck Hold)"| Pay["Checkout (C19)"]
     AuthCheck -->|"Yes"| Pay
 
     Pay --> Mode{"Payment Mode"}

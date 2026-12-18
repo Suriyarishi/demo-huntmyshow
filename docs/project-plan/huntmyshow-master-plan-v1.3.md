@@ -1,7 +1,7 @@
 # HuntMyShow — Customer App Master Project Plan (V1.3)
 
-> **Status:** **Planning Review Corrections V1.3 Applied — Awaiting Approval & Module Selection.**  
-> **Hard Gate Notice:** Zero application screens, zero `src/` code, zero `public/assets/` 3D SVG illustrations, zero `vercel.json`, and zero `node_modules` dependencies have been created. Implementation begins only after you select a single **module name** (and resolve/waive **`B1`**). Do **not** push changes until approved.
+> **Status:** **Final Planning Verification Complete (`B1` Resolved) — Awaiting Module Selection.**  
+> **Hard Gate Notice:** Zero application screens, zero `src/` code, zero `public/assets/` 3D SVG illustrations, zero `vercel.json`, and zero `node_modules` dependencies have been created. Implementation begins only after you explicitly select a single **module name** (starting at Gate 1). `B2–B7` remain open.
 
 ---
 
@@ -9,7 +9,7 @@
 
 | # | V1.3 Review Item | Resolution Applied |
 | :-: | :--- | :--- |
-| 1 | **`HuntMyShow_Customer_App_Flow_Skill.md` (`B1`)** | Re-scanned workspace recursively: **file still absent** (`Test-Path` = `False`). Content **not** invented; **`B1` remains OPEN** until supplied and reconciled with V2.0. |
+| 1 | **`HuntMyShow_Customer_App_Flow_Skill.md` (`B1`)** | **Verified & RESOLVED** (`312` lines, V1.3, 18 Dec 2026) — reconciled cleanly against `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx`, `huntmyshow_design_system_skill.md`, `HuntMyShow_3D_SVG_Graphics_Skill.md`, and this plan. **No conflicts blocking Gate 1.** |
 | 2 | **Preserve 40 Customer + 3 System Routes** | Verified and preserved all **40** customer routes (`C01–C34`) + **3** existing system/internal routes (`/`, `/screen-directory`, `*`). |
 | 3 | **Add `/prototype` & `/figma-export`** | Added both internal review routes (hidden from customer nav) → total **`45` routes**. Documented interactive mobile-first `/prototype` shell & static frozen `html.to.design`-ready `/figma-export` artboard gallery. |
 | 4 | **Resolve GA Quantity Flow Mismatch** | Unified across IA, DFD L1 subtitle/edge, `nav-event-ga-flow`, `module-dependency-map`, `screen-inventory`, `screen-route-registry`, and RTM: **seated `C13` retains standalone `C12`**, while **GA `C14` embeds the `C12` qty-limit rule inline** (zero duplicate qty screen). |
@@ -25,12 +25,12 @@
 
 | ID | Item | Status | Notes |
 | :-: | :--- | :---: | :--- |
-| **`B1`** | **`HuntMyShow_Customer_App_Flow_Skill.md`** | **OPEN BLOCKER** | Missing from workspace; resolve **only after** reading & reconciling against V2.0 |
+| **`B1`** | **`HuntMyShow_Customer_App_Flow_Skill.md`** | **RESOLVED** | Verified & reconciled against V2.0 (18 Dec 2026) — all 34 `C` IDs, 45 routes, and 6 gates match |
 | `B2` | Baseline 12-column Work Status Sheet | Open | Confirm adopting [work-status-sheet.md](../work-status/work-status-sheet.md) |
 | `B3` | `#04BB49` vs `#10B981` (`1.01:1` collision) | Open | Keep icon/outline/label separation vs shift `--semantic-success` hue |
 | `B4` | Light mode (`#F7F8FC`) | Open | Confirm dark-theme-only prototype (`#04BB49` fails `2.41:1` on `#F7F8FC`) |
 | `B5` | `C27` punch-hole placement | Open | Confirm `44px` cutout centered above 68% perforation seam for QR legibility |
-| `B6` | Responsive desktop web parity (`V2.0`) | Open | Confirm deferred while executing Customer App only |
+| `B6` | Responsive desktop web parity (`V2.0`) | Open | Confirm deferred while executing Customer App only *(note: a desktop preview of the mobile app does **not** satisfy website parity)* |
 | `B7` | Commercial, legal & partner rules | Open | Logo, cities, wallet limits/benefits/split-pay, refund policy, gift rules, sponsor/commission, cab partners |
 | `FUT-AI-01` | AI Smart Pick (`SeatNode` halo) | Excluded | Quarantined in [huntmyshow_design_system_skill.md](../../huntmyshow_design_system_skill.md) §6 |
 
@@ -68,12 +68,13 @@
 
 ---
 
-## 4. Source Files (Root Baseline)
+## 4. Source Files (Root Baseline — All 4 Verified Present)
 - [HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx](../../HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx)
+- [HuntMyShow_Customer_App_Flow_Skill.md](../../HuntMyShow_Customer_App_Flow_Skill.md) *(verified & reconciled — `B1` resolved)*
 - [huntmyshow_design_system_skill.md](../../huntmyshow_design_system_skill.md) *(Customer App §1–§4 separated from Admin/Scanner §5 and unapproved `FUT-AI-01` §6)*
 - [HuntMyShow_3D_SVG_Graphics_Skill.md](../../HuntMyShow_3D_SVG_Graphics_Skill.md)
 
 ---
 
 ## 5. Next Action
-Review V1.3, upload **`HuntMyShow_Customer_App_Flow_Skill.md`** when ready (to resolve `B1`), confirm whether to commit/push, and specify the **single module name** to begin at Gate 1 (recommended: **Guest Entry & City Setup**).
+Planning verification is complete (`B1` resolved; `B2–B7` remain pending). Specify the **single module name** to begin at Gate 1 (recommended: **Guest Entry & City Setup**).
