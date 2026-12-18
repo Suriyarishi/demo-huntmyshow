@@ -1,4 +1,4 @@
-# HuntMyShow — Screen Inventory (`C01–C34`, V1.1)
+# HuntMyShow — Screen Inventory (`C01–C34`, V1.3)
 
 **Note:** Per `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` p.08, the **34 screen groups** represent the functional design inventory — not a fixed Figma frame count. Sub-screens, bottom sheets, dialogs, and interaction states expand frame count during Gate 3–5. **No screens have been designed or implemented yet.**  
 **Governance Note:** `C01–C34` screen requirements are **Company-Confirmed (V2.0)**; specific UI layout proposals (e.g., `Skip Food →` styling, punch above 68% seam, `#090A0F` button ink) are **Design Recommendations**; commercial/policy parameters remain **Pending Founder Decisions** — see [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1. **Named URL routing & preview states:** see [screen-route-registry.md](screen-route-registry.md).
@@ -16,9 +16,9 @@
 | `C09` | Search | M2 | `HMS-Cust/C09-Search` | Recent & trending · Live suggestions · Tabbed results · Filter sheet · No-results | Instant clear; city-scoped notice |
 | `C10` | Profile | M2 | `HMS-Cust/C10-Profile` | Guest sign-in banner vs User card · Bookings, Wallet, Gifts, Offers, Help, Legal · Logout confirm | Keeps 5-tab bar uncluttered |
 | `C11` | Show / Slot Selection | M3 | `HMS-Cust/C11-ShowSlots` | Date strip · Format/language filter · `VenueShowCard` accordion · Admission slot list | Wrapping `ShowtimePill`, tabular price + availability bar |
-| `C12` | Ticket Quantity | M3 | `HMS-Cust/C12-TicketQty` | Stepper / qty chips (1–max placeholder) · Tier price preview · Continue | Adapts copy for seats vs GA passes |
+| `C12` | Ticket Quantity | M3 | `HMS-Cust/C12-TicketQty` | Seated path: stepper/chips (1–max placeholder) · Tier preview · Continue *(rule reused inline in `C14`)* | Avoids duplicate qty screen on GA events |
 | `C13` | Seat Map | M3 | `HMS-Cust/C13-SeatMap` | Screen/stage arc · Zoom/pan map · Price zone legend · Live summary bar | Accessible border/pattern/`×` states *(no AI-Pick — quarantined in Design System §6)* |
-| `C14` | General Admission | M3 | `HMS-Cust/C14-GeneralAdm` | Tier cards (General/VIP/Early Bird) · Per-tier stepper · Entry rule note | Standing concerts, museums, govt/public events |
+| `C14` | General Admission | M3 | `HMS-Cust/C14-GeneralAdm` | Tier cards (General/VIP/Early Bird) · **Inline per-tier stepper (`C12` qty-limit rule)** · Entry rule note | Standing concerts, museums, govt/public events *(no forced seat map, no duplicate `C12` step)* |
 | `C15` | Cafeteria / Food Menu | M4 | `HMS-Cust/C15-FoodMenu` | Category tabs · Veg/Non-veg filter · `FoodComboCard` · Floating cart bar · `Skip Food →` | Hidden when `hasCafeteria === false`; optional only |
 | `C16` | Food Item / Food Cart | M4 | `HMS-Cust/C16-FoodCart` | Variant/size sheet · Cart drawer · Pickup instruction card · Price-change / sold-out notice | Food-only subtotal separated from tickets |
 | `C17` | Booking Summary | M5 | `HMS-Cust/C17-Summary` | Hold timer · Edit rows (show/seats/food) · Itemized bill · Cancellation rules | Edit without losing context where possible |
@@ -42,7 +42,15 @@
 
 ---
 
-## 2. Ten Mandatory Interaction States (+ Domain States)
+## 2. Internal UX Review Views (Outside Customer Navigation)
+
+| ID | View Name | Route | Purpose | Status |
+| :-: | :--- | :--- | :--- | :---: |
+| `UX-DIR` | Screen Directory | `/screen-directory` | Module-grouped index, copy/open active implemented screens only, search/filter | `Not Started` |
+| `UX-PROTO` | Prototype View | `/prototype` | Interactive mobile-first customer experience, history & deterministic mock simulation | `Not Started` |
+| `UX-FIGMA` | Figma Export View | `/figma-export` | Static frozen HTML artboards reusing real components & tokens for `html.to.design` (all states, dialogs, sheets, overlays) | `Not Started` |
+
+## 3. Ten Mandatory Interaction States (+ Domain States)
 
 Every screen implements **applicable** states via `data-state` attributes:
 - **Standard 10:** `default` · `loading` · `skeleton` · `empty` · `error` · `success` · `disabled` · `selected` · `offline` · `permission-denied`

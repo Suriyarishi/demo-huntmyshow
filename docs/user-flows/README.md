@@ -34,7 +34,7 @@ These diagrams describe **screen navigation, decisions, states, and error recove
 
 ### 2.2 Journey B — General-Admission Event (Standing Concert / Museum / Public)
 
-`C01/C03` → `C04/C07` → `C08` *(organizer, window, entry rules)* → `C11` *(slot)* → `C14` *(General/VIP tiers — no seat map forced)* → `C15` *(auto-bypassed if no venue menu)* → `C17` → `C02` *(guest auth gate)* / `C19–C20` *(payment resolution)* → `C21` *(confirmation)* → `C26–C27` *(per-ticket consumption)* → `C33–C34`.
+`C01/C03` → `C04/C07` → `C08` *(organizer, window, entry rules)* → `C11` *(slot)* → `C14` *(General/VIP tiers — embeds `C12` qty-limit rule inline; no forced seat map or duplicate qty screen)* → `C15` *(auto-bypassed if no venue menu)* → `C17` → `C02` *(guest auth gate)* / `C19–C20` *(idempotent submit lock + pending recovery)* → `C21` *(confirmation)* → `C26–C27` *(per-ticket consumption)* → `C33–C34`.
 
 ### 2.3 Journey C — Secondary Lifecycle Flows
 - **Wallet Recharge & Pay:** `C10 → C22 → C23 (mock limits) → C19/C24` (cash balance separated from promo benefit; insufficient shortcut preserves hold).

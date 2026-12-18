@@ -24,7 +24,8 @@
 | :--- | :--- | :---: | :--- |
 | `C04–C09` | `C03` (`cityId`) | Soft | Default mock city banner + prompt to switch |
 | `C11` | `C06` or `C08` (`entityId`, `type`) | Hard | Route back to `C04` Home with friendly error toast |
-| `C13` / `C14` | `C11` (`showId`/`slotId`), `C12` (`qty`) | Hard | Return to `C11` if slot becomes `sold-out` |
+| `C13` | `C11` (`showId`), `C12` (`qty`) — seated path | Hard | Return to `C11` if show becomes `sold-out` |
+| `C14` | `C11` (`slotId`) — **embeds `C12` qty-limit rule inline** (no duplicate screen) | Hard | Return to `C11` if slot becomes `sold-out` |
 | `C15` / `C16` | `C13` or `C14` + `venue.hasCafeteria` | Conditional | Auto-skip silently to `C17` |
 | `C17` | Valid `D3` draft & live `holdTimer` | Hard | Expired hold → modal + redirect back to `C11` preserving entity |
 | `C19` / `C24` | `C17` + `C02` authenticated session | Hard Auth Gate | Dismissing `C02` returns user to `C17` with draft intact |

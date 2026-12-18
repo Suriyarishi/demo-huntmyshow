@@ -38,7 +38,7 @@ flowchart TD
     D1 -->|"cityId, guestFlag"| P2
     P2 <-->|"Catalog read/cache"| D2
 
-    Cust -->|"Date, slot, qty, seats or GA tiers"| P3
+    Cust -->|"Date, slot, qty/limit (seated C12 or GA C14), seats or tiers"| P3
     P3 -->|"Seat map, GA tiers & hold status"| Cust
     P3 <-->|"Slot & hold req / layout & tiers"| Cat
     D2 -->|"Venue seating metadata"| P3

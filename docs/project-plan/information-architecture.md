@@ -1,8 +1,8 @@
 # HuntMyShow — Product Information Architecture (V1.1)
 
-**Status:** Conditionally Approved Architecture — V1.1 Documentation (Pending Missing `HuntMyShow_Customer_App_Flow_Skill.md` & Gate 1)  
-**Scope:** Customer App Only (`C01–C34`) · 7 Modules  
-**Governance Separation:** Core dual-paradigm support and `C01–C34` scope are **Company-Confirmed (V2.0)**; specific nav choices (e.g., hiding bottom tab bar `C11–C20`, single-header pill layout, `C02` as bottom sheet) are **Design Recommendations**; commercial/policy parameters remain **Pending Founder Decisions** (see [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1).  
+**Status:** Conditionally Approved Architecture — **V1.3 Documentation** (Pending Missing `HuntMyShow_Customer_App_Flow_Skill.md` `B1` & Module Selection)  
+**Scope:** Customer App Only (`C01–C34`) · 7 Modules · **45 Planned Routes** (40 Customer + 3 System + 2 Internal Review)  
+**Governance Separation:** 4-bucket split (`Company-Confirmed`, `User-Confirmed`, `Design Recommendations`, `Pending Approvals`) — see [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1.  
 **Benchmark:** BookMyShow functional UX only (original HuntMyShow nocturnal green `#04BB49` identity)
 
 ---
@@ -31,7 +31,8 @@ HuntMyShow does **not** force cinema assumptions onto non-movie listings. The di
    - Unified Search (`C09`): Movies, events, venues, attractions; suggestions, recent queries, filters, empty recovery
    - Profile Hub (`C10`): Account summary, My Bookings, Wallet, Gifts, Offers/Coupons, Support/Legal, Logout
 3. **Selection & Optional Add-On Layer (`M3` + `M4`)**
-   - Show / Slot Picker (`C11`) → Ticket Quantity (`C12`) → `C13` Seat Map OR `C14` General Admission Tiers
+   - **Seated path:** Show Picker (`C11`) → Ticket Quantity (`C12`) → Interactive Seat Map (`C13`)
+   - **General-Admission path (V1.3 unified):** Slot Picker (`C11`) → General Admission Tiers (`C14`), which **embeds the `C12` quantity-limit rule/component inline** (no duplicate quantity screen)
    - Conditional Venue Cafeteria (`C15`–`C16`): Shown **only** when `venue.hasCafeteria === true`; prominent `Skip Food →` CTA; hidden automatically when venue has no menu; add-on only (never standalone food delivery)
 4. **Transaction, Offers & Wallet Layer (`M5`)**
    - Booking Summary (`C17`): Itemized tickets/food, fees/taxes, discount slot, live hold timer (`tabular-nums`), edit-in-place
@@ -76,7 +77,10 @@ HuntMyShow does **not** force cinema assumptions onto non-movie listings. The di
 ### 3.5 Named Screen Routing & Internal UX Review Console
 - Every full-page screen exposes a unique lowercase kebab-case URL via **React Router DOM (`BrowserRouter`)** with dynamic IDs (`:movieId`, `:eventId`, `:venueId`, `:showId`, `:slotId`, `:bookingId`, `:ticketId`, `:giftId`, `:offerId`) and zero sensitive info (OTPs, phone numbers, tokens) in URLs — see [screen-route-registry.md](screen-route-registry.md).
 - **`/home` Transition Placeholder Rule:** Until Module 02 is approved, `/home` renders only a minimal transition placeholder.
-- **`/screen-directory` (Internal Review Only):** Module-grouped UX review page with copy/open actions, search & module filters, status & preview states — **never** exposed in customer tabs, header, or profile navigation.
+- **Internal Review Views (Strictly Outside Customer Navigation):**
+  - `/screen-directory` (`UX-DIR`): Module-grouped index, copy/open active implemented screens only, search & module filters.
+  - `/prototype` (`UX-PROTO`): Interactive mobile-first customer experience with live navigation, browser history, and deterministic mock simulation.
+  - `/figma-export` (`UX-FIGMA`): Static frozen HTML artboards reusing the exact same components & tokens for `html.to.design` Figma export (all states, dialogs, sheets, overlays).
 
 ### 3.6 Responsive Website Parity Hook (Future Scope Note)
 Desktop web parity is not built in this Customer App phase, but flex/grid layouts and locked aspect ratios (`2:3`, `16:9`, `1:1`) keep the same 5 top-level sections convertible to a horizontal desktop header later.

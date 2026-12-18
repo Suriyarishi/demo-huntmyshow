@@ -1,4 +1,4 @@
-# HuntMyShow — Approval Gates, Technical Stack & Accessibility Plan (V1.1)
+# HuntMyShow — Approval Gates, Technical Stack & Accessibility Plan (V1.3)
 
 ## 1. Six-Gate Module Execution Protocol
 
@@ -10,7 +10,7 @@ No module begins until the user explicitly provides its **module name** (and man
 | **Gate 2** | **DFD, User Flows & Screen Inventory** | Module-specific DFD Level 2 (`.mmd` + `.svg`) balanced against Level 1, user flows, decision/state/error flows, screen & sheet list (Phases C–D) | User approves balanced DFD & flows |
 | **Gate 3** | **UX Architecture & Wireframe Direction** | Layout hierarchy, content grouping, component mapping, responsive constraints, UX laws rationale (Phase E) | User approves structural direction |
 | **Gate 4** | **High-Fidelity Design & SVG Graphics** | Design tokens applied (`#04BB49` / `#090A0F` dark theme), original module-only 3D SVG assets & Manifest entries (Phases F–G) | User approves visuals & SVG assets |
-| **Gate 5** | **Interactive Prototype & Navigation** | React/Vite/TS/React Router DOM/Tailwind module screens, `src/routes/routeRegistry.ts` updates, `/screen-directory` active links (implemented only), `/home` minimal placeholder while M02 unbuilt, local mock JSON, CSS micro-interactions & navigation wiring (Phases H–I) | User approves interactive flows & direct URL previews |
+| **Gate 5** | **Interactive Prototype & Navigation** | React/Vite/TS/React Router DOM/Tailwind module screens, `src/routes/routeRegistry.ts` updates, `/screen-directory` (implemented only), `/prototype` mobile-first review shell, `/figma-export` static frozen artboards, `/home` minimal placeholder while M02 unbuilt, local mock JSON & CSS micro-interactions (Phases H–I) | User approves interactive flows, direct URLs & artboards |
 | **Gate 6** | **UX Audit, Accessibility Testing & Completion Report** | Live browser QA, keyboard/focus/screen-reader/reduced-motion/contrast/responsive verification, Vercel build + `vercel.json` SPA deep-link/404/root-relative asset checks, Work Status Sheet update, Completion Report (Phases J–K) | User approves module completion |
 
 ---

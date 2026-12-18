@@ -2,9 +2,9 @@ flowchart LR
     Home["Home (C04)"] --> Events["Events & Attractions (C07)"]
     Events --> Detail["Event Details (C08)"]
     Detail --> Slot["Admission Slot (C11)"]
-    Slot --> Tiers["GA / VIP Tiers (C14)"]
+    Slot --> Tiers["GA / VIP Tiers (C14)\nEmbeds C12 Qty-Limit Rule"]
     Tiers --> FoodCheck{"Venue Has Menu?"}
     FoodCheck -->|"Yes"| Menu["Cafeteria (C15)"]
-    Menu -->|"Skip or Add"| Summary["Summary + Timer (C17)"]
+    Menu -->|"Add / Skip"| Summary["Summary + Timer (C17)"]
     FoodCheck -->|"No (Auto-Bypass)"| Summary
-    Summary --> Next["Checkout Auth, Payment (C02/C19-C20)\n-> Confirm (C21) -> Ticket (C26-C27)"]
+    Summary --> Next["Auth (C02) / Pay (C19-C20)\n-> Confirm (C21) -> Ticket (C26-C27)"]

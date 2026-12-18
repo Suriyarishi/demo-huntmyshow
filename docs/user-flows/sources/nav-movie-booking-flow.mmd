@@ -18,9 +18,12 @@ flowchart TD
     Gate -->|"Verified (Cart Kept)"| Checkout["Checkout (C19)"]
     AuthCheck -->|"Yes"| Checkout
 
-    Checkout --> PayRes["Payment Resolution (C20)"]
-    PayRes -->|"Pending / Unresolved"| Lock["Refresh Status (Double-Pay Locked)"]
-    PayRes -->|"Failed / Cancelled (Hold Valid)"| Checkout
-    PayRes -->|"Hold Expired"| Slots
-    PayRes -->|"Confirmed"| Confirm["Confirmation (C21) + Coupon (C25)"]
+    Checkout --> PayRes["Payment Status (C20)\n(Idempotent Submit Lock)"]
+    PayRes -->|"Pending / Unresolved"| Unres["Unresolved Lock (No Dup Pay)\nPoll Status / C28 Ref / C32 Help"]
+    Unres -->|"Poll: Confirmed"| Confirm["Confirmation (C21) + Coupon (C25)"]
+    Unres -->|"Poll: Failed"| RetryChk{"Hold Valid?"}
+    PayRes -->|"Failed / Cancelled"| RetryChk
+    RetryChk -->|"Yes (Retry Unlocked)"| Checkout
+    RetryChk -->|"Hold Expired"| Slots
+    PayRes -->|"Confirmed"| Confirm
     Confirm --> Ticket["3D Digital Ticket (C26) & Punch (C27)"]
