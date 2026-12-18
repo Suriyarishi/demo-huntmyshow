@@ -1,0 +1,12 @@
+flowchart LR
+    M1["M1 Entry, City & Auth Gate (C01-C03)"] --> M2["M2 Discovery & Search (C04-C10)"]
+    M1 -.->|"C02 Auth Gate"| M5["M5 Summary, Wallet & Checkout (C17-C25)"]
+    M1 -.->|"C02 Auth Gate"| M6["M6 3D Ticket, Punch & Gift (C26-C32)"]
+    M2 --> M3["M3 Show, Seat & Pass (C11-C14)"]
+    M3 -->|"If Menu"| M4["M4 Food & Cafeteria (C15-C16)"]
+    M3 -->|"No Menu"| M5
+    M4 --> M5
+    M5 --> M6
+    M2 -.->|"C06/C08"| M7["M7 Last-Mile Companion (C33-C34)"]
+    M5 -.->|"C21"| M7
+    M6 -.->|"C26/C28"| M7

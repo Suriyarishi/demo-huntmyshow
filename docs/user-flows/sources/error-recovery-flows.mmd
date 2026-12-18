@@ -1,0 +1,7 @@
+flowchart TD
+    E1["GPS Permission Denied"] --> R1["Manual City Search & Pick (C03)"]
+    E2["OTP Invalid / Expired"] --> R2["Clear Inline Error + Resend Timer (C02)"]
+    E3["Seat Hold Expired"] --> R3["Release Alert + Jump to Slots (C11)"]
+    E4["Payment Pending / Unresolved"] --> R4["Lock Retry + Status Poll + Help (C20)"]
+    E5["Offline at Venue Gate"] --> R5["Cached 3D Ticket + Last-Synced Tag (C26)"]
+    E6["Maps / Cab App Unavailable"] --> R6["Browser Fallback / Copy Address (C33-C34)"]

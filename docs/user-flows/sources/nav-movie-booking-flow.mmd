@@ -1,0 +1,12 @@
+flowchart LR
+    Home["Home (C04)"] --> Movies["Movies (C05)"]
+    Movies --> Detail["Movie Details (C06)"]
+    Detail --> Slots["Showtime Picker (C11)"]
+    Slots --> Qty["Quantity (C12)"]
+    Qty --> Seats["Seat Map (C13)"]
+    Seats --> FoodCheck{"Venue Has Menu?"}
+    FoodCheck -->|"Yes"| Menu["Cafeteria (C15)"]
+    Menu -->|"Customize"| Cart["Food Cart (C16)"]
+    Cart --> Summary["Summary + Timer (C17)"]
+    Menu -->|"Skip Food"| Summary
+    FoodCheck -->|"No"| Summary

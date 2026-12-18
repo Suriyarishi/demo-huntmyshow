@@ -1,0 +1,9 @@
+flowchart LR
+    Home["Home (C04)"] --> Events["Events & Attractions (C07)"]
+    Events --> Detail["Event Details (C08)"]
+    Detail --> Slot["Admission Slot (C11)"]
+    Slot --> Tiers["GA / VIP Tiers (C14)"]
+    Tiers --> FoodCheck{"Venue Has Menu?"}
+    FoodCheck -->|"Yes"| Menu["Cafeteria (C15)"]
+    Menu -->|"Skip or Add"| Summary["Summary + Timer (C17)"]
+    FoodCheck -->|"No (Auto-Bypass)"| Summary

@@ -1,0 +1,21 @@
+flowchart TD
+    Sum["Booking Summary (C17)"] --> Offers["Offers & Coupons (C18)"]
+    Offers --> Sum
+    Sum --> AuthCheck{"Authenticated?"}
+    AuthCheck -->|"Guest"| Gate["OTP Login Gate (C02)"]
+    Gate -->|"Cancel"| Sum
+    Gate -->|"Verified (Cart Kept)"| Pay["Checkout (C19)"]
+    AuthCheck -->|"Yes"| Pay
+
+    Pay --> Mode{"Payment Mode"}
+    Mode -->|"Wallet"| WCheck{"Balance Enough?"}
+    WCheck -->|"No"| TopUp["Wallet Recharge (C23)"]
+    TopUp --> Pay
+    WCheck -->|"Yes"| Status["Payment Status (C20)"]
+    Mode -->|"UPI / Card / Gateway"| Status
+
+    Status -->|"Confirmed"| Confirm["Confirmation (C21) + Coupon (C25)"]
+    Status -->|"Pending / Unresolved"| Lock["Refresh Status (Double-Pay Locked)"]
+    Status -->|"Failed / Cancelled"| Hold{"Hold Valid?"}
+    Hold -->|"Yes"| Pay
+    Hold -->|"Expired"| Slots["Back to Show Slots (C11)"]

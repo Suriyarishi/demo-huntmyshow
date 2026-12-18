@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 420" width="1080" height="420" role="img" aria-labelledby="sgift-title">
+  <title id="sgift-title">Gift Ownership Lifecycle (C29–C30)</title>
+  <defs>
+    <marker id="sgift-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94A3B8"/></marker>
+    <marker id="sgift-arr-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#04BB49"/></marker>
+    <marker id="sgift-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#FFB020"/></marker>
+    <marker id="sgift-arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#EF4444"/></marker>
+    <marker id="sgift-arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="420" rx="16" fill="#090A0F" stroke="#334155" stroke-width="1"/>
+  <text x="32" y="38" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Gift Ownership Lifecycle (C29–C30)</text>
+  <text x="32" y="58" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">Exclusive single-owner transfer: accepted gift immediately revokes sender QR access</text>
+  <rect x="918.5" y="24" width="16" height="14" rx="3" fill="#12141D" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="940.5" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Revoked / Ended</text>
+  <rect x="770.5" y="24" width="16" height="14" rx="3" fill="#1A1D2B" stroke="#FFB020" stroke-width="1.5"/>
+  <text x="792.5" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Pending Transfer</text>
+  <rect x="648.5" y="24" width="16" height="14" rx="3" fill="#0D2818" stroke="#04BB49" stroke-width="1.5"/>
+  <text x="670.5" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Owner Active</text>
+  <path d="M 88.0 200.0 L 162.5 200.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#sgift-arr-primary)"/>
+  <path d="M 347.5 200.0 L 467.5 200.0" fill="none" stroke="#FFB020" stroke-width="1.75" marker-end="url(#sgift-arr-amber)"/>
+  <path d="M 662.5 200.0 L 772.5 200.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#sgift-arr-primary)"/>
+  <path d="M 957.5 200.0 L 996.0 200.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#sgift-arr-muted)"/>
+  <path d="M 565.0 167.0 L 565.0 105.0 L 255.0 105.0 L 255.0 167.0" fill="none" stroke="#94A3B8" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#sgift-arr-muted)"/>
+  <path d="M 565.0 233.0 L 565.0 295.0 L 255.0 295.0 L 255.0 233.0" fill="none" stroke="#94A3B8" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#sgift-arr-muted)"/>
+  <path d="M 565.0 233.0 L 565.0 345.0 L 255.0 345.0 L 255.0 233.0" fill="none" stroke="#EF4444" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#sgift-arr-danger)"/>
+  <circle cx="75" cy="200" r="13.0" fill="#04BB49" stroke="#F8FAFC" stroke-width="1.5"/>
+  <rect x="162.5" y="167.0" width="185.0" height="66.0" rx="14" fill="#0D2818" stroke="#04BB49" stroke-width="1.5"/>
+  <text x="255.0" y="196.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Eligible</text>
+  <text x="255.0" y="211.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">(Sender Owns QR)</text>
+  <rect x="467.5" y="167.0" width="195.0" height="66.0" rx="14" fill="#1A1D2B" stroke="#FFB020" stroke-width="1.5"/>
+  <text x="565.0" y="196.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">PendingAccept</text>
+  <text x="565.0" y="211.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">(Gift Link Active)</text>
+  <rect x="772.5" y="167.0" width="185.0" height="66.0" rx="14" fill="#1A1D2B" stroke="#04BB49" stroke-width="1.5"/>
+  <text x="865.0" y="196.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Transferred</text>
+  <text x="865.0" y="211.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">(Recipient Owns)</text>
+  <circle cx="1010" cy="200" r="14.0" fill="none" stroke="#94A3B8" stroke-width="2"/>
+  <circle cx="1010" cy="200" r="9.0" fill="#94A3B8"/>
+  <text x="1010" y="230.0" text-anchor="middle" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Sender QR Revoked</text>
+  <rect x="93.5" y="168.5" width="65.1" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
+  <text x="126.0" y="181.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">Confirmed</text>
+  <rect x="359.8" y="170.5" width="100.5" height="19.0" rx="5" fill="#090A0F" stroke="#FFB020" stroke-width="0.8" opacity="0.96"/>
+  <text x="410.0" y="183.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">Send gift (C29)</text>
+  <rect x="638.1" y="170.5" width="147.7" height="19.0" rx="5" fill="#090A0F" stroke="#04BB49" stroke-width="0.8" opacity="0.96"/>
+  <text x="712.0" y="183.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">Recipient accepts (C30)</text>
+  <rect x="350.9" y="86.5" width="118.2" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
+  <text x="410.0" y="99.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">Recipient declines</text>
+  <rect x="350.9" y="285.5" width="118.2" height="19.0" rx="5" fill="#090A0F" stroke="#94A3B8" stroke-width="0.8" opacity="0.96"/>
+  <text x="410.0" y="298.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">Claim link expired</text>
+  <rect x="339.1" y="335.5" width="141.8" height="19.0" rx="5" fill="#090A0F" stroke="#EF4444" stroke-width="0.8" opacity="0.96"/>
+  <text x="410.0" y="348.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="10">Sender cancels pending</text>
+  <text x="32" y="396" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Security rule: A transferred ticket must never appear usable by both sender and recipient simultaneously.</text>
+</svg>

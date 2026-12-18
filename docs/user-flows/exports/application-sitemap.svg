@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" role="img" aria-labelledby="smap-title">
+  <title id="smap-title">HuntMyShow — Customer App Sitemap (C01–C34)</title>
+  <defs>
+    <marker id="smap-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94A3B8"/></marker>
+    <marker id="smap-arr-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#04BB49"/></marker>
+    <marker id="smap-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#FFB020"/></marker>
+    <marker id="smap-arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#EF4444"/></marker>
+    <marker id="smap-arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7C3AED"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1240" height="640" rx="16" fill="#090A0F" stroke="#334155" stroke-width="1"/>
+  <text x="32" y="38" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">HuntMyShow — Customer App Sitemap (C01–C34)</text>
+  <text x="32" y="58" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12">5-Tab Primary Shell · Discovery, Linear Booking Funnel, Fulfillment &amp; Account Hubs</text>
+  <rect x="1072.0" y="24" width="16" height="14" rx="3" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="1094.0" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Sub-Screen / Hub</text>
+  <rect x="956.5" y="24" width="16" height="14" rx="3" fill="#0D2818" stroke="#04BB49" stroke-width="1.5"/>
+  <text x="978.5" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Primary Tab</text>
+  <rect x="821.5" y="24" width="16" height="14" rx="3" fill="#1A1D2B" stroke="#04BB49" stroke-width="1.5"/>
+  <text x="843.5" y="35" fill="#94A3B8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11">Entry / Funnel</text>
+  <path d="M 235.0 125.0 L 305.0 125.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#smap-arr-primary)"/>
+  <path d="M 475.0 125.0 L 557.5 125.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#smap-arr-primary)"/>
+  <path d="M 650.0 150.0 L 145.0 227.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#smap-arr-primary)"/>
+  <path d="M 650.0 150.0 L 385.0 227.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#smap-arr-primary)"/>
+  <path d="M 650.0 150.0 L 625.0 227.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#smap-arr-primary)"/>
+  <path d="M 650.0 150.0 L 865.0 227.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#smap-arr-primary)"/>
+  <path d="M 650.0 150.0 L 1105.0 227.0" fill="none" stroke="#04BB49" stroke-width="1.75" marker-end="url(#smap-arr-primary)"/>
+  <path d="M 145.0 283.0 L 145.0 346.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 57.5 255.0 L 34.0 255.0 L 34.0 450.0 L 55.0 450.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 385.0 283.0 L 385.0 346.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 625.0 283.0 L 625.0 346.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 385.0 394.0 L 505.0 457.0" fill="none" stroke="#FFB020" stroke-width="1.75" marker-end="url(#smap-arr-amber)"/>
+  <path d="M 625.0 394.0 L 505.0 457.0" fill="none" stroke="#FFB020" stroke-width="1.75" marker-end="url(#smap-arr-amber)"/>
+  <path d="M 865.0 283.0 L 865.0 343.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 957.5 255.0 L 980.0 255.0 L 980.0 460.0 L 957.5 460.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 957.5 255.0 L 995.0 255.0 L 995.0 545.0 L 957.5 545.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 865.0 397.0 L 760.0 415.0 L 645.0 540.0 L 645.0 551.0" fill="none" stroke="#FFB020" stroke-width="1.75" stroke-dasharray="6 4" marker-end="url(#smap-arr-amber)"/>
+  <path d="M 1105.0 283.0 L 1105.0 346.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 1192.5 255.0 L 1210.0 255.0 L 1210.0 445.0 L 1192.5 445.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 1192.5 255.0 L 1220.0 255.0 L 1220.0 520.0 L 1192.5 520.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <path d="M 1192.5 255.0 L 1230.0 255.0 L 1230.0 590.0 L 1192.5 590.0" fill="none" stroke="#94A3B8" stroke-width="1.75" marker-end="url(#smap-arr-muted)"/>
+  <rect x="65.0" y="100.0" width="170.0" height="50.0" rx="12" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
+  <text x="150.0" y="129.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">App Launch (C01)</text>
+  <rect x="305.0" y="100.0" width="170.0" height="50.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="390.0" y="129.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">City Setup (C03)</text>
+  <rect x="557.5" y="100.0" width="185.0" height="50.0" rx="12" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
+  <text x="650.0" y="129.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">5-Tab Root Shell</text>
+  <rect x="57.5" y="227.0" width="175.0" height="56.0" rx="12" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
+  <text x="145.0" y="251.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Tab 1: Home</text>
+  <text x="145.0" y="266.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C04)</text>
+  <rect x="297.5" y="227.0" width="175.0" height="56.0" rx="12" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
+  <text x="385.0" y="251.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Tab 2: Movies</text>
+  <text x="385.0" y="266.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C05)</text>
+  <rect x="537.5" y="227.0" width="175.0" height="56.0" rx="12" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
+  <text x="625.0" y="251.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Tab 3: Events</text>
+  <text x="625.0" y="266.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C07)</text>
+  <rect x="772.5" y="227.0" width="185.0" height="56.0" rx="12" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
+  <text x="865.0" y="251.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Tab 4: My Bookings</text>
+  <text x="865.0" y="266.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C28)</text>
+  <rect x="1017.5" y="227.0" width="175.0" height="56.0" rx="12" fill="#0D2818" stroke="#04BB49" stroke-width="2"/>
+  <text x="1105.0" y="251.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Tab 5: Profile</text>
+  <text x="1105.0" y="266.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C10)</text>
+  <rect x="55.0" y="346.0" width="180.0" height="48.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="145.0" y="374.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Unified Search (C09)</text>
+  <rect x="55.0" y="426.0" width="180.0" height="48.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="145.0" y="454.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Change City (C03)</text>
+  <rect x="295.0" y="346.0" width="180.0" height="48.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="385.0" y="374.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Movie Details (C06)</text>
+  <rect x="535.0" y="346.0" width="180.0" height="48.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="625.0" y="374.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Event Details (C08)</text>
+  <rect x="380.0" y="457.0" width="250.0" height="56.0" rx="10" fill="#1A1D2B" stroke="#FFB020" stroke-width="1.5"/>
+  <text x="505.0" y="481.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Booking Funnel</text>
+  <text x="505.0" y="496.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C11–C25)</text>
+  <rect x="772.5" y="343.0" width="185.0" height="54.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="865.0" y="366.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">3D Ticket &amp; Punch</text>
+  <text x="865.0" y="381.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C26–C27)</text>
+  <rect x="772.5" y="436.0" width="185.0" height="48.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="865.0" y="464.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Gifting (C29–C30)</text>
+  <rect x="772.5" y="519.0" width="185.0" height="52.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="865.0" y="541.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Cancel &amp; Refund</text>
+  <text x="865.0" y="556.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C31)</text>
+  <rect x="550.0" y="551.0" width="190.0" height="48.0" rx="10" fill="#12141D" stroke="#FFB020" stroke-width="1.5"/>
+  <text x="645.0" y="571.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Directions &amp; Cab</text>
+  <text x="645.0" y="586.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C33–C34)</text>
+  <rect x="1017.5" y="346.0" width="175.0" height="48.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="1105.0" y="374.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Wallet (C22–C24)</text>
+  <rect x="1017.5" y="422.0" width="175.0" height="46.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="1105.0" y="449.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Offers (C18)</text>
+  <rect x="1017.5" y="495.0" width="175.0" height="50.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="1105.0" y="516.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Support &amp; Policies</text>
+  <text x="1105.0" y="531.5" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">(C32)</text>
+  <rect x="1017.5" y="568.0" width="175.0" height="44.0" rx="10" fill="#12141D" stroke="#334155" stroke-width="1.5"/>
+  <text x="1105.0" y="594.0" text-anchor="middle" fill="#F8FAFC" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Sign In / Logout (C02)</text>
+</svg>

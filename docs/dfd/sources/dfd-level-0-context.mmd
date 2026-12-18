@@ -1,0 +1,39 @@
+flowchart LR
+    Cust["Customer (Guest / Auth)"]
+    Loc["Device Location API (Mock)"]
+    OTP["OTP / Auth Service (Mock)"]
+    Cat["Catalog & Venue Feed (Mock)"]
+    Pay["Payment Gateway & Offers (Mock)"]
+    Wal["Wallet Ledger Service (Mock)"]
+    Val["Ticket Validation Signal (Mock)"]
+    Recip["Gift Recipient"]
+    Ext["Maps & Cab Partner Apps"]
+
+    Sys(["0.0 HuntMyShow Customer App"])
+
+    Cust -->|"City/onboarding, OTP, search, seats/passes, food, coupon, pay, gift, cancel, help, last-mile"| Sys
+    Sys -->|"City/auth status, listings, seats, menu, summary, pay status, 3D ticket, gift/refund, handoff"| Cust
+
+    Sys -->|"Location permission & query"| Loc
+    Loc -->|"Coords / permission denied"| Sys
+
+    Sys -->|"Mobile number, OTP request/code"| OTP
+    OTP -->|"Auth token / OTP status"| Sys
+
+    Sys -->|"City, catalog query & hold request"| Cat
+    Cat -->|"Listings, venues, menus, ads, seats, tiers"| Sys
+
+    Sys -->|"Payable amount, mode, coupon check"| Pay
+    Pay -->|"Payment status, offer discount, txn ref"| Sys
+
+    Sys -->|"Recharge, debit & refund credit request"| Wal
+    Wal -->|"Balance, promo benefit, ledger, refund status"| Sys
+
+    Sys -->|"QR payload & consumption state"| Val
+    Val -->|"Scan result (valid/used/invalid/expired/cancelled)"| Sys
+
+    Sys -->|"Gift invite / claim token"| Recip
+    Recip -->|"Accept / decline response"| Sys
+
+    Sys -->|"Venue destination & referral intent"| Ext
+    Ext -->|"Launch ack / app-unavailable fallback"| Sys

@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Eligible: Confirmed Ticket (C28 / C21)
+    Eligible --> PendingAccept: Sender Sends Gift (C29)
+    PendingAccept --> Eligible: Recipient Declines
+    PendingAccept --> Eligible: Claim Link Expired
+    PendingAccept --> Eligible: Sender Cancels Pending
+    PendingAccept --> Transferred: Recipient Accepts (C30)
+    Transferred --> [*]: Sender QR Revoked / Recipient Owns
