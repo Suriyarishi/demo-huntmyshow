@@ -1,94 +1,103 @@
 # HuntMyShow — UI Design System & Figma Export Skill (`DESIGN_SYSTEM_SKILL.md`)
 
-**Target Pipeline:** Google Antigravity → HTML-to-Design Pro → Figma Auto-Layout Components
+**Target Pipeline:** Google Antigravity → HTML-to-Design Pro → Figma Auto-Layout Components  
+**Active Scope:** **Customer App Only (`C01–C34`)** — Future Admin (`S01–S10`, `V01–V06`) and Venue Scanner (`V07`) references are quarantined in **Section 5**. Unapproved enhancement ideas are quarantined in **Section 6**.  
+**Aesthetic Direction (Working Proposal — Pending Final Founder Approval):** Nocturnal Cinema & Electric Emerald (`#04BB49` Primary, Original HuntMyShow Brand Identity)  
+**Blocker Note:** `HuntMyShow_Customer_App_Flow_Skill.md` is missing from the repository (`B1`); flow references below are derived solely from `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` until supplied or waived.
 
-**Aesthetic Direction:** Nocturnal Cinema & Electric Ambient Glow (Original HuntMyShow Brand Identity)
+---
 
-## 1. Brand Identity & Color Tokens
+## 1. Customer App Brand Identity & Color Tokens (Active Working Set)
 
-Do **not** use BookMyShow red/grey palettes. Use HuntMyShow's nocturnal cinema & warm electric palette:
+Do **not** use BookMyShow red/grey palettes. Tokens are tagged by governance status (`User-Confirmed`, `Design Recommendation`, or `Pending Founder Approval`).
 
-| Token Name | Hex / Value | Usage | 
-| ----- | ----- | ----- | 
-| `--bg-canvas` | `#090A0F` | Primary dark app & dashboard canvas | 
-| `--bg-surface` | `#12141D` | Cards, bottom sheets, admin tables | 
-| `--bg-elevated` | `#1A1D2B` | Modals, active pills, seat map container | 
-| `--bg-light-alt` | `#F7F8FC` | Optional high-contrast light mode surface | 
-| `--brand-primary` | `#04BB49` | Primary CTAs (`Book Tickets`, `Pay Now`), active tabs (pair with `#090A0F` dark text for WCAG AA 7.73:1) | 
-| `--brand-amber` | `#FFB020` | Fast-filling alerts, VIP/Prime badges, star highlights | 
-| `--brand-violet` | `#7C3AED` | IMAX/3D tags, AI Smart Pick halo, Wallet promo badge | 
-| `--semantic-success` | `#10B981` | Available seats, Valid QR scan, Confirmed booking | 
-| `--semantic-danger` | `#EF4444` | Sold out, Invalid/Cancelled scan, Expired hold | 
-| `--text-primary` | `#F8FAFC` | Headings, movie/event titles, key prices | 
-| `--text-secondary` | `#94A3B8` | Metadata, venue addresses, timestamps | 
-| `--border-subtle` | `rgba(255, 255, 255, 0.08)` | Glass card borders & dividers | 
+| Token Name | Hex / Value | Usage (Customer App Only) | Status |
+| :--- | :--- | :--- | :--- |
+| `--bg-canvas` | `#090A0F` | Primary dark Customer App canvas | Design Recommendation (Pending Approval) |
+| `--bg-surface` | `#12141D` | Cards, bottom sheets, containers | Design Recommendation (Pending Approval) |
+| `--bg-elevated` | `#1A1D2B` | Modals, active pills, seat map container | Design Recommendation (Pending Approval) |
+| `--bg-light-alt` | `#F7F8FC` | Optional light-mode surface *(deferred from dark-only prototype; `#04BB49` fails `2.41:1` here)* | Pending Founder Approval (`B4`) |
+| `--brand-primary` | `#04BB49` | Primary CTAs (`Book Tickets`, `Pay Now`), active tabs, selected states | User-Confirmed Working Primary |
+| `--brand-primary-ink` | `#090A0F` | **Mandatory** text/icon ink inside solid `#04BB49` buttons/pills (`7.73:1` calc; white `#FFFFFF` prohibited at `2.56:1`) | Design Recommendation (WCAG Calc) |
+| `--brand-amber` | `#FFB020` | Fast-filling alerts, VIP/Prime badges, star highlights (`#090A0F` ink on solid amber) | Pending Founder Approval |
+| `--brand-violet` | `#7C3AED` | IMAX/3D tags, Wallet promo badge *(solid badge w/ `#F8FAFC` text)* | Pending Founder Approval |
+| `--semantic-success` | `#10B981` | Available seats (outline only), Valid QR result, Confirmed booking *(pair w/ icon & text — `1.01:1` luminance delta vs `#04BB49`)* | Pending Founder Approval (`B3`) |
+| `--semantic-danger` | `#EF4444` | Sold out, Invalid/Cancelled scan, Expired hold (`#090A0F` ink inside solid pills) | Pending Founder Approval |
+| `--text-primary` | `#F8FAFC` | Headings, movie/event titles, key prices | Design Recommendation (Pending Approval) |
+| `--text-secondary` | `#94A3B8` | Metadata, venue addresses, timestamps | Design Recommendation (Pending Approval) |
+| `--border-subtle` | `rgba(255, 255, 255, 0.08)` | Subtle card borders & dividers (avoid excessive glassmorphism) | Design Recommendation (Pending Approval) |
 
-### Adaptive Ambient Glow Rule
+### Visual Restraint & Adaptive Header Tint *(Design Recommendation)*
 
-* Hero posters and Movie/Event detail headers extract the artwork's dominant hue into a `radial-gradient` blur (`opacity: 0.28`, `blur(64px)`) behind the top card so every movie/concert feels immersive.
+* Keep gradients, glows, and backdrop blur restrained — no decorative clutter or pervasive glassmorphism.
+* Optional hero/detail headers (`C06`, `C08`) may use a single subtle `radial-gradient` dominant-hue tint (`opacity <= 0.28`, `blur(64px)`) strictly behind the top artwork card, respecting `prefers-reduced-motion`.
+* Never convey status by color alone — pair every semantic state with an icon, text label, border weight, or pattern.
 
-## 2. Typography & Scale
+> **Accessibility Disclaimer:** Contrast figures above are **design-phase calculations only**. **WCAG 2.2 AA compliance is NOT claimed** until live testing passes on the implemented prototype at Gate 6.
+
+## 2. Typography & Scale *(Pending Final Founder Brand Approval)*
 
 Use Google Fonts **`Plus Jakarta Sans`** (Headings/Display), **`Inter`** (UI/Body), and **`JetBrains Mono`** (Booking IDs, prices, countdown timers, seat codes).
 
 * **Hero Display:** `28px / 34px` • Bold (`700`) • `-0.02em` tracking
-
 * **Section Heading:** `20px / 26px` • SemiBold (`600`)
-
 * **Card Title:** `16px / 22px` • SemiBold (`600`)
-
 * **Body / Metadata:** `14px / 20px` • Regular (`400`)
-
 * **Micro Badge / Pill:** `11px / 14px` • Medium (`500`) • Uppercase `+0.04em`
-
 * **Tabular Price / Timer:** `JetBrains Mono` • `font-variant-numeric: tabular-nums`
 
-## 3. Core Component Library (`/components/ui`)
+## 3. Customer App Core Component Library (`src/components/ui`)
 
-Every component must include `default`, `hover/pressed`, `disabled`, and `loading (skeleton)` variants:
+Active scope covers **Customer App (`C01–C34`) components only**. Every component must support applicable states (`default`, `hover/pressed`, `disabled`, `loading (skeleton)`, `error`, `empty`, `selected`, `offline`).
 
 1. **Buttons:**
-
-   * `BtnPrimary`: `#04BB49` primary fill with dark text `#090A0F` (7.73:1 WCAG AA; white text fails at 2.56:1), `14px` radius, min-height `48px` (thumb-friendly). *(Optional subtle gradient/hover stops pending approval.)*
-
-   * `BtnSecondary`: Glass surface `#1A1D2B`, `1px` subtle border.
-
-   * `BtnSkip`: High-visibility ghost pill (`Skip Food →`) with clear contrast.
+   * `BtnPrimary`: `#04BB49` solid fill with **mandatory `#090A0F` dark text** (never white), `14px` radius, min-height `48px` (thumb-friendly). *(Optional hover/gradient stops pending approval.)*
+   * `BtnSecondary`: Surface `#1A1D2B`, `1px` subtle border, `#F8FAFC` text.
+   * `BtnSkip`: High-visibility ghost pill (`Skip Food →`) with clear border and text contrast.
 
 2. **Cards:**
-
    * `EventPosterCard`: Locked `2:3` poster ratio, category badge, bottom gradient scrim, single-line metadata.
-
    * `VenueShowCard`: Venue name, distance, amenities icons, wrapping `ShowtimePill` grid (`time` + `₹price` + bottom availability indicator bar).
-
-   * `FoodComboCard`: `1:1` food thumbnail, veg/non-veg dot, size selector chip, `- 1 +` stepper.
+   * `FoodComboCard`: `1:1` food thumbnail, veg/non-veg indicator (shape + color), size selector chip, `- 1 +` stepper.
 
 3. **Seat Map Primitives (`C13`):**
-
-   * `SeatNode`: `28×28px` rounded-top chair silhouette (`Available`: outline, `Selected`: `#04BB49` fill + dark `#090A0F` check icon, `AI-Pick`: `#7C3AED` pulsing ring, `Blocked`: `#334155`, `Sold`: `#1E293B` with `×`).
+   * `SeatNode`: `28×28px` rounded-top chair silhouette inside zoomable/pannable grid (`Available`: `#10B981` outline only, `Selected`: `#04BB49` solid fill + dark `#090A0F` check icon, `Blocked`: `#334155` fill + `#64748B` border + diagonal hatch pattern, `Sold`: `#1E293B` fill + `#475569` border + visible `×` glyph). *(No AI-Pick state in active Phase 1 scope — see Section 6.)*
 
 4. **Signature 3D Ticket & Punch Hole (`C26–C27`):**
+   * `Ticket3DCard`: `340px` width, `20px` corner radius, semicircular side notches at 68% height with dashed perforation line, restrained CSS sheen (`rotateX`/`rotateY` perspective disabled under `prefers-reduced-motion`).
+   * `PunchHoleOverlay`: Centered `44px` circular cutout mask with inner drop-shadow (`inset 0 3px 8px rgba(0,0,0,0.85)`) that scales in (`0 → 1`) **only** upon a confirmed valid scan event *(simulated inside the Customer App prototype; future Venue Scanner `V07` is out of current scope)*, revealing background canvas through the hole and stamping `TICKET USED`. **Design Recommendation (`B5`):** position cutout above the 68% perforation seam so the QR code remains fully legible. Provide a static `TICKET USED` fallback for `prefers-reduced-motion`.
 
-   * `Ticket3DCard`: `340px` width, `20px` corner radius, semicircular side notches at 68% height with dashed perforation line, metallic CSS sheen (`rotateX`/`rotateY` perspective).
+## 4. Customer App HTML-to-Design Pro (Figma) Conversion Rules
 
-   * `PunchHoleOverlay`: Centered `44px` circular cutout mask with inner drop-shadow (`inset 0 3px 8px rgba(0,0,0,0.85)`) that scales in (`0 → 1`) upon `V07` valid scan confirmation, revealing background canvas through the hole and stamping `TICKET USED`.
+Apply strictly to active Customer App screens (`C01–C34`):
 
-5. **Admin Data Primitives (`V01–V07`, `S01–S10`):**
+* **Customer Frame Naming Convention:** Prefix top-level Customer App screen wrappers strictly with `HMS-Cust/`: e.g., `HMS-Cust/C01-Splash`, `HMS-Cust/C04-Home`, `HMS-Cust/C26-3DTicket`.
+* **100% Flex/Grid Layout:** Use CSS Flexbox (`flex-row`, `flex-col`, `gap-*`) and CSS Grid for all structural containers — never use `position: absolute` for regular layout positioning (reserve `absolute` strictly for badges, modal backdrops, and `PunchHoleOverlay`).
+* **Explicit Dimensions & Ratios:** Lock all media with explicit `aspect-[2/3]`, `aspect-[16/9]`, or `aspect-square` classes so Figma imports clean image frames.
+* **Inline SVGs Only (Icons):** Render functional UI icons via **Lucide React** (`strokeWidth={1.75}`, `20px`/`24px` inline `<svg>`) or custom inline SVGs — never icon fonts or emoji icons.
+* **State Attributes:** Add `data-state="default|loading|skeleton|empty|error|success|disabled|selected|offline|permission-denied|used|sold-out"` attributes on interactive containers so Figma component variants map cleanly.
 
-   * `StatKPICard`: Label, tabular metric, delta badge, and subtitle (explicitly separating `Sold`, `Remaining`, `Gross Value`, and `Wallet Float`).
+---
 
-   * `StatusChip`: `Active`, `Paused`, `Draft`, `Settled`, `Pending`, `Valid`, `Already Used`, `Invalid`.
+## 5. Separate Future-Role Reference *(Out of Current Customer App Scope)*
 
-## 4. HTML-to-Design Pro (Figma) Conversion Rules
+> **Do NOT build these components or frames during Customer App execution (`C01–C34`).** Preserved separately for future Phase 1 Admin & Scanner workstreams defined in `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx`.
 
-Follow these strict DOM rules in Antigravity so exported Figma frames convert cleanly into Auto-Layout without broken layers:
+* **Separate Component Library (Future — `src/components/admin/` or separate package):**
+  * `StatKPICard` *(for future `V01–V06`, `S01–S10`)*: Label, tabular metric, delta badge, and subtitle (separating `Sold`, `Remaining`, `Gross Value`, and `Wallet Float`).
+  * `StatusChip` *(for future `V01–V07`, `S01–S10`)*: `Active`, `Paused`, `Draft`, `Settled`, `Pending`, `Valid`, `Already Used`, `Invalid`.
+  * Admin tables (`--bg-surface` data grids) remain separate from Customer App cards/sheets.
+* **Separate Frame Prefixes (Future Only):**
+  * Venue Admin: `HMS-Venue/V01-*` through `HMS-Venue/V06-*` (e.g., `HMS-Venue/V02-Dashboard`)
+  * Venue Entry Scanner: `HMS-Scan/V07-*` (e.g., `HMS-Scan/V07-Scanner`)
+  * Company Super Admin: `HMS-Admin/S01-*` through `HMS-Admin/S10-*` (e.g., `HMS-Admin/S07-Offers`)
 
-* **Frame Naming Convention:** Prefix top-level screen wrappers with module IDs: `HMS-Cust/C04-Home`, `HMS-Cust/C26-3DTicket`, `HMS-Venue/V02-Dashboard`, `HMS-Scan/V07-Scanner`, `HMS-Admin/S07-Offers`.
+---
 
-* **100% Flex/Grid Layout:** Use CSS Flexbox (`flex-row`, `flex-col`, `gap-*`) and CSS Grid for all structural containers—never use `position: absolute` for regular layout positioning (reserve `absolute` strictly for badges, modal backdrops, and the ticket punch-hole overlay).
+## 6. Unapproved Future Concepts *(Excluded From Active Phase 1 Scope)*
 
-* **Explicit Dimensions & Ratios:** Lock all images with explicit `aspect-[2/3]`, `aspect-[16/9]`, or `aspect-square` classes so Figma imports clean image frames.
+> **Do NOT implement, design, or export any item below without explicit founder approval.** Per `HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx` p.09, AI features remain outside Phase 1 unless explicitly approved.
 
-* **Inline SVGs Only:** Render all icons as crisp `20px` or `24px` inline `<svg>` elements (`stroke-width: 1.75`) instead of icon fonts.
-
-* **State Attributes:** Add `data-state="default|empty|error|used|sold-out"` attributes on interactive containers so Figma component variants map cleanly.
+| Concept ID | Concept Name | Original Draft Reference | Reason Preserved Separately | Approval Status |
+| :-: | :--- | :--- | :--- | :---: |
+| `FUT-AI-01` | **AI Smart Pick Halo** (`--brand-violet` halo & `AI-Pick` pulsing ring on `SeatNode` in `C13`) | Earlier draft of Design System §1 & §3 | Removed from active Phase 1 Customer App tokens & `SeatNode` spec; conflicts with V2.0 p.09 scope boundary excluding AI features | **Unapproved — Excluded** |

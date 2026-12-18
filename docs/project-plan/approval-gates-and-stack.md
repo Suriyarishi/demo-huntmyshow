@@ -32,22 +32,24 @@ No module begins until the user explicitly provides its **module name** (and man
 
 ---
 
-## 3. Working Design System Direction (Dark Cinematic Theme — Pending Final Approval)
+## 3. Working Design System Direction (Dark Cinematic Theme — Customer App Only)
 
-| Token | Value | Usage | Contrast Verification (Calculated) |
-| :--- | :--- | :--- | :--- |
-| `--brand-primary` | `#04BB49` | Primary CTAs, active tabs, selected indicators | `7.73:1` on `#090A0F` · `7.18:1` on `#12141D` · `6.54:1` on `#1A1D2B` |
-| `--brand-primary-ink` | `#090A0F` | **Mandatory** text/icon color inside solid `#04BB49` buttons/pills | `7.73:1` on `#04BB49` (white `#FFFFFF` FAILS at `2.56:1` — **prohibited**) |
-| `--bg-canvas` | `#090A0F` | Primary dark app canvas | — |
-| `--bg-surface` | `#12141D` | Cards, bottom sheets, secondary surfaces | — |
-| `--bg-elevated` | `#1A1D2B` | Modals, active pills, seat map container | — |
-| `--text-primary` | `#F8FAFC` | Headings, titles, key values | `18.90:1` on canvas · `17.55:1` on surface · `16.00:1` on elevated |
-| `--text-secondary` | `#94A3B8` | Metadata, venue addresses, timestamps | `7.71:1` on canvas · `7.16:1` on surface · `6.53:1` on elevated |
-| `--border-subtle` | `rgba(255,255,255,0.08)` | Subtle dividers & card borders | Decorative hairline; focus/inputs use higher-contrast border |
-| `--brand-amber` *(prov.)* | `#FFB020` | Fast-filling alerts, VIP/Prime badges, stars | `10.81:1` dark ink `#090A0F` on amber |
-| `--brand-violet` *(prov.)* | `#7C3AED` | IMAX/3D tags, wallet promo badge (**no AI-Pick**) | `5.45:1` `#F8FAFC` text on violet; avoid tiny violet text on dark |
-| `--semantic-success` *(prov.)* | `#10B981` | Available seats (outline), Valid/Confirmed badges + icon | **Collision flagged:** `1.01:1` vs `#04BB49`! Never rely on color alone; dark ink `#090A0F` inside solid fills (`7.80:1`) |
-| `--semantic-danger` *(prov.)* | `#EF4444` | Sold out, Invalid/Cancelled, Expired hold | Dark ink `#090A0F` inside solid fills (`5.26:1`); `#EF4444` text on surface (`4.88:1`) |
+Active tokens and components apply strictly to **Customer App (`C01–C34`)**; Admin/Scanner components and unapproved `FUT-AI-01` (`AI Smart Pick`) are separated into Sections 5–6 of [huntmyshow_design_system_skill.md](../../huntmyshow_design_system_skill.md). Governance status distinguishes **User-Confirmed**, **Design Recommendation**, and **Pending Founder Approval** (`B3–B7`).
+
+| Token | Value | Status | Usage | Contrast Verification (Calculated) |
+| :--- | :--- | :--- | :--- | :--- |
+| `--brand-primary` | `#04BB49` | User-Confirmed | Primary CTAs, active tabs, selected indicators | `7.73:1` on `#090A0F` · `7.18:1` on `#12141D` · `6.54:1` on `#1A1D2B` |
+| `--brand-primary-ink` | `#090A0F` | Design Rec. (WCAG) | **Mandatory** text/icon color inside solid `#04BB49` buttons/pills | `7.73:1` on `#04BB49` (white `#FFFFFF` FAILS at `2.56:1` — **prohibited**) |
+| `--bg-canvas` | `#090A0F` | Design Rec. (Pending) | Primary dark app canvas | — |
+| `--bg-surface` | `#12141D` | Design Rec. (Pending) | Cards, bottom sheets, secondary surfaces | — |
+| `--bg-elevated` | `#1A1D2B` | Design Rec. (Pending) | Modals, active pills, seat map container | — |
+| `--text-primary` | `#F8FAFC` | Design Rec. (Pending) | Headings, titles, key values | `18.90:1` on canvas · `17.55:1` on surface · `16.00:1` on elevated |
+| `--text-secondary` | `#94A3B8` | Design Rec. (Pending) | Metadata, venue addresses, timestamps | `7.71:1` on canvas · `7.16:1` on surface · `6.53:1` on elevated |
+| `--border-subtle` | `rgba(255,255,255,0.08)` | Design Rec. (Pending) | Subtle dividers & card borders | Decorative hairline; focus/inputs use higher-contrast border |
+| `--brand-amber` | `#FFB020` | Pending Founder | Fast-filling alerts, VIP/Prime badges, stars | `10.81:1` dark ink `#090A0F` on amber |
+| `--brand-violet` | `#7C3AED` | Pending Founder | IMAX/3D tags, wallet promo badge (**no AI Smart Pick**) | `5.45:1` `#F8FAFC` text on violet; avoid tiny violet text on dark |
+| `--semantic-success` | `#10B981` | Pending Founder (`B3`) | Available seats (outline), Valid/Confirmed badges + icon | **Collision flagged:** `1.01:1` vs `#04BB49`! Never rely on color alone; dark ink `#090A0F` inside solid fills (`7.80:1`) |
+| `--semantic-danger` | `#EF4444` | Pending Founder | Sold out, Invalid/Cancelled, Expired hold | Dark ink `#090A0F` inside solid fills (`5.26:1`); `#EF4444` text on surface (`4.88:1`) |
 
 **Visual Restraint Rule:** Avoid excessive gradients, pervasive glassmorphism, heavy neon glow effects, and decorative clutter. Hero ambient tint is restricted strictly to detail/hero headers with controlled opacity.
 

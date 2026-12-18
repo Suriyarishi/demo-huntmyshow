@@ -8,8 +8,9 @@ These diagrams describe **screen navigation, decisions, states, and error recove
 | :--- | :--- | :--- | :--- |
 | Architecture | Application Sitemap | [application-sitemap.mmd](sources/application-sitemap.mmd) | [application-sitemap.svg](exports/application-sitemap.svg) |
 | Architecture | Module Dependency Graph (`M1–M7`) | [module-dependency-graph.mmd](sources/module-dependency-graph.mmd) | [module-dependency-graph.svg](exports/module-dependency-graph.svg) |
-| Screen Nav | Movie Seated Booking + Optional Food | [nav-movie-booking-flow.mmd](sources/nav-movie-booking-flow.mmd) | [nav-movie-booking-flow.svg](exports/nav-movie-booking-flow.svg) |
-| Screen Nav | Event / General-Admission Booking | [nav-event-ga-flow.mmd](sources/nav-event-ga-flow.mmd) | [nav-event-ga-flow.svg](exports/nav-event-ga-flow.svg) |
+| Screen Nav | **Module 01 Guest Entry & City Setup (`C01–C03`)** | [nav-m01-guest-entry.mmd](sources/nav-m01-guest-entry.mmd) | [nav-m01-guest-entry.svg](exports/nav-m01-guest-entry.svg) |
+| Screen Nav | Movie Seated Booking — End-to-End (`C04–C27`) | [nav-movie-booking-flow.mmd](sources/nav-movie-booking-flow.mmd) | [nav-movie-booking-flow.svg](exports/nav-movie-booking-flow.svg) |
+| Screen Nav | Event / General-Admission Booking (`C04–C27` ref) | [nav-event-ga-flow.mmd](sources/nav-event-ga-flow.mmd) | [nav-event-ga-flow.svg](exports/nav-event-ga-flow.svg) |
 | Screen Nav | Last-Mile Companion Handoff (`C33–C34`) | [nav-last-mile-handoff.mmd](sources/nav-last-mile-handoff.mmd) | [nav-last-mile-handoff.svg](exports/nav-last-mile-handoff.svg) |
 | Decision Flow | Checkout Auth Gate, Wallet & Payment | [decision-checkout-auth-payment.mmd](sources/decision-checkout-auth-payment.mmd) | [decision-checkout-auth-payment.svg](exports/decision-checkout-auth-payment.svg) |
 | State Machine | Ticket Punch & Cancellation Lifecycle (`C26–C27`, `C31`) | [state-ticket-punch-lifecycle.mmd](sources/state-ticket-punch-lifecycle.mmd) | [state-ticket-punch-lifecycle.svg](exports/state-ticket-punch-lifecycle.svg) |
@@ -33,7 +34,7 @@ These diagrams describe **screen navigation, decisions, states, and error recove
 
 ### 2.2 Journey B — General-Admission Event (Standing Concert / Museum / Public)
 
-`C01/C03` → `C04/C07` → `C08` *(organizer, window, entry rules)* → `C11` *(slot)* → `C14` *(General/VIP tiers — no seat map forced)* → `C15` *(auto-bypassed if no venue menu)* → `C17–C21` → `C26–C27` *(per-ticket consumption)* → `C33–C34`.
+`C01/C03` → `C04/C07` → `C08` *(organizer, window, entry rules)* → `C11` *(slot)* → `C14` *(General/VIP tiers — no seat map forced)* → `C15` *(auto-bypassed if no venue menu)* → `C17` → `C02` *(guest auth gate)* / `C19–C20` *(payment resolution)* → `C21` *(confirmation)* → `C26–C27` *(per-ticket consumption)* → `C33–C34`.
 
 ### 2.3 Journey C — Secondary Lifecycle Flows
 - **Wallet Recharge & Pay:** `C10 → C22 → C23 (mock limits) → C19/C24` (cash balance separated from promo benefit; insufficient shortcut preserves hold).

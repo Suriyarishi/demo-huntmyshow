@@ -7,3 +7,4 @@ flowchart LR
     FoodCheck -->|"Yes"| Menu["Cafeteria (C15)"]
     Menu -->|"Skip or Add"| Summary["Summary + Timer (C17)"]
     FoodCheck -->|"No (Auto-Bypass)"| Summary
+    Summary --> Next["Checkout Auth, Payment (C02/C19-C20)\n-> Confirm (C21) -> Ticket (C26-C27)"]

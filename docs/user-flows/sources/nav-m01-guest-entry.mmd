@@ -1,0 +1,22 @@
+flowchart TD
+    Launch["First / App Launch (C01 Splash)"] --> RetCheck{"Returning User\n& City Set?"}
+    RetCheck -->|"Yes"| Home["Home (C04)\n(Active City Loaded)"]
+    RetCheck -->|"No (First Launch)"| OnbCheck{"Show Optional\nOnboarding?"}
+    OnbCheck -->|"View Slides"| Onb["Optional Onboarding\n(2-3 Skippable Slides)"]
+    OnbCheck -->|"Skip"| Guest["Guest Browsing Entry\n(No Forced Login)"]
+    Onb -->|"Skip / Done"| Guest
+
+    Guest --> CityStart["City Selection (C03)\nLocation Primer"]
+    CityStart --> LocPerm{"Allow Location\nPermission?"}
+    LocPerm -->|"Allow"| GPSDetect["Auto-Detect City\n(Simulated GPS)"]
+    GPSDetect -->|"City Found"| Persist["Persist City &\nGuest Context"]
+    GPSDetect -->|"Lookup Failed"| Manual["Popular Cities &\nManual City Search"]
+    LocPerm -->|"Deny / Skip"| Manual
+
+    Manual --> SearchMatch{"City Selected\n/ Match Found?"}
+    SearchMatch -->|"No Match"| NoMatch["Empty State +\nClear / Popular Chips"]
+    NoMatch --> Manual
+    SearchMatch -->|"Yes"| Persist
+    Persist --> Home
+
+    Home -.->|"Optional Sign-In / Checkout Gate"| OTP["Deferred OTP Auth (C02)"]

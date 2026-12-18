@@ -2,6 +2,7 @@
 
 **Status:** Conditionally Approved Architecture — V1.1 Documentation (Pending Missing `HuntMyShow_Customer_App_Flow_Skill.md` & Gate 1)  
 **Scope:** Customer App Only (`C01–C34`) · 7 Modules  
+**Governance Separation:** Core dual-paradigm support and `C01–C34` scope are **Company-Confirmed (V2.0)**; specific nav choices (e.g., hiding bottom tab bar `C11–C20`, single-header pill layout, `C02` as bottom sheet) are **Design Recommendations**; commercial/policy parameters remain **Pending Founder Decisions** (see [requirement-traceability-matrix.md](../requirements/requirement-traceability-matrix.md) §1).  
 **Benchmark:** BookMyShow functional UX only (original HuntMyShow nocturnal green `#04BB49` identity)
 
 ---

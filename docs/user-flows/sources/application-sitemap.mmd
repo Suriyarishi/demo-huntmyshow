@@ -1,5 +1,6 @@
 flowchart TD
     Launch["App Launch (C01)"] --> City["City Setup (C03)"]
+    Launch -.->|"Returning (City Set)"| Home
     City --> Tabs["5-Tab Root Shell"]
     Tabs --> Home["Tab 1: Home (C04)"]
     Tabs --> Movies["Tab 2: Movies (C05)"]

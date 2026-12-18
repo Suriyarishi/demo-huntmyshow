@@ -13,7 +13,7 @@
 | 2 | **Scope Confirmation** | Locked Customer App only (`M1–M7`, `C01–C34`). Explicitly excluded Admin (`S01–S10`, `V01–V06`), Scanner (`V07`), group booking, split-bill, standalone food delivery, AI features (`AI-Pick` excluded), real backend integrations, and unapproved commercial rules. |
 | 3 | **Design System Refinement** | Updated working palette: `#04BB49` primary + **`#090A0F` mandatory primary button text** (white prohibited — fails `2.56:1`), `#090A0F` canvas, `#12141D` surface, `#1A1D2B` elevated, `#F8FAFC` text, `#94A3B8` secondary. Added non-color semantic rules & visual restraint. |
 | 4 | **Technical Prototype Stack** | Locked working stack: **React, Vite, TypeScript, Tailwind CSS, CSS variable tokens, Lucide icons (`strokeWidth={1.75}` inline `<svg>`), original custom SVG illustrations, local mock JSON, CSS micro-interactions**. Zero unnecessary dependencies. |
-| 5 | **Separate Documentation & SVG Exports** | Split planning into dedicated docs under `docs/` covering IA, sitemap, DFD L0/L1/L2 preview, journeys, nav/decision/state/error flows, dependencies, screen inventory, and RTM — **12 editable `.mmd` Mermaid sources + 12 readable, XML-validated, zero-overlap dark-mode `.svg` exports** (visually QA'd via Edge headless). |
+| 5 | **Separate Documentation & SVG Exports** | Split planning into dedicated docs under `docs/` covering IA, sitemap, DFD L0/L1/L2 preview, journeys, nav/decision/state/error flows, dependencies, screen inventory, and RTM — **13 editable `.mmd` Mermaid sources + 13 readable, XML-validated, zero-overlap dark-mode `.svg` exports** (visually QA'd via Edge headless, including `nav-m01-guest-entry` and end-to-end `nav-movie-booking-flow`). |
 | 6 | **DFD Balancing Validation** | Strict 9-entity match across L0 ↔ L1; zero EE→DS links; zero black-hole/miracle processes; internal `5.0 ↔ 1.0` auth gate balanced cleanly with L2 `1.4/1.5`. |
 | 7 | **Accessibility Honesty Rule** | Removed any implied WCAG compliance claim. Contrast figures are labeled **design-phase calculations only**; compliance testing happens at **Gate 6** on the live implemented prototype. |
 | 8 | **6-Gate Execution Model** | Replaced standalone phase list with formal **Gates 1–6** (`Requirements` → `DFD/Flows` → `UX/Wireframe` → `Hi-Fi/SVGs` → `Prototype` → `Audit/Report`), stopping for explicit approval at every gate. |
@@ -56,8 +56,9 @@
 - Index & Journey Maps: [docs/user-flows/README.md](../user-flows/README.md)
 - Application Sitemap: [`.mmd`](../user-flows/sources/application-sitemap.mmd) · [`.svg`](../user-flows/exports/application-sitemap.svg)
 - Module Dependency Graph: [`.mmd`](../user-flows/sources/module-dependency-graph.mmd) · [`.svg`](../user-flows/exports/module-dependency-graph.svg)
-- Movie Seated Flow: [`.mmd`](../user-flows/sources/nav-movie-booking-flow.mmd) · [`.svg`](../user-flows/exports/nav-movie-booking-flow.svg)
-- Event / GA Flow: [`.mmd`](../user-flows/sources/nav-event-ga-flow.mmd) · [`.svg`](../user-flows/exports/nav-event-ga-flow.svg)
+- Module 01 Guest Entry Flow (`C01–C03`): [`.mmd`](../user-flows/sources/nav-m01-guest-entry.mmd) · [`.svg`](../user-flows/exports/nav-m01-guest-entry.svg)
+- Movie Seated Flow (End-to-End `C04–C27`): [`.mmd`](../user-flows/sources/nav-movie-booking-flow.mmd) · [`.svg`](../user-flows/exports/nav-movie-booking-flow.svg)
+- Event / GA Flow (`C04–C27` ref): [`.mmd`](../user-flows/sources/nav-event-ga-flow.mmd) · [`.svg`](../user-flows/exports/nav-event-ga-flow.svg)
 - Last-Mile Handoff (`C33–C34`): [`.mmd`](../user-flows/sources/nav-last-mile-handoff.mmd) · [`.svg`](../user-flows/exports/nav-last-mile-handoff.svg)
 - Checkout Auth Gate & Payment Decisions: [`.mmd`](../user-flows/sources/decision-checkout-auth-payment.mmd) · [`.svg`](../user-flows/exports/decision-checkout-auth-payment.svg)
 - Ticket Punch & Cancel States: [`.mmd`](../user-flows/sources/state-ticket-punch-lifecycle.mmd) · [`.svg`](../user-flows/exports/state-ticket-punch-lifecycle.svg)
@@ -68,7 +69,7 @@
 
 ## 4. Source Files (Unmodified Root Baseline)
 - [HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx](../../HuntMyShow_Phase_1_UI_UX_Rishi_V2.docx)
-- [huntmyshow_design_system_skill.md](../../huntmyshow_design_system_skill.md) *(already updated with `--brand-primary: #04BB49` and `#090A0F` dark ink)*
+- [huntmyshow_design_system_skill.md](../../huntmyshow_design_system_skill.md) *(Customer App active set separated from future Admin/Scanner §5 and unapproved `FUT-AI-01` §6; `--brand-primary: #04BB49` + `#090A0F` dark ink)*
 - [HuntMyShow_3D_SVG_Graphics_Skill.md](../../HuntMyShow_3D_SVG_Graphics_Skill.md)
 
 ---

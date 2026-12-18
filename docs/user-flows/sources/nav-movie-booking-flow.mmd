@@ -1,4 +1,4 @@
-flowchart LR
+flowchart TD
     Home["Home (C04)"] --> Movies["Movies (C05)"]
     Movies --> Detail["Movie Details (C06)"]
     Detail --> Slots["Showtime Picker (C11)"]
@@ -7,6 +7,20 @@ flowchart LR
     Seats --> FoodCheck{"Venue Has Menu?"}
     FoodCheck -->|"Yes"| Menu["Cafeteria (C15)"]
     Menu -->|"Customize"| Cart["Food Cart (C16)"]
-    Cart --> Summary["Summary + Timer (C17)"]
+    Cart --> Summary["Booking Summary + Timer (C17)"]
     Menu -->|"Skip Food"| Summary
-    FoodCheck -->|"No"| Summary
+    FoodCheck -->|"No (Auto-Bypass)"| Summary
+
+    Summary <-->|"Optional"| Offers["Offers & Coupons (C18)"]
+    Summary --> AuthCheck{"Authenticated?"}
+    AuthCheck -->|"Guest"| Gate["OTP Login Gate (C02)"]
+    Gate -->|"Cancel"| Summary
+    Gate -->|"Verified (Cart Kept)"| Checkout["Checkout (C19)"]
+    AuthCheck -->|"Yes"| Checkout
+
+    Checkout --> PayRes["Payment Resolution (C20)"]
+    PayRes -->|"Pending / Unresolved"| Lock["Refresh Status (Double-Pay Locked)"]
+    PayRes -->|"Failed / Cancelled (Hold Valid)"| Checkout
+    PayRes -->|"Hold Expired"| Slots
+    PayRes -->|"Confirmed"| Confirm["Confirmation (C21) + Coupon (C25)"]
+    Confirm --> Ticket["3D Digital Ticket (C26) & Punch (C27)"]
