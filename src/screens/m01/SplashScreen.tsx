@@ -19,8 +19,10 @@ export const SplashScreen: React.FC<Props> = ({ forcedState, staticMode = false 
   useEffect(() => {
     if (staticMode || isOffline || state === 'loading') return;
     const t = window.setTimeout(() => {
-      if (state === 'returning' || savedCity) {
+      if (state === 'returning') {
         navigate('/home', { replace: true });
+      } else if (session.isAuthenticated) {
+        navigate(savedCity ? '/home' : '/location-permission', { replace: true });
       } else if (session.onboardingSeen) {
         navigate('/guest-entry', { replace: true });
       } else {
@@ -28,7 +30,7 @@ export const SplashScreen: React.FC<Props> = ({ forcedState, staticMode = false 
       }
     }, 850);
     return () => window.clearTimeout(t);
-  }, [staticMode, isOffline, state, savedCity, session.onboardingSeen, navigate]);
+  }, [staticMode, isOffline, state, savedCity, session.isAuthenticated, session.onboardingSeen, navigate]);
 
   return (
     <ScreenFrame frameId="HMS-Cust/C01-Splash" dataState={state} ambient={isOffline ? 'none' : 'emerald'} staticMode={staticMode}>

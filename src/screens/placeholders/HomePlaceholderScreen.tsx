@@ -32,7 +32,10 @@ export const HomePlaceholderScreen: React.FC<Props> = ({ staticMode = false }) =
           {session.isAuthenticated ? (
             <button
               type="button"
-              onClick={logout}
+              onClick={() => {
+                logout();
+                navigate('/splash', { replace: true });
+              }}
               className="min-h-[44px] cursor-pointer rounded-[10px] px-2.5 text-[13px] font-semibold text-[#94A3B8] hover:text-[#F8FAFC]"
             >
               Sign Out
