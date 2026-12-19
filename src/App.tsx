@@ -99,7 +99,10 @@ const GATE_PROMPTS: Record<string, GatePrompt> = {
 const initial = readScreen()
 export function App() {
   const [missing, setMissing] = useState(initial.missing)
-  const [compact, setCompact] = useState(window.innerWidth < 600)
+  const [viewportWidth, setViewportWidth] = useState(window.innerWidth)
+  // Keep the inspector independent of /prototype so shared screen links still work.
+  const showInspector = studio || viewportWidth >= 768
+  const compact = viewportWidth < 600
   const [searchText, setSearchText] = useState<string>(history.state?.term || '')
   const [searchScope, setSearchScope] = useState<'all'|'movies'|'events'|'venues'>(history.state?.scope || 'all')
   const [otpOpen, setOtpOpen] = useState(false)
@@ -133,9 +136,10 @@ export function App() {
 
   useEffect(() => {
     const computeScale = () => {
-      setCompact(window.innerWidth < 600)
-      const availH = window.innerHeight - (studio ? 100 : 50);
-      const availW = window.innerWidth - (!studio || railCollapsed || window.innerWidth < 1024 ? 48 : 400);
+      const width = window.innerWidth
+      setViewportWidth(width)
+      const availH = window.innerHeight - (studio || width >= 768 ? 100 : 50)
+      const availW = width - (width >= 768 && !railCollapsed ? 400 : 48)
       const scaleH = availH / 939;
       const scaleW = availW / 436;
       const next = Math.max(0.56, Math.min(1, Math.min(scaleH, scaleW)));
@@ -145,6 +149,15 @@ export function App() {
     window.addEventListener('resize', computeScale);
     return () => window.removeEventListener('resize', computeScale);
   }, [railCollapsed]);
+
+  useEffect(() => {
+    if (!showInspector) {
+      setPreviewState('default')
+      setShowGrid(false)
+      setShowSafeArea(false)
+      setZoomMode('fit')
+    }
+  }, [showInspector])
 
   const effectiveScale = zoomMode === '100%' ? 1 : fitScale;
   const screenMeta = useMemo(() => SCREEN_META[activeScreen], [activeScreen]);
@@ -244,8 +257,8 @@ export function App() {
   const Frame = compact && !studio ? MobileFrame : AndroidPhoneFrame
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
-      <div data-studio={studio} className="min-h-screen lg:h-screen w-full flex flex-col lg:flex-row studio-backdrop lg:overflow-hidden">
-        {studio && <InspectorRail
+      <div data-studio={showInspector} className="min-h-screen md:h-screen w-full flex flex-col md:flex-row studio-backdrop md:overflow-hidden">
+        {showInspector && <InspectorRail
           collapsed={railCollapsed}
           onToggleCollapse={() => setRailCollapsed((c) => !c)}
           activeScreen={activeScreen}
@@ -265,8 +278,8 @@ export function App() {
         />}
 
         {/* Center Android Studio Stage */}
-        <main className="flex-1 min-w-0 flex flex-col items-center justify-center p-4 lg:p-6 overflow-auto">
-          {studio && <div className="mb-3 hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-[#E6EAEF] shadow-[0_4px_12px_-6px_rgba(14,20,27,0.12)] text-[12px] text-[#4A5568]">
+        <main className="flex-1 min-w-0 flex flex-col items-center justify-center-safe p-4 lg:p-6 overflow-auto">
+          {showInspector && <div className="mb-3 shrink-0 hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-[#E6EAEF] shadow-[0_4px_12px_-6px_rgba(14,20,27,0.12)] text-[12px] text-[#4A5568]">
             <span
               className="px-1.5 py-0.5 rounded-[6px] bg-[#04BB49] text-white text-[10.5px] font-bold"
               style={{ fontFamily: 'var(--font-mono)' }}
