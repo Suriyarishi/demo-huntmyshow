@@ -117,7 +117,7 @@ export function InspectorRail({
               <span>Android 412×915</span>
               <span>·</span>
               <span className="inline-flex items-center gap-1 text-[#037E32] font-semibold">
-                <span className="w-2 h-2 rounded-full bg-[#04BB49]" />
+                <span className="w-2 h-2 rounded-full bg-hunt-green" />
                 #04BB49
               </span>
             </div>
@@ -160,7 +160,7 @@ export function InspectorRail({
                 onClick={() => onChangeState(st)}
                 className={`px-3 py-1.5 rounded-full text-[12px] font-semibold border transition-all cursor-pointer ${
                   selected
-                    ? 'bg-[#037B39] border-[#037B39] text-white shadow-[0_4px_10px_-3px_rgba(4,187,73,0.45)]'
+                    ? 'bg-hunt-green border-hunt-green text-white shadow-[0_4px_10px_-3px_rgba(4,187,73,0.45)]'
                     : 'bg-white border-[#E6EAEF] text-[#4A5568] hover:border-[#CBD5E1]'
                 }`}
               >
@@ -335,7 +335,7 @@ function ScreenRow({
         <span
           className={`px-1.5 py-0.5 rounded-[6px] text-[10.5px] font-bold ${
             active
-              ? 'bg-[#04BB49] text-white'
+              ? 'bg-hunt-green text-white'
               : 'bg-white text-[#4A5568] border border-[#E6EAEF]'
           }`}
           style={{ fontFamily: 'var(--font-mono)' }}

@@ -160,15 +160,15 @@ export function SplashOnboardingScreen({ slideIdx, setSlideIdx,
       <button className="advance" aria-label={isLast?'Explore as guest':'Next'} onClick={next}>
         <span className="reel-next">
         <svg viewBox="0 0 80 80" fill="none" aria-hidden>
-          <motion.rect x="2" y="2" width="76" height="76" rx="25" stroke="#04BB49" strokeWidth="3"
+          <motion.rect x="2" y="2" width="76" height="76" rx="25" stroke="var(--color-hunt-green)" strokeWidth="3"
             strokeLinecap="round" initial={false} animate={{pathLength:(slideIdx+1)/SLIDES.length}}
             transition={{duration,ease:'easeInOut'}} />
         </svg>
         <motion.span initial={false}
           animate={{rotate:reducedMotion?0:slideIdx*90}}
           transition={{duration:duration*.88,ease:[.45,0,.18,1.24]}}>
-          <motion.span key={slideIdx} initial={reducedMotion?false:{backgroundColor:'#04bb49'}}
-            animate={{backgroundColor:'#101315'}} transition={{duration:duration*.88}}>
+          <motion.span key={slideIdx} initial={reducedMotion?false:{backgroundColor:'var(--color-hunt-green-press)'}}
+            animate={{backgroundColor:'var(--color-hunt-green)'}} transition={{duration:duration*.88}}>
             <span style={{transform:reducedMotion?'none':'rotate('+(-slideIdx*90)+'deg)'}}>
               {isLast ? <Check size={27} /> : <ChevronRight size={28}/>}
             </span>
