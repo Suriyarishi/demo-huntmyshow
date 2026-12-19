@@ -120,12 +120,21 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear search"
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#1A1D2B] text-[#94A3B8] hover:text-[#F8FAFC]"
+                className="-mr-2 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-[#94A3B8] hover:text-[#F8FAFC]"
               >
-                <X size={15} strokeWidth={2} aria-hidden="true" />
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1A1D2B]">
+                  <X size={15} strokeWidth={2} aria-hidden="true" />
+                </span>
               </button>
             )}
           </div>
+          {trimmed.length > 0 && !isSkeleton && !isError && (
+            <p className="sr-only" role="status" aria-live="polite">
+              {showEmpty
+                ? `No sample cities match ${query.trim()}.`
+                : `${filteredCities.length} sample ${filteredCities.length === 1 ? 'city' : 'cities'} found.`}
+            </p>
+          )}
         </div>
 
         <main className="flex flex-1 flex-col gap-4 pb-2">
@@ -142,7 +151,7 @@ export const SelectCityScreen: React.FC<Props> = ({ forcedState, staticMode = fa
           )}
 
           {isError && (
-            <div className="flex flex-col gap-3 rounded-[16px] border border-[#EF4444]/40 bg-[#EF4444]/10 p-4" role="alert">
+            <div className="flex flex-col gap-3 rounded-[16px] border border-[#EF4444]/40 bg-[#EF4444]/10 p-4">
               <InlineAlert tone="danger" title="Couldn't load cities">
                 Network error while fetching city list. Retry or keep your previously saved city.
               </InlineAlert>

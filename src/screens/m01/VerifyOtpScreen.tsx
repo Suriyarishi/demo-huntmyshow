@@ -67,6 +67,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
     return null;
   });
   const [postVerifyNotice, setPostVerifyNotice] = useState<'none' | 'checkout-valid' | 'checkout-expired'>('none');
+  const [resendNotice, setResendNotice] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
@@ -222,6 +223,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
     if (res.ok) {
       setUiState('default');
       setErrorMsg(null);
+      setResendNotice('New demo verification code generated.');
       setDigits(Array(DIGIT_COUNT).fill(''));
       inputRefs.current[0]?.focus();
     } else if (res.rateLimited) {
@@ -290,7 +292,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
               <button
                 type="button"
                 onClick={handleChangeNumber}
-                className="inline-flex min-h-[36px] w-fit cursor-pointer items-center rounded-[8px] px-0 text-[13px] font-semibold text-[#6EE79B] underline-offset-4 hover:underline"
+                className="-ml-2 inline-flex min-h-[44px] w-fit cursor-pointer items-center rounded-[10px] px-2 text-[13px] font-semibold text-[#6EE79B] underline-offset-4 hover:underline"
               >
                 Change Number
               </button>
@@ -392,7 +394,7 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
                   type="button"
                   disabled={(cooldownSec > 0 && !isExpired) || isRateLimited || isOffline}
                   onClick={handleResend}
-                  className={`inline-flex min-h-[40px] items-center rounded-[10px] px-2 text-[13px] font-semibold ${
+                  className={`inline-flex min-h-[44px] items-center rounded-[10px] px-2.5 text-[13px] font-semibold ${
                     (cooldownSec > 0 && !isExpired) || isRateLimited || isOffline
                       ? 'cursor-not-allowed text-[#64748B]'
                       : 'cursor-pointer text-[#6EE79B] hover:underline'
@@ -401,6 +403,11 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
                   Resend code
                 </button>
               </div>
+            )}
+            {resendNotice && !isSuccess && !isInvalid && !isExpired && (
+              <p className="sr-only" role="status" aria-live="polite">
+                {resendNotice}
+              </p>
             )}
 
             {isSuccess && (

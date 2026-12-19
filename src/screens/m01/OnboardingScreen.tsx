@@ -46,7 +46,7 @@ export const OnboardingScreen: React.FC<Props> = ({ forcedState, staticMode = fa
     >
       <div className="flex flex-1 flex-col gap-4 px-5 pt-3">
         <header className="flex h-11 items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5" aria-label={`Slide ${activeIdx + 1} of ${slides.length}`}>
+          <div className="flex items-center gap-1.5" aria-hidden="true">
             {slides.map((s, i) => (
               <span
                 key={s.step}
@@ -56,8 +56,12 @@ export const OnboardingScreen: React.FC<Props> = ({ forcedState, staticMode = fa
               />
             ))}
           </div>
-          <span className="font-mono-tabular text-[12px] font-medium text-[#94A3B8]">
-            {activeIdx + 1} / {slides.length}
+          <span aria-live="polite" className="font-mono-tabular text-[12px] font-medium text-[#94A3B8]">
+            <span className="sr-only">Slide </span>
+            {activeIdx + 1}
+            <span className="sr-only"> of </span>
+            <span aria-hidden="true"> / </span>
+            {slides.length}
           </span>
           <button
             type="button"
