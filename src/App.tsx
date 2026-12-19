@@ -101,8 +101,8 @@ export function App() {
   const [missing, setMissing] = useState(initial.missing)
   const [viewportWidth, setViewportWidth] = useState(window.innerWidth)
   // Keep the inspector independent of /prototype so shared screen links still work.
-  const showInspector = studio || viewportWidth >= 768
   const compact = viewportWidth < 600
+  const showInspector = studio || !compact || window.matchMedia('(pointer: fine)').matches
   const [searchText, setSearchText] = useState<string>(history.state?.term || '')
   const [searchScope, setSearchScope] = useState<'all'|'movies'|'events'|'venues'>(history.state?.scope || 'all')
   const [otpOpen, setOtpOpen] = useState(false)
@@ -120,7 +120,7 @@ export function App() {
   const [gatePrompt, setGatePrompt] = useState<GatePrompt | null>(null);
 
   // Studio Inspector Controls
-  const [railCollapsed, setRailCollapsed] = useState(false);
+  const [railCollapsed, setRailCollapsed] = useState(compact);
   const [showGrid, setShowGrid] = useState(false);
   const [showSafeArea, setShowSafeArea] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -138,8 +138,10 @@ export function App() {
     const computeScale = () => {
       const width = window.innerWidth
       setViewportWidth(width)
-      const availH = window.innerHeight - (studio || width >= 768 ? 100 : 50)
-      const availW = width - (width >= 768 && !railCollapsed ? 400 : 48)
+      const narrow = width < 600
+      const availH = window.innerHeight - (narrow ? 132 : railCollapsed ? 176 : 120)
+      const sidebar = railCollapsed || narrow ? 0 : width < 768 ? 294 : 348
+      const availW = width - sidebar - (width < 768 ? 32 : 48)
       const scaleH = availH / 939;
       const scaleW = availW / 436;
       const next = Math.max(0.56, Math.min(1, Math.min(scaleH, scaleW)));
@@ -254,17 +256,17 @@ export function App() {
   const showBottomTabs = TAB_SCREENS.has(activeScreen);
   const darkSplashStatusBar = activeScreen === 'C01' && previewState === 'loading';
 
-  const Frame = compact && !studio ? MobileFrame : AndroidPhoneFrame
+  const Frame = !showInspector ? MobileFrame : AndroidPhoneFrame
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
-      <div data-studio={showInspector} className="min-h-screen md:h-screen w-full flex flex-col md:flex-row studio-backdrop md:overflow-hidden">
+      <div data-studio={showInspector} className={`h-dvh w-full flex studio-backdrop overflow-hidden ${compact || railCollapsed ? 'flex-col' : 'flex-row'}`}>
         {showInspector && <InspectorRail
           collapsed={railCollapsed}
           onToggleCollapse={() => setRailCollapsed((c) => !c)}
           activeScreen={activeScreen}
-          onSelectScreen={navigate}
+          onSelectScreen={screen => { navigate(screen); if (compact) setRailCollapsed(true) }}
           previewState={previewState}
-          onChangeState={setPreviewState}
+          onChangeState={state => { setPreviewState(state); if (compact) setRailCollapsed(true) }}
           showGrid={showGrid}
           onToggleGrid={() => setShowGrid((g) => !g)}
           showSafeArea={showSafeArea}
@@ -278,7 +280,7 @@ export function App() {
         />}
 
         {/* Center Android Studio Stage */}
-        <main className="flex-1 min-w-0 flex flex-col items-center justify-center-safe p-4 lg:p-6 overflow-auto">
+        <main inert={compact && showInspector && !railCollapsed} className="flex-1 min-w-0 min-h-0 flex flex-col items-center justify-center-safe p-4 lg:p-6 overflow-auto">
           {showInspector && <div className="mb-3 shrink-0 hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-[#E6EAEF] shadow-[0_4px_12px_-6px_rgba(14,20,27,0.12)] text-[12px] text-[#4A5568]">
             <span
               className="px-1.5 py-0.5 rounded-[6px] bg-[#04BB49] text-white text-[10.5px] font-bold"

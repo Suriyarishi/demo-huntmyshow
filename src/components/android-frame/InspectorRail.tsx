@@ -81,9 +81,32 @@ export function InspectorRail({
   screenMeta,
   onResetDemo,
 }: InspectorRailProps) {
+  const stateButtons = (
+    <div role="group" aria-label={`State variants for ${screenMeta.id}`} className="flex flex-wrap gap-1.5">
+      {screenMeta.availableStates.map((st) => {
+        const selected = previewState === st;
+        return (
+          <button
+            key={st}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onChangeState(st)}
+            className={`px-2 min-[768px]:px-3 py-1.5 rounded-full text-[12px] font-semibold border transition-all cursor-pointer ${
+              selected
+                ? 'bg-hunt-green border-hunt-green text-white shadow-[0_4px_10px_-3px_rgba(4,187,73,0.45)]'
+                : 'bg-white border-[#E6EAEF] text-[#4A5568] hover:border-[#CBD5E1]'
+            }`}
+          >
+            {STATE_LABELS[st]}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   if (collapsed) {
     return (
-      <div className="fixed left-4 top-4 z-50">
+      <div className="flex flex-wrap justify-center items-center gap-2 bg-white shrink-0 p-2 border-b border-[#E6EAEF] z-50">
         <button
           type="button"
           onClick={onToggleCollapse}
@@ -92,6 +115,8 @@ export function InspectorRail({
           <PanelLeftOpen className="w-4 h-4 text-[#037E32]" />
           <span>Inspector</span>
         </button>
+        <span className="text-xs font-semibold text-[#4A5568]">States · {screenMeta.id}</span>
+        {stateButtons}
       </div>
     );
   }
@@ -99,7 +124,7 @@ export function InspectorRail({
   const builtCount = MODULE_REGISTRY.filter((m) => m.unlocked).length;
 
   return (
-    <aside aria-label="Design inspector" className="w-full md:w-[348px] shrink-0 bg-white/95 backdrop-blur-md border-b md:border-b-0 md:border-r border-[#E6EAEF] flex flex-col md:h-screen z-40">
+    <aside aria-label="Design inspector" className="w-full min-[600px]:w-[294px] md:w-[348px] shrink-0 bg-white/95 backdrop-blur-md border-b md:border-b-0 md:border-r border-[#E6EAEF] flex flex-col h-dvh z-40">
       {/* Rail Header */}
       <div className="px-5 py-4 border-b border-[#E6EAEF] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -135,7 +160,7 @@ export function InspectorRail({
       </div>
 
       {/* UI State Variants */}
-      <section className="px-5 py-3 border-b border-[#E6EAEF]">
+      <section className="shrink-0 px-3 md:px-5 py-3 border-b border-[#E6EAEF]">
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748B]">
             State Variants · {screenMeta.id}
@@ -149,30 +174,11 @@ export function InspectorRail({
             Reset demo
           </button>
         </div>
-        <div className="flex flex-wrap gap-1.5">
-          {screenMeta.availableStates.map((st) => {
-            const selected = previewState === st;
-            return (
-              <button
-                key={st}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => onChangeState(st)}
-                className={`px-3 py-1.5 rounded-full text-[12px] font-semibold border transition-all cursor-pointer ${
-                  selected
-                    ? 'bg-hunt-green border-hunt-green text-white shadow-[0_4px_10px_-3px_rgba(4,187,73,0.45)]'
-                    : 'bg-white border-[#E6EAEF] text-[#4A5568] hover:border-[#CBD5E1]'
-                }`}
-              >
-                {STATE_LABELS[st]}
-              </button>
-            );
-          })}
-        </div>
+        {stateButtons}
       </section>
 
       {/* Scrollable Inspector Controls */}
-      <div className="flex-1 overflow-y-auto rail-scroll px-5 py-4 space-y-5">
+      <div className="flex-1 min-h-0 overflow-y-auto rail-scroll px-5 py-4 space-y-5">
         {/* Module 2 Live Screens */}
         <section>
           <div className="flex items-center justify-between mb-2">
