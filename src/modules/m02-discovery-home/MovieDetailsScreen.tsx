@@ -1,3 +1,4 @@
+import { DetailActions } from './components/DetailActions'
 import { useState } from 'react';
 import {
   ArrowLeft,
@@ -5,7 +6,6 @@ import {
   ChevronRight,
   Clock,
   Film,
-  Share2,
   Shield,
   Star,
   Tag,
@@ -74,13 +74,7 @@ export function MovieDetailsScreen({
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <button
-              type="button"
-              aria-label="Share movie"
-              className="w-10 h-10 rounded-full bg-white/90 backdrop-blur border border-white/60 flex items-center justify-center text-[#0E141B] shadow-sm cursor-pointer"
-            >
-              <Share2 className="w-4 h-4" />
-            </button>
+            <DetailActions kind="movie" id={movie.id} title={movie.title} />
           </div>
 
           {/* Floating Title Header */}
@@ -189,7 +183,7 @@ export function MovieDetailsScreen({
                   Applicable offers & coupons
                 </div>
                 <div className="text-[11px] text-[#037E32] truncate">
-                  Preview benefits & terms at checkout (M5)
+                  Preview benefits & terms at checkout
                 </div>
               </div>
             </div>
@@ -200,8 +194,8 @@ export function MovieDetailsScreen({
 
       {/* Sticky Thumb-Zone CTA */}
       <footer className="shrink-0 px-4 pt-3 pb-4 bg-white border-t border-[#E6EAEF] shadow-[0_-6px_22px_rgba(14,20,27,0.06)]">
-        <HuntButton reducedMotion={reducedMotion} onClick={onBookTickets}>
-          {movie.status === 'upcoming' ? 'Notify Me (Upcoming)' : 'Book Tickets'}
+        <HuntButton reducedMotion={reducedMotion} disabled={movie.status === 'upcoming'} onClick={onBookTickets}>
+          {movie.status === 'upcoming' ? 'Opens '+movie.releaseDate : 'Book Tickets'}
         </HuntButton>
       </footer>
     </div>

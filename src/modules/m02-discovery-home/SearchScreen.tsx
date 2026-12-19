@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import {
   ArrowLeft,
   ChevronRight,
@@ -22,6 +22,10 @@ import { SkeletonBlock } from '../../components/design-system/Primitives';
 import type { UIPreviewState, Venue } from '../../types/huntmyshow';
 
 interface SearchScreenProps {
+  query: string;
+  setQuery: (q:string) => void;
+  scope: 'all' | 'movies' | 'events' | 'venues';
+  setScope: (s:'all' | 'movies' | 'events' | 'venues') => void;
   previewState: UIPreviewState;
   onBack: () => void;
   onSelectMovie: (movie: CatalogMovie) => void;
@@ -31,21 +35,19 @@ interface SearchScreenProps {
 
 const TRENDING = ['Eclipse', 'Concert', 'Museum', 'Cricket', 'Stand-Up', 'Free'];
 
-export function SearchScreen({
+export function SearchScreen({ query,setQuery,scope,setScope,
   previewState,
   onBack,
   onSelectMovie,
   onSelectEvent,
   onSelectVenue,
 }: SearchScreenProps) {
-  const [query, setQuery] = useState('');
-  const [scope, setScope] = useState<'all' | 'movies' | 'events' | 'venues'>('all');
 
   const effectiveQuery = previewState === 'empty' ? 'xyznomatch' : query;
   const q = effectiveQuery.trim().toLowerCase();
 
   const results = useMemo(() => {
-    if (!q) {
+    if (!q && scope==='all') {
       return { movies: ILLUSTRATIVE_MOVIES.slice(0, 3), events: ILLUSTRATIVE_EVENTS.slice(0, 3), venues: ILLUSTRATIVE_VENUES.slice(0, 2) };
     }
     const movies =
@@ -108,11 +110,11 @@ export function SearchScreen({
           <div className="flex-1 h-[46px] px-3 rounded-[14px] bg-[#F7F8FA] border border-[#E6EAEF] focus-within:border-[#04BB49] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#04BB49]/12 flex items-center gap-2">
             <Search className="w-4 h-4 text-[#64748B] shrink-0" />
             <input
-              type="text"
+              type="search" autoFocus
               value={effectiveQuery}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Movies, events, venues, museums…"
-              className="flex-1 bg-transparent outline-none text-[13.5px] font-medium text-[#0E141B] placeholder:text-[#94A3B8]"
+              aria-label="Search movies, events and venues" placeholder="Movies, events, venues…"
+              className="min-w-0 flex-1 bg-transparent outline-none text-[13.5px] font-medium text-[#0E141B] placeholder:text-[#94A3B8]"
             />
             {effectiveQuery && (
               <button
@@ -138,6 +140,7 @@ export function SearchScreen({
             <button
               key={s.id}
               type="button"
+              aria-pressed={scope === s.id}
               onClick={() => setScope(s.id)}
               className={`h-8 px-3.5 rounded-full text-[12px] font-semibold border cursor-pointer shrink-0 ${
                 scope === s.id

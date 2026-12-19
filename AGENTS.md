@@ -13,7 +13,7 @@ Always follow these non-negotiable workspace rules for every turn in this reposi
    - Primary canvas `#FFFFFF`, elevated surface `#F7F8FA`, **Primary Brand Color `#04BB49` (Hunt Green)** with **white text (`#FFFFFF`)**, ink `#0E141B`, reserved coral `#E84A27`.
    - For small inline green text links / badges on white backgrounds, pair with accessible deep green `#037E32` (`5.21:1` AA) / `#026E2B` on `#E9FBF0` wash (`5.97:1` AA); on `#04BB49` primary buttons/headers with `#FFFFFF` text use crisp `SemiBold/Bold` typography (`≥ 15px`) and subtle depth shadow (`0 1px 1px rgba(1,77,30,0.24)`).
    - Use BookMyShow & District by Zomato only as **UX benchmarks**, never copy their visuals, colors, or layouts.
-   - Always ground craft decisions in **Behance & Dribbble** senior-level mobile UI/UX patterns.
+   - Use original assets. Always ground external UI reference decisions in **Behance & Pinterest only** senior-level mobile UI/UX patterns.
 5. **Android Frame Mockup Preview Rule**:
    - Every completed module MUST be viewable inside the flagship **Android phone frame (`412 × 915`)** mockup in the browser with a collapsible **Senior Design Inspector Rail** (screen switcher, state variants, UI/UX laws applied, 8pt grid toggle, reduced-motion toggle).
    - Always run and verify the live rendered output in the browser after building a module.

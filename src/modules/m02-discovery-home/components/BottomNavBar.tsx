@@ -1,71 +1,43 @@
-import { motion } from 'framer-motion';
-import { Clapperboard, Home, Ticket, User, Compass } from 'lucide-react';
-import type { BottomTabId } from '../../../types/huntmyshow';
+import { motion } from 'framer-motion'
+import { Clapperboard, House, Compass, UserRound, Search } from 'lucide-react'
+import type { BottomTabId } from '../../../types/huntmyshow'
 
 interface BottomNavBarProps {
-  activeTab: BottomTabId;
-  onSelectTab: (tab: BottomTabId) => void;
-  reducedMotion?: boolean;
+  activeTab: BottomTabId
+  onSelectTab: (tab: BottomTabId) => void
+  onSearch: () => void
+  reducedMotion?: boolean
 }
 
-const TABS: { id: BottomTabId; label: string; icon: typeof Home }[] = [
-  { id: 'home', label: 'Home', icon: Home },
+// Tickets remain under Profile until the booking module is available.
+const tabs = [
+  { id: 'home', label: 'Home', icon: House },
   { id: 'movies', label: 'Movies', icon: Clapperboard },
   { id: 'events', label: 'Events', icon: Compass },
-  { id: 'bookings', label: 'Bookings', icon: Ticket },
-  { id: 'profile', label: 'Profile', icon: User },
-];
+  { id: 'profile', label: 'Profile', icon: UserRound },
+] as const
 
-/**
- * 5-tab Android Material 3 bottom navigation bar (Hick's Law: max 5 items; Fitts's Law: ≥48dp targets).
- * Uses Hunt Green #04BB49 pill indicator + WCAG AA #037E32 active text on pure #FFFFFF surface.
- */
-export function BottomNavBar({
-  activeTab,
-  onSelectTab,
-  reducedMotion = false,
-}: BottomNavBarProps) {
-  return (
-    <nav
-      aria-label="Primary navigation"
-      className="relative z-30 shrink-0 h-[68px] px-2 bg-white/98 backdrop-blur-md border-t border-[#E6EAEF] grid grid-cols-5 items-center shadow-[0_-6px_22px_rgba(14,20,27,0.05)]"
-    >
-      {TABS.map((tab) => {
-        const Icon = tab.icon;
-        const active = activeTab === tab.id;
-        return (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => onSelectTab(tab.id)}
-            className="relative h-[54px] flex flex-col items-center justify-center gap-1 rounded-[14px] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#04BB49]"
-            aria-current={active ? 'page' : undefined}
-          >
-            <div className="relative flex items-center justify-center w-[48px] h-[28px]">
-              {active && (
-                <motion.span
-                  layoutId={reducedMotion ? undefined : 'hms-tab-pill'}
-                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                  className="absolute inset-0 rounded-full bg-[#E9FBF0] border border-[#9EEBB9]"
-                />
-              )}
-              <Icon
-                className={`relative z-10 w-[19px] h-[19px] transition-colors ${
-                  active ? 'text-[#037E32]' : 'text-[#64748B]'
-                }`}
-                strokeWidth={active ? 2.3 : 1.9}
-              />
-            </div>
-            <span
-              className={`text-[10.5px] leading-none tracking-[-0.01em] transition-colors ${
-                active ? 'font-bold text-[#037E32]' : 'font-medium text-[#64748B]'
-              }`}
-            >
-              {tab.label}
-            </span>
-          </button>
-        );
+export function BottomNavBar({ activeTab, onSelectTab, onSearch, reducedMotion }: BottomNavBarProps) {
+  return <nav className="glass-dock" aria-label="Primary navigation" data-static={reducedMotion}>
+    <div className="dock-tabs">
+      {tabs.map(({id,label,icon:Icon}) => {
+        const selected = id === activeTab
+        return <button key={id} type="button" aria-label={label} title={label}
+          aria-current={selected ? 'page' : undefined}
+          onClick={() => { if (!selected) onSelectTab(id) }}>
+          {selected && <motion.span aria-hidden className="dock-highlight"
+            layoutId={reducedMotion ? undefined : 'active-tab'}
+            transition={{type:'spring',stiffness:410,damping:33}} />}
+          <Icon aria-hidden size={22} strokeWidth={selected ? 2.25 : 1.7}
+            fill={selected && (id==='home'||id==='profile') ? 'currentColor' : 'none'} />
+          {selected && <motion.span initial={reducedMotion ? false : {opacity:0,x:-4}}
+            animate={{opacity:1,x:0}} transition={{duration:.16}}>{label}</motion.span>}
+        </button>
       })}
-    </nav>
-  );
+    </div>
+    <motion.button type="button" onClick={onSearch} className="dock-search" title="Search"
+      aria-label="Search movies, events, venues" whileTap={reducedMotion ? undefined : {scale:.92}}>
+      <Search aria-hidden size={27} strokeWidth={1.65} />
+    </motion.button>
+  </nav>
 }

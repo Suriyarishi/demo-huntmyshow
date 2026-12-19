@@ -55,7 +55,7 @@ export function ModuleGateSheet({
                     className="text-[10.5px] font-bold uppercase tracking-[0.06em] text-[#037E32]"
                     style={{ fontFamily: 'var(--font-mono)' }}
                   >
-                    {gate.moduleLabel} · {gate.screenRange}
+                    Coming soon
                   </span>
                   <h3
                     className="text-[17px] font-bold text-[#0E141B] leading-tight"
@@ -75,16 +75,10 @@ export function ModuleGateSheet({
               </button>
             </div>
             <p className="mt-3 text-[13.5px] leading-[20px] text-[#4A5568]">
-              {gate.description}
-            </p>
-            <div className="mt-4 p-3 rounded-[14px] bg-[#F7F8FA] border border-[#E6EAEF] text-[12px] text-[#4A5568]">
-              We build strictly one module at a time. Reply{' '}
-              <strong className="text-[#0E141B]">“Start {gate.moduleLabel.split(' ')[0]} {gate.moduleLabel.split(' ')[1]}”</strong>{' '}
-              whenever you’re ready to unlock this flow!
-            </div>
+              This feature isn’t available in the preview yet. You can keep exploring movies and events.</p>
             <div className="mt-4">
               <HuntButton reducedMotion={reducedMotion} onClick={onClose}>
-                Back to Module 2
+                Continue browsing
               </HuntButton>
             </div>
           </motion.div>

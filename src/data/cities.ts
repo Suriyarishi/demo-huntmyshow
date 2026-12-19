@@ -16,6 +16,7 @@ export const ILLUSTRATIVE_CITIES: City[] = [
   { id: 'kochi', name: 'Kochi', state: 'Kerala', popular: false, venueCount: 24 },
   { id: 'jaipur', name: 'Jaipur', state: 'Rajasthan', popular: false, venueCount: 29 },
   { id: 'chandigarh', name: 'Chandigarh', state: 'Chandigarh', popular: false, venueCount: 22 },
+  { id: 'madurai', name: 'Madurai', state: 'Tamil Nadu', popular: false, venueCount: 12 },
   { id: 'coimbatore', name: 'Coimbatore', state: 'Tamil Nadu', popular: false, venueCount: 19 },
   { id: 'lucknow', name: 'Lucknow', state: 'Uttar Pradesh', popular: false, venueCount: 26 },
   { id: 'indore', name: 'Indore', state: 'Madhya Pradesh', popular: false, venueCount: 18 },

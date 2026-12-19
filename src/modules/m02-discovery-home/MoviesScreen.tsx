@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEntryState } from '../../useEntryState'
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, Search, SlidersHorizontal, Star } from 'lucide-react';
+import { Calendar, SlidersHorizontal, Star } from 'lucide-react';
 import { ILLUSTRATIVE_MOVIES, type CatalogMovie } from '../../data/catalogM2';
 import { SampleDataChip, SkeletonBlock } from '../../components/design-system/Primitives';
 import type { City, UIPreviewState } from '../../types/huntmyshow';
@@ -10,7 +11,6 @@ interface MoviesScreenProps {
   previewState: UIPreviewState;
   reducedMotion: boolean;
   onSelectMovie: (movie: CatalogMovie) => void;
-  onOpenSearch: () => void;
 }
 
 const LANGUAGES = ['All', 'Hindi', 'Tamil', 'Telugu', 'Kannada', 'Malayalam', 'English'];
@@ -21,11 +21,10 @@ export function MoviesScreen({
   previewState,
   reducedMotion,
   onSelectMovie,
-  onOpenSearch,
 }: MoviesScreenProps) {
-  const [tab, setTab] = useState<'now_showing' | 'upcoming'>('now_showing');
-  const [lang, setLang] = useState('All');
-  const [genre, setGenre] = useState('All');
+  const [tab, setTab] = useEntryState<'now_showing' | 'upcoming'>('tab', 'now_showing');
+  const [lang, setLang] = useEntryState('lang', 'All');
+  const [genre, setGenre] = useEntryState('genre', 'All');
 
   const filtered = useMemo(() => {
     if (previewState === 'empty') return [];
@@ -67,14 +66,6 @@ export function MoviesScreen({
           </div>
           <div className="flex items-center gap-2">
             <SampleDataChip label="Illustrative" />
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              aria-label="Search movies"
-              className="w-9 h-9 rounded-full bg-[#F7F8FA] border border-[#E6EAEF] flex items-center justify-center text-[#0E141B] cursor-pointer"
-            >
-              <Search className="w-4 h-4" />
-            </button>
           </div>
         </div>
 

@@ -1,3 +1,4 @@
+import { DetailActions } from './components/DetailActions'
 import {
   ArrowLeft,
   Building2,
@@ -6,7 +7,6 @@ import {
   Info,
   MapPin,
   Navigation,
-  Share2,
   ShieldCheck,
 } from 'lucide-react';
 import {
@@ -80,13 +80,7 @@ export function EventDetailsScreen({
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <button
-              type="button"
-              aria-label="Share event"
-              className="w-10 h-10 rounded-full bg-white/92 backdrop-blur border border-white/60 flex items-center justify-center text-[#0E141B] shadow-sm cursor-pointer"
-            >
-              <Share2 className="w-4 h-4" />
-            </button>
+            <DetailActions kind="event" id={event.id} title={event.title} />
           </div>
 
           <div className="absolute bottom-3 inset-x-4">

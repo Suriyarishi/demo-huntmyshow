@@ -1,3 +1,4 @@
+import {studio, readCity, readScreen, screenPath} from './routes';
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { AndroidPhoneFrame } from './components/android-frame/AndroidPhoneFrame';
@@ -95,16 +96,23 @@ const GATE_PROMPTS: Record<string, GatePrompt> = {
   },
 };
 
+const initial = readScreen()
 export function App() {
-  const [activeScreen, setActiveScreen] = useState<ActiveAppScreen>('C04');
-  const [prevScreen, setPrevScreen] = useState<ActiveAppScreen>('C04');
+  const [missing, setMissing] = useState(initial.missing)
+  const [compact, setCompact] = useState(window.innerWidth < 600)
+  const [searchText, setSearchText] = useState<string>(history.state?.term || '')
+  const [searchScope, setSearchScope] = useState<'all'|'movies'|'events'|'venues'>(history.state?.scope || 'all')
+  const [otpOpen, setOtpOpen] = useState(false)
+  const [introStep, setIntroStep] = useState<number>(history.state?.slide ?? 0)
+  const [activeScreen, setActiveScreen] = useState<ActiveAppScreen>(initial.screen);
+  const [prevScreen, setPrevScreen] = useState<ActiveAppScreen>(history.state?.from || 'C04');
   const [previewState, setPreviewState] = useState<UIPreviewState>('default');
-  const [selectedCity, setSelectedCity] = useState<City>(ILLUSTRATIVE_CITIES[0]);
+  const [selectedCity, setSelectedCity] = useState<City>(readCity);
   const [authenticatedPhone, setAuthenticatedPhone] = useState<string | null>(null);
 
   // Module 2 navigation context
-  const [selectedMovie, setSelectedMovie] = useState<CatalogMovie>(ILLUSTRATIVE_MOVIES[0]);
-  const [selectedEvent, setSelectedEvent] = useState<CatalogEvent>(ILLUSTRATIVE_EVENTS[0]);
+  const [selectedMovie, setSelectedMovie] = useState<CatalogMovie>(initial.movie ?? ILLUSTRATIVE_MOVIES[0]);
+  const [selectedEvent, setSelectedEvent] = useState<CatalogEvent>(initial.event ?? ILLUSTRATIVE_EVENTS[0]);
   const [eventCatInit, setEventCatInit] = useState<'all' | EventCategory>('all');
   const [gatePrompt, setGatePrompt] = useState<GatePrompt | null>(null);
 
@@ -112,19 +120,22 @@ export function App() {
   const [railCollapsed, setRailCollapsed] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
   const [showSafeArea, setShowSafeArea] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [zoomMode, setZoomMode] = useState<'fit' | '100%'>('fit');
   const [fitScale, setFitScale] = useState(0.84);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) setReducedMotion(true);
+    const update = () => setReducedMotion(mq.matches)
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
   }, []);
 
   useEffect(() => {
     const computeScale = () => {
-      const availH = window.innerHeight - 56;
-      const availW = window.innerWidth - (railCollapsed || window.innerWidth < 1024 ? 48 : 400);
+      setCompact(window.innerWidth < 600)
+      const availH = window.innerHeight - (studio ? 100 : 50);
+      const availW = window.innerWidth - (!studio || railCollapsed || window.innerWidth < 1024 ? 48 : 400);
       const scaleH = availH / 939;
       const scaleW = availW / 436;
       const next = Math.max(0.56, Math.min(1, Math.min(scaleH, scaleW)));
@@ -138,14 +149,63 @@ export function App() {
   const effectiveScale = zoomMode === '100%' ? 1 : fitScale;
   const screenMeta = useMemo(() => SCREEN_META[activeScreen], [activeScreen]);
 
-  const navigate = (next: ActiveAppScreen) => {
+  useEffect(() => {
+    if (location.pathname === '/' || location.pathname === '/verify-otp') {
+      history.replaceState({}, '', screenPath(initial.screen))
+    }
+    const restore = () => {
+      if (location.pathname === '/verify-otp') history.replaceState(history.state, '', '/login')
+      const route = readScreen()
+      setMissing(route.missing)
+      if (route.screen === 'C01') setIntroStep(history.state?.slide ?? 0)
+      setGatePrompt(null)
+      setPreviewState('default')
+      setOtpOpen(false)
+      setPrevScreen(history.state?.from || 'C04')
+      if (route.movie) setSelectedMovie(route.movie)
+      if (route.event) setSelectedEvent(route.event)
+      if (route.screen === 'C09') {
+        setSearchText(history.state?.term || '')
+        setSearchScope(history.state?.scope || 'all')
+      }
+      setActiveScreen(route.screen)
+    }
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [])
+  useEffect(() => {
+    document.title = screenMeta.title + ' · HuntMyShow'
+  }, [screenMeta])
+  const navigate = (next: ActiveAppScreen, id = '', replace = false) => {
+    if(next==='C01') setIntroStep(0)
+    if (next === 'C06' && !id) id = selectedMovie.id
+    if (next === 'C08' && !id) id = selectedEvent.id
+    const url = screenPath(next, id)
+    if (url !== location.pathname + location.search) {
+      history[replace ? 'replaceState' : 'pushState']({from: activeScreen}, '', url)
+    }
+    setMissing(false)
+    setOtpOpen(false)
+    if (next === 'C09' && activeScreen !== 'C06' && activeScreen !== 'C08') {
+      setSearchText('')
+      const scope = activeScreen==='C05' ? 'movies' : activeScreen==='C07' ? 'events' : 'all'
+      setSearchScope(scope)
+      history.replaceState({...history.state, scope}, '')
+    }
     setGatePrompt(null);
     setPrevScreen(activeScreen);
     setPreviewState('default');
     setActiveScreen(next);
   };
 
+  const back = (fallback: ActiveAppScreen) => {
+    if (history.state?.from) history.back()
+    else navigate(fallback, '', true)
+  }
   const handleReset = () => {
+    setIntroStep(0)
+    try { localStorage.removeItem('hunt.city') } catch { /* session only */ }
+    navigate('C04', '', true)
     setAuthenticatedPhone(null);
     setSelectedCity(ILLUSTRATIVE_CITIES[0]);
     setSelectedMovie(ILLUSTRATIVE_MOVIES[0]);
@@ -181,10 +241,11 @@ export function App() {
   const showBottomTabs = TAB_SCREENS.has(activeScreen);
   const darkSplashStatusBar = activeScreen === 'C01' && previewState === 'loading';
 
+  const Frame = compact && !studio ? MobileFrame : AndroidPhoneFrame
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>
-      <div className="min-h-screen lg:h-screen w-full flex flex-col lg:flex-row studio-backdrop lg:overflow-hidden">
-        <InspectorRail
+      <div data-studio={studio} className="min-h-screen lg:h-screen w-full flex flex-col lg:flex-row studio-backdrop lg:overflow-hidden">
+        {studio && <InspectorRail
           collapsed={railCollapsed}
           onToggleCollapse={() => setRailCollapsed((c) => !c)}
           activeScreen={activeScreen}
@@ -201,11 +262,11 @@ export function App() {
           onChangeZoom={setZoomMode}
           screenMeta={screenMeta}
           onResetDemo={handleReset}
-        />
+        />}
 
         {/* Center Android Studio Stage */}
         <main className="flex-1 min-w-0 flex flex-col items-center justify-center p-4 lg:p-6 overflow-auto">
-          <div className="mb-3 hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-[#E6EAEF] shadow-[0_4px_12px_-6px_rgba(14,20,27,0.12)] text-[12px] text-[#4A5568]">
+          {studio && <div className="mb-3 hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur border border-[#E6EAEF] shadow-[0_4px_12px_-6px_rgba(14,20,27,0.12)] text-[12px] text-[#4A5568]">
             <span
               className="px-1.5 py-0.5 rounded-[6px] bg-[#04BB49] text-white text-[10.5px] font-bold"
               style={{ fontFamily: 'var(--font-mono)' }}
@@ -217,16 +278,17 @@ export function App() {
             <span className="tabular-nums font-medium text-[#64748B]">
               {selectedCity.name} · 412×915 · {Math.round(effectiveScale * 100)}%
             </span>
-          </div>
+          </div>}
 
-          <AndroidPhoneFrame
+          <Frame
             scale={effectiveScale}
             showGrid={showGrid}
             showSafeArea={showSafeArea}
             darkStatusBar={darkSplashStatusBar}
           >
             <div className="relative flex-1 min-h-0 flex flex-col overflow-hidden">
-              <AnimatePresence mode="wait">
+              {missing && <div className="absolute inset-0 z-50 bg-white grid place-content-center text-center p-6"><h1 className="text-2xl font-bold">Page unavailable</h1><button className="mt-6 rounded-xl p-3 hunt-cta-primary" onClick={() => navigate('C04','',true)}>Go home</button></div>}
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`${activeScreen}-${previewState === 'loading' && activeScreen === 'C01' ? 'splash' : 'view'}`}
                   initial={reducedMotion ? { opacity: 1 } : { opacity: 0, x: 8 }}
@@ -236,7 +298,7 @@ export function App() {
                   className="flex-1 min-h-0 flex flex-col overflow-hidden"
                 >
                   {activeScreen === 'C01' && (
-                    <SplashOnboardingScreen
+                    <SplashOnboardingScreen slideIdx={introStep} setSlideIdx={slide=>{setIntroStep(slide);history.replaceState({...history.state,slide},'')}}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
                       onStartLogin={() => navigate('C02')}
@@ -244,15 +306,19 @@ export function App() {
                     />
                   )}
                   {activeScreen === 'C02' && (
-                    <LoginOtpScreen
+                    <LoginOtpScreen otpOpen={otpOpen} onStep={(step) => {
+                        setOtpOpen(step === 'otp')
+                        if (!studio) history.replaceState(history.state, '', step === 'otp' ? '/verify-otp' : '/login')
+                      }}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
-                      onBack={() => navigate(prevScreen === 'C10' ? 'C10' : 'C01')}
+                      onBack={() => back('C04')}
                       onAuthenticated={(phone) => {
                         setAuthenticatedPhone(phone);
-                        navigate(prevScreen === 'C10' ? 'C10' : 'C03');
+                        if (prevScreen === 'C10') back('C10')
+                        else navigate('C03', '', true);
                       }}
-                      onContinueGuest={() => navigate('C03')}
+                      onContinueGuest={() => prevScreen==='C10' ? back('C10') : navigate('C03','',true)}
                     />
                   )}
                   {activeScreen === 'C03' && (
@@ -260,10 +326,12 @@ export function App() {
                       selectedCityId={selectedCity.id}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
-                      onBack={() => navigate(prevScreen === 'C01' || prevScreen === 'C02' ? prevScreen : 'C04')}
+                      onBack={() => back('C04')}
                       onConfirmCity={(city) => {
                         setSelectedCity(city);
-                        navigate('C04');
+                        try { localStorage.setItem('hunt.city', city.id) } catch { /* session only */ }
+                        if (['C07','C10','C04'].includes(prevScreen) && history.state?.from) back('C04')
+                        else navigate('C04', '', true);
                       }}
                     />
                   )}
@@ -274,7 +342,6 @@ export function App() {
                       previewState={previewState}
                       reducedMotion={reducedMotion}
                       onChangeCity={() => navigate('C03')}
-                      onOpenSearch={() => navigate('C09')}
                       onOpenMoviesTab={() => navigate('C05')}
                       onOpenEventsTab={(cat) => {
                         setEventCatInit(cat ?? 'all');
@@ -282,11 +349,11 @@ export function App() {
                       }}
                       onSelectMovie={(mv) => {
                         setSelectedMovie(mv);
-                        navigate('C06');
+                        navigate('C06', mv.id);
                       }}
                       onSelectEvent={(ev) => {
                         setSelectedEvent(ev);
-                        navigate('C08');
+                        navigate('C08', ev.id);
                       }}
                       onOpenOffersGate={() => setGatePrompt(GATE_PROMPTS.offers)}
                     />
@@ -298,9 +365,8 @@ export function App() {
                       reducedMotion={reducedMotion}
                       onSelectMovie={(mv) => {
                         setSelectedMovie(mv);
-                        navigate('C06');
+                        navigate('C06', mv.id);
                       }}
-                      onOpenSearch={() => navigate('C09')}
                     />
                   )}
                   {activeScreen === 'C06' && (
@@ -308,7 +374,7 @@ export function App() {
                       movie={selectedMovie}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
-                      onBack={() => navigate(prevScreen === 'C04' || prevScreen === 'C09' ? prevScreen : 'C05')}
+                      onBack={() => back('C05')}
                       onBookTickets={() => setGatePrompt(GATE_PROMPTS.m3_movie)}
                       onOpenOffersGate={() => setGatePrompt(GATE_PROMPTS.offers)}
                     />
@@ -322,9 +388,8 @@ export function App() {
                       reducedMotion={reducedMotion}
                       onSelectEvent={(ev) => {
                         setSelectedEvent(ev);
-                        navigate('C08');
+                        navigate('C08', ev.id);
                       }}
-                      onOpenSearch={() => navigate('C09')}
                       onChangeCity={() => navigate('C03')}
                     />
                   )}
@@ -333,28 +398,28 @@ export function App() {
                       event={selectedEvent}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
-                      onBack={() => navigate(prevScreen === 'C04' || prevScreen === 'C09' ? prevScreen : 'C07')}
+                      onBack={() => back('C07')}
                       onBookNow={() => setGatePrompt(GATE_PROMPTS.m3_event)}
                       onOpenMapsGate={() => setGatePrompt(GATE_PROMPTS.maps)}
                     />
                   )}
                   {activeScreen === 'C09' && (
-                    <SearchScreen
+                    <SearchScreen query={searchText} setQuery={term=>{setSearchText(term);history.replaceState({...history.state,term},'')}} scope={searchScope} setScope={scope=>{setSearchScope(scope);history.replaceState({...history.state,scope},'')}}
                       previewState={previewState}
-                      onBack={() => navigate(prevScreen === 'C09' ? 'C04' : prevScreen)}
+                      onBack={() => back('C04')}
                       onSelectMovie={(mv) => {
                         setSelectedMovie(mv);
-                        navigate('C06');
+                        navigate('C06', mv.id);
                       }}
                       onSelectEvent={(ev) => {
                         setSelectedEvent(ev);
-                        navigate('C08');
+                        navigate('C08', ev.id);
                       }}
                       onSelectVenue={() => setGatePrompt(GATE_PROMPTS.maps)}
                     />
                   )}
                   {activeScreen === 'C10' && (
-                    <ProfileScreen
+                    <ProfileScreen onTour={()=>{setIntroStep(0);navigate('C01')}}
                       city={selectedCity}
                       authenticatedPhone={authenticatedPhone}
                       previewState={previewState}
@@ -375,6 +440,7 @@ export function App() {
                 <BottomNavBar
                   activeTab={activeTab}
                   onSelectTab={handleSelectTab}
+                  onSearch={() => navigate('C09')}
                   reducedMotion={reducedMotion}
                 />
               )}
@@ -385,7 +451,7 @@ export function App() {
                 reducedMotion={reducedMotion}
               />
             </div>
-          </AndroidPhoneFrame>
+          </Frame>
         </main>
       </div>
     </MotionConfig>
@@ -393,3 +459,7 @@ export function App() {
 }
 
 export default App;
+
+function MobileFrame({children}: {children: React.ReactNode}) {
+  return <div className="mobile-screen">{children}</div>
+}

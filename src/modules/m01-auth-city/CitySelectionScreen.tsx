@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -77,13 +77,21 @@ export function CitySelectionScreen({
 
   const draftCity = ILLUSTRATIVE_CITIES.find((c) => c.id === draftCityId) ?? ILLUSTRATIVE_CITIES[0];
 
+  const pending = useRef<number | undefined>(undefined)
+  useEffect(()=>()=>window.clearTimeout(pending.current),[])
+  const choose = (id:string) => {
+    window.clearTimeout(pending.current)
+    setDetectStatus('idle')
+    setDraftCityId(id)
+  }
   const handleDetectLocation = () => {
     if (previewState === 'permission_denied') {
       setDetectStatus('denied');
       return;
     }
     setDetectStatus('detecting');
-    window.setTimeout(() => {
+    window.clearTimeout(pending.current)
+    pending.current = window.setTimeout(() => {
       setDraftCityId('bengaluru');
       setDetectStatus('found');
     }, 650);
@@ -130,11 +138,11 @@ export function CitySelectionScreen({
                 Pick your city
               </h1>
               <p className="text-[11.5px] text-[#64748B] truncate">
-                See movies, events & venues near you
+                Find shows nearby
               </p>
             </div>
           </div>
-          <SampleDataChip label="Mock counts" />
+          <SampleDataChip label="Sample" />
         </div>
 
         {/* Search Input */}
@@ -144,7 +152,7 @@ export function CitySelectionScreen({
             type="text"
             value={effectiveQuery}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search city or state…"
+            aria-label="Search city or state" placeholder="Search city or state…"
             className="flex-1 bg-transparent outline-none text-[14px] font-medium text-[#0E141B] placeholder:text-[#94A3B8]"
           />
           {effectiveQuery && (
@@ -202,7 +210,7 @@ export function CitySelectionScreen({
                 <div className="text-[11.5px] text-[#037E32] truncate">
                   {detectStatus === 'found'
                     ? 'Tap any city below to change manually'
-                    : 'Fastest way to show live venues around you'}
+                    : 'Demo location · No GPS access'}
                 </div>
               </div>
             </div>
@@ -252,7 +260,7 @@ export function CitySelectionScreen({
                         key={city.id}
                         type="button"
                         whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-                        onClick={() => setDraftCityId(city.id)}
+                        aria-pressed={selected} onClick={() => choose(city.id)}
                         className={`relative p-3 rounded-[16px] border text-left flex items-center gap-2.5 transition-all cursor-pointer min-h-[64px] ${
                           selected
                             ? 'bg-[#E9FBF0] border-[#04BB49] shadow-[0_6px_16px_-8px_rgba(4,187,73,0.42)]'
@@ -300,7 +308,7 @@ export function CitySelectionScreen({
                     <button
                       key={city.id}
                       type="button"
-                      onClick={() => setDraftCityId(city.id)}
+                      aria-pressed={selected} onClick={() => choose(city.id)}
                       className={`w-full px-3.5 py-3 flex items-center justify-between text-left min-h-[52px] transition-colors cursor-pointer ${
                         selected ? 'bg-[#E9FBF0]' : 'hover:bg-white'
                       }`}
@@ -340,10 +348,11 @@ export function CitySelectionScreen({
       <footer className="px-4 pt-3 pb-5 bg-white border-t border-[#F1F5F9]">
         <HuntButton
           reducedMotion={reducedMotion}
+          disabled={detectStatus==='detecting' || (!!effectiveQuery.trim() && !filteredCities.some(c=>c.id===draftCityId))}
           onClick={() => onConfirmCity(draftCity)}
           iconLeft={<MapPin className="w-[17px] h-[17px]" />}
         >
-          Continue to {draftCity.name}
+          {effectiveQuery.trim() && !filteredCities.some(c=>c.id===draftCityId) ? 'Select a city' : 'Continue to '+draftCity.name}
         </HuntButton>
       </footer>
     </div>

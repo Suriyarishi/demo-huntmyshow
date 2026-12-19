@@ -15,6 +15,8 @@ import { HuntButton, SkeletonBlock } from '../../components/design-system/Primit
 import type { UIPreviewState } from '../../types/huntmyshow';
 
 interface LoginOtpProps {
+  otpOpen:boolean
+  onStep:(step:'otp'|'phone')=>void
   previewState: UIPreviewState;
   reducedMotion: boolean;
   onBack: () => void;
@@ -24,20 +26,30 @@ interface LoginOtpProps {
 
 const DEMO_VALID_OTP = '123456';
 
-export function LoginOtpScreen({
+export function LoginOtpScreen({ otpOpen,onStep,
   previewState,
   reducedMotion,
   onBack,
   onAuthenticated,
   onContinueGuest,
 }: LoginOtpProps) {
-  const [step, setStep] = useState<'phone' | 'otp'>('phone');
+  const step = otpOpen ? 'otp' : 'phone'
+  const timers = useRef<number[]>([])
+  const stopTimers = () => timers.current.splice(0).forEach(id=>window.clearTimeout(id))
+  const delay = (fn:()=>void, ms:number) => timers.current.push(window.setTimeout(fn,ms))
+  useEffect(()=>stopTimers,[])
+  const setStep = (next:'phone'|'otp') => {
+    stopTimers()
+    setVerifying(false)
+    setVerifiedSuccess(false)
+    onStep(next)
+  }
   const [contextMode, setContextMode] = useState<'signin' | 'checkout_gate'>('signin');
   const [phone, setPhone] = useState('9876543210');
   const [phoneError, setPhoneError] = useState('');
   const [otpDigits, setOtpDigits] = useState<string[]>(['', '', '', '', '', '']);
   const [otpError, setOtpError] = useState<'' | 'invalid' | 'expired'>('');
-  const [resendLeft, setResendLeft] = useState(28);
+  const [resendLeft, setResendLeft] = useState(30);
   const [verifying, setVerifying] = useState(false);
   const [verifiedSuccess, setVerifiedSuccess] = useState(false);
 
@@ -79,9 +91,9 @@ export function LoginOtpScreen({
     setPhoneError('');
     setOtpDigits(['', '', '', '', '', '']);
     setOtpError('');
-    setResendLeft(28);
+    setResendLeft(30);
     setStep('otp');
-    window.setTimeout(() => inputRefs.current[0]?.focus(), 80);
+    delay(() => inputRefs.current[0]?.focus(), 80);
   };
 
   const handleOtpChange = (index: number, raw: string) => {
@@ -121,12 +133,12 @@ export function LoginOtpScreen({
     if (otpError === 'expired') return;
 
     setVerifying(true);
-    window.setTimeout(() => {
+    delay(() => {
       setVerifying(false);
       if (code === DEMO_VALID_OTP) {
         setOtpError('');
         setVerifiedSuccess(true);
-        window.setTimeout(() => onAuthenticated(`+91 ${phone}`), 550);
+        delay(() => onAuthenticated(`+91 ${phone}`), 550);
       } else {
         setOtpError('invalid');
       }
@@ -136,7 +148,7 @@ export function LoginOtpScreen({
   const handleResend = () => {
     setOtpDigits(['', '', '', '', '', '']);
     setOtpError('');
-    setResendLeft(28);
+    setResendLeft(30);
     inputRefs.current[0]?.focus();
   };
 
@@ -172,7 +184,7 @@ export function LoginOtpScreen({
         </button>
 
         {/* Contextual mode preview pill (lets reviewer check checkout login gate!) */}
-        <div className="inline-flex p-0.5 rounded-full bg-[#F1F3F6] border border-[#E6EAEF]">
+        <div className="review-only inline-flex p-0.5 rounded-full bg-[#F1F3F6] border border-[#E6EAEF]">
           <button
             type="button"
             onClick={() => setContextMode('signin')}
@@ -206,7 +218,7 @@ export function LoginOtpScreen({
                 Seats held for 07:42 · Login to pay
               </div>
               <div className="text-[11px] text-[#037E32] truncate">
-                Your 2 selected seats stay locked while you verify.
+                Your seat hold may expire during sign-in.
               </div>
             </div>
           </div>
@@ -229,10 +241,10 @@ export function LoginOtpScreen({
           </h1>
           <p className="mt-1.5 text-[13.5px] leading-[20px] text-[#64748B] max-w-[300px]">
             {step === 'phone'
-              ? 'We’ll send a one-time password to secure your tickets, wallet & gifts.'
+              ? 'Use the sample number to try signing in.'
               : (
                 <>
-                  Sent to{' '}
+                  Demo code for{' '}
                   <span className="font-semibold text-[#0E141B] tabular-nums">
                     +91 {phone.replace(/(\d{5})(\d{5})/, '$1 $2')}
                   </span>{' '}
@@ -309,7 +321,7 @@ export function LoginOtpScreen({
             <div className="flex items-center gap-2 px-3.5 py-2.5 rounded-[12px] bg-[#F7F8FA] border border-[#E6EAEF]">
               <ShieldCheck className="w-4 h-4 text-[#037E32] shrink-0" />
               <span className="text-[12px] text-[#4A5568]">
-                Zero spam calls. Prototype uses demo OTP{' '}
+                Demo code{' '}
                 <strong className="font-mono text-[#0E141B]">123456</strong> (no SMS sent).
               </span>
             </div>
@@ -413,16 +425,14 @@ export function LoginOtpScreen({
           {contextMode === 'signin' && (
             <button
               type="button"
-              onClick={onContinueGuest}
+              onClick={()=>{stopTimers();onContinueGuest()}}
               className="text-[13px] font-semibold text-[#4A5568] hover:text-[#0E141B] cursor-pointer"
             >
               Continue browsing as guest
             </button>
           )}
           <p className="text-[11px] leading-[16px] text-[#64748B] px-3">
-            By continuing, you agree to HuntMyShow’s{' '}
-            <span className="underline text-[#4A5568]">Terms</span> &{' '}
-            <span className="underline text-[#4A5568]">Privacy Policy</span> (placeholder copy).
+            Demo only · No SMS will be sent.
           </p>
         </div>
       </div>
@@ -436,7 +446,7 @@ export function LoginOtpScreen({
             disabled={phone.length !== 10}
             iconRight={<ArrowRight className="w-[18px] h-[18px]" />}
           >
-            Send OTP
+            Continue
           </HuntButton>
         ) : (
           <HuntButton

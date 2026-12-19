@@ -3,7 +3,7 @@ name: ui-ux-pro-max
 description: >-
   Senior Product Designer (5+ years) UI/UX intelligence system for HuntMyShow.
   Applies calibrated design dials, white-theme 60-30-10 token rules, typography
-  hierarchy with tabular numerals, Behance/Dribbble craft benchmarks, core UI/UX
+  hierarchy with tabular numerals, Behance/Pinterest craft benchmarks, core UI/UX
   psychology laws (Fitts, Hick, Jakob, Miller, Gestalt, Peak-End, Doherty,
   Zeigarnik, Von Restorff, Aesthetic-Usability, Tesler, Postel), Android Material 3
   ergonomics, WCAG AA+ accessibility, complete state coverage (loading/empty/error/
@@ -92,7 +92,7 @@ No module is considered "done" if it only shows the happy path. Every interactiv
 - `Permission` (location fallback on `C03` City & `C33` Maps)
 - `Reduced Motion` (accessible toggle verifying `C27` static punched state)
 
-## 6. Behance & Dribbble Quality Gate (Self-Review Before Reporting)
+## 6. Behance & Pinterest Quality Gate (Self-Review Before Reporting)
 
 Before ending any module turn, verify:
 - [ ] Zero generic browser defaults, zero clipped text inside the `412 × 915` Android frame.

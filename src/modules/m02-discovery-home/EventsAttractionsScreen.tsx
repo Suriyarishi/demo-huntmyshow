@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEntryState } from '../../useEntryState'
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Search, SlidersHorizontal, Ticket } from 'lucide-react';
+import { Calendar, MapPin, SlidersHorizontal, Ticket } from 'lucide-react';
 import {
   EVENT_CATEGORY_META,
   ILLUSTRATIVE_EVENTS,
@@ -16,7 +17,6 @@ interface EventsScreenProps {
   previewState: UIPreviewState;
   reducedMotion: boolean;
   onSelectEvent: (event: CatalogEvent) => void;
-  onOpenSearch: () => void;
   onChangeCity: () => void;
 }
 
@@ -50,12 +50,11 @@ export function EventsAttractionsScreen({
   previewState,
   reducedMotion,
   onSelectEvent,
-  onOpenSearch,
   onChangeCity,
 }: EventsScreenProps) {
-  const [cat, setCat] = useState<'all' | EventCategory>(initialCategory);
-  const [dateFilter, setDateFilter] = useState<'all' | 'today' | 'weekend' | 'month'>('all');
-  const [priceFilter, setPriceFilter] = useState<'all' | 'free' | 'under_500' | '500_plus'>('all');
+  const [cat, setCat] = useEntryState<'all' | EventCategory>('cat', initialCategory);
+  const [dateFilter, setDateFilter] = useEntryState<'all' | 'today' | 'weekend' | 'month'>('dateFilter', 'all');
+  const [priceFilter, setPriceFilter] = useEntryState<'all' | 'free' | 'under_500' | '500_plus'>('priceFilter', 'all');
 
   const filtered = useMemo(() => {
     if (previewState === 'empty') return [];
@@ -104,15 +103,7 @@ export function EventsAttractionsScreen({
             </button>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <SampleDataChip label="Mock" />
-            <button
-              type="button"
-              onClick={onOpenSearch}
-              aria-label="Search events"
-              className="w-9 h-9 rounded-full bg-[#F7F8FA] border border-[#E6EAEF] flex items-center justify-center text-[#0E141B] cursor-pointer"
-            >
-              <Search className="w-4 h-4" />
-            </button>
+            <SampleDataChip label="Sample" />
           </div>
         </div>
 

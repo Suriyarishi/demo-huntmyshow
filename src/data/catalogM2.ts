@@ -373,7 +373,7 @@ export const SCROLLING_ADS = [
     id: 'ad-1',
     badge: 'Sponsored · Sample',
     headline: 'Unlock up to 20% off your next booking',
-    sub: 'Illustrative offer preview — full eligibility shown in Checkout (M5).',
+    sub: 'Sample offer. Eligibility varies by show.',
     accent: '#04BB49',
   },
   {
@@ -387,7 +387,7 @@ export const SCROLLING_ADS = [
     id: 'ad-3',
     badge: 'Sponsored · Sample',
     headline: 'Gift an evening pass in seconds',
-    sub: 'Send tickets with clean ownership transfer — arrives in M7.',
+    sub: 'Ticket gifting is coming soon.',
     accent: '#1D4ED8',
   },
 ];

@@ -22,6 +22,7 @@ interface ProfileScreenProps {
   onChangeCity: () => void;
   onSignIn: () => void;
   onLogout: () => void;
+  onTour: () => void;
   onOpenGate: (kind: 'bookings' | 'wallet' | 'offers' | 'gifts' | 'help' | 'legal') => void;
 }
 
@@ -32,7 +33,7 @@ export function ProfileScreen({
   reducedMotion,
   onChangeCity,
   onSignIn,
-  onLogout,
+  onLogout,onTour,
   onOpenGate,
 }: ProfileScreenProps) {
   if (previewState === 'loading') {
@@ -106,8 +107,8 @@ export function ProfileScreen({
               </div>
               <div className="mt-0.5 text-[11.5px] text-white/90">
                 {authenticatedPhone
-                  ? 'Promo credits ₹200 shown separately in M6'
-                  : 'Recharge & wallet benefits unlock in M6'}
+                  ? 'Promo credits ₹200 · Sample balance'
+                  : 'Recharge & wallet benefits coming soon'}
               </div>
             </div>
             <ChevronRight className="w-5 h-5 text-white/85 shrink-0 mt-1" />
@@ -119,13 +120,13 @@ export function ProfileScreen({
           <ProfileRow
             icon={<Ticket className="w-[18px] h-[18px] text-[#037E32]" />}
             title="My Bookings & 3D Tickets"
-            subtitle="Upcoming, used & cancelled · M7"
+            subtitle="Upcoming, used & cancelled"
             onClick={() => onOpenGate('bookings')}
           />
           <ProfileRow
             icon={<Gift className="w-[18px] h-[18px] text-[#D97706]" />}
             title="Gifts & Ticket Transfers"
-            subtitle="Send or claim gifted passes · M7"
+            subtitle="Send or claim gifted passes"
             onClick={() => onOpenGate('gifts')}
           />
           <ProfileRow
@@ -141,7 +142,7 @@ export function ProfileScreen({
           <ProfileRow
             icon={<Tag className="w-[18px] h-[18px] text-[#037E32]" />}
             title="Offers & Coupons"
-            subtitle="Eligible deals & earned rewards · M5"
+            subtitle="Eligible deals & earned rewards"
             onClick={() => onOpenGate('offers')}
           />
         </div>
@@ -151,18 +152,18 @@ export function ProfileScreen({
           <ProfileRow
             icon={<HelpCircle className="w-[18px] h-[18px] text-[#4A5568]" />}
             title="Help & Support"
-            subtitle="FAQs, lost ticket & refund help · M8"
+            subtitle="FAQs, lost ticket & refund help"
             onClick={() => onOpenGate('help')}
           />
           <ProfileRow
             icon={<FileText className="w-[18px] h-[18px] text-[#4A5568]" />}
             title="Legal, Privacy & Policies"
-            subtitle="Terms, refund rules & guidelines · M8"
+            subtitle="Terms, refund rules & guidelines"
             onClick={() => onOpenGate('legal')}
           />
         </div>
 
-        {/* Sign Out */}
+        <button className="block mx-auto text-sm font-semibold text-[#037E32] min-h-11" onClick={onTour}>Replay introduction</button>
         {authenticatedPhone && (
           <HuntButton
             variant="danger-soft"
