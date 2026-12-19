@@ -60,39 +60,17 @@ export function HuntButton({
 
 /** Compact wordmark used in headers inside the Android frame */
 export function HuntWordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
-  const iconDim = size === 'sm' ? 24 : size === 'lg' ? 34 : 28;
-  const textCls =
-    size === 'sm'
-      ? 'text-[15px]'
-      : size === 'lg'
-        ? 'text-[24px]'
-        : 'text-[18px]';
-
+  const width = { sm: 140, md: 172, lg: 210 }[size];
   return (
-    <div className="inline-flex items-center gap-2 select-none">
-      <div
-        className="relative inline-flex items-center justify-center rounded-[9px] shrink-0"
-        style={{
-          width: iconDim,
-          height: iconDim,
-          background: 'linear-gradient(145deg, #27DF6C 0%, #04BB49 55%, #029239 100%)',
-          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 10px -2px rgba(4,187,73,0.42)',
-        }}
-      >
-        {/* Minimal ticket H glyph */}
-        <svg width={iconDim * 0.62} height={iconDim * 0.62} viewBox="0 0 20 20" fill="none">
-          <rect x="2.5" y="2.5" width="4.2" height="15" rx="2.1" fill="#FFFFFF" />
-          <rect x="13.3" y="2.5" width="4.2" height="15" rx="2.1" fill="#FFFFFF" />
-          <rect x="5" y="8" width="10" height="4" rx="2" fill="#FFFFFF" />
-        </svg>
-      </div>
-      <span
-        className={`font-extrabold tracking-[-0.03em] text-[#0E141B] ${textCls}`}
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        Hunt<span className="text-[#037E32]">My</span>Show
-      </span>
-    </div>
+    <img
+      src="/assets/brand/logo.svg"
+      alt="HuntMyShow"
+      width={1108}
+      height={314}
+      style={{ width, maxWidth: '55%', height: 'auto' }}
+      className="select-none"
+      draggable={false}
+    />
   );
 }
 

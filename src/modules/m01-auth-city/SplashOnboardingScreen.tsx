@@ -4,7 +4,6 @@ import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import splashDiscoverImg from '../../assets/generated/splash-01-discover.jpg';
 import splashSeatsFoodImg from '../../assets/generated/splash-02-seats-food.jpg';
 import splashTicketPunchImg from '../../assets/generated/splash-03-ticket-punch.jpg';
-import { HuntTicketEmblem3D } from '../../components/vectors3d/Module1Vectors';
 import { HuntWordmark } from '../../components/design-system/Primitives';
 import type { UIPreviewState } from '../../types/huntmyshow';
 
@@ -64,9 +63,15 @@ export function SplashOnboardingScreen({ slideIdx, setSlideIdx,
         </div>
 
         <div className="flex flex-col items-center text-center relative z-10">
-          <div className="w-[172px] h-[172px] rounded-[42px] bg-white shadow-[0_26px_52px_-16px_rgba(1,77,30,0.44)] flex items-center justify-center mb-6 overflow-hidden p-1.5">
-            <HuntTicketEmblem3D size={156} reducedMotion={reducedMotion} />
-          </div>
+          <motion.img
+            src="/assets/brand/icon.svg"
+            alt=""
+            width={172}
+            height={172}
+            className="mb-6 rounded-[39px] shadow-[0_26px_52px_-16px_rgba(1,77,30,0.44)]"
+            initial={reducedMotion ? false : { scale: 0.94, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+          />
           <h1
             className="text-[30px] font-extrabold tracking-[-0.035em] leading-none"
             style={{

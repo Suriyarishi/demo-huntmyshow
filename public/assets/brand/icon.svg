@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img"><title>Hunt My Show — App-Icon</title><defs>
+<linearGradient id="loop" x1="0" y1="0" x2="0.98" y2="0.45"><stop stop-color="#038a3c"/><stop offset=".44" stop-color="#08c254"/><stop offset=".78" stop-color="#006431"/><stop offset="1" stop-color="#12be50"/></linearGradient>
+<linearGradient id="tail"><stop stop-color="#7bf065"/><stop offset=".48" stop-color="#04BB49"/><stop offset="1" stop-color="#006632"/></linearGradient>
+<linearGradient id="rise" x1=".5" y1="0" x2=".47" y2="1"><stop stop-color="#81e54a"/><stop offset=".09" stop-color="#c6ff89"/><stop offset=".34" stop-color="#86f26a"/><stop offset=".74" stop-color="#35d452"/><stop offset=".92" stop-color="#04BB49"/><stop offset="1" stop-color="#00823a"/></linearGradient>
+<linearGradient id="arch" x1=".25" y1="1" x2=".69" y2="0"><stop stop-color="#04BB49"/><stop offset=".26" stop-color="#42df53"/><stop offset=".73" stop-color="#98f45d"/><stop offset="1" stop-color="#bdff77"/></linearGradient>
+<linearGradient id="inside" x1=".5" y1="0" x2=".32" y2="1"><stop stop-color="#006332"/><stop offset=".27" stop-color="#08b94a"/><stop offset=".68" stop-color="#71ea53"/><stop offset="1" stop-color="#c0ff75"/></linearGradient>
+<linearGradient id="end" x1=".15" y1=".86" x2=".8" y2=".23"><stop stop-color="#006b35"/><stop offset=".65" stop-color="#04BB49"/><stop offset="1" stop-color="#13d456"/></linearGradient>
+</defs><rect width="1024" height="1024" fill="white" rx="227"/><g transform="translate(512 512) scale(2.52) translate(-269 -381)"><g id="film-ribbon-h">
+<path fill="url(#tail)" d="M119 377Q154 372 189 352L187 409Q155 420 129 423L126 411C138 407 136 389 122 390Z"/>
+<path d="M145 396 Q167 390 182 383" fill="none" stroke="#005c2c" stroke-width="4.85" stroke-linecap="round" stroke-dasharray=".18 12.2" opacity=".88"/>
+<path fill="url(#loop)" d="M258 238C291 296 209 347 185 355L189 409C261 376 309 321 306 276Q305 250 284 245Z"/>
+<path d="M282 260C297 295 253 349 209 370" fill="none" stroke="#005c2c" stroke-width="4.85" stroke-linecap="round" stroke-dasharray=".18 12.3" opacity=".88"/>
+<path fill="url(#end)" d="M329 512C351 504 370 483 380 461L390 466C385 478 401 484 410 475L420 481C405 510 377 539 357 531Z"/>
+<path d="M352 519 Q381 506 390 487" fill="none" stroke="#004327" stroke-width="4.85" stroke-linecap="round" stroke-dasharray=".18 11.5" opacity=".88"/>
+<path fill="url(#inside)" d="M296 370C341 400 274 494 313 513L359 532C313 512 393 393 336 381Z"/>
+<path d="M331 389C345 413 305 489 329 518" fill="none" stroke="#004126" stroke-width="4.85" stroke-linecap="round" stroke-dasharray=".18 12.2" opacity=".88"/>
+<path fill="url(#rise)" d="M181 493C172 490 175 465 176 434C177 380 175 311 197 263Q216 219 252 231L286 245C248 236 226 297 222 359C219 396 222 452 218 479L208 501Z"/>
+<path d="M254 235C190 253 202 387 198 475" fill="none" stroke="#005c2c" stroke-width="4.85" stroke-linecap="round" stroke-dasharray=".18 12.7" opacity=".88"/>
+<path fill="none" stroke="#e5ffbd" stroke-width="2" opacity=".58" d="M177 471C180 369 171 216 248 231M220 452C220 390 212 232 281 245"/>
+<path fill="url(#arch)" d="M180 491C203 503 221 427 256 385Q278 359 300 367L341 382C299 370 268 445 246 495Q239 515 221 509L184 494Z"/>
+<path fill="none" stroke="#e3ffb6" stroke-width="2.2" opacity=".82" d="M180 491C203 503 221 427 256 385Q278 359 300 367M245 495C267 445 299 370 340 382M341 385C390 405 311 516 358 531"/>
+<path d="M212 499C234 469 262 386 304 374" fill="none" stroke="#005c2c" stroke-width="4.85" stroke-linecap="round" stroke-dasharray=".18 12.45" opacity=".88"/>
+</g></g></svg>
