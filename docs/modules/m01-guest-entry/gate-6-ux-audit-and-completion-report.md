@@ -1,6 +1,6 @@
 # Module 01 — Guest Entry & City Setup (`C01–C03`) · Gate 6: UX Audit, Accessibility Verification & Completion Report
 
-> **Gate Status:** **Gate 6 — In Review (Module 01 Complete — Awaiting Final Sign-Off)**  
+> **Gate Status:** **Gate 6 — Approved (19 Dec 2026) · Module 01 Complete (All 6 Gates Approved)**  
 > **Scope Guard:** Customer App **Module 01 (`C01–C03`) only** + minimal `/home` transition placeholder + 3 internal review views (`/screen-directory`, `/prototype`, `/figma-export`). **Module 02–07 are NOT started.** No Admin (`S01–S10`, `V01–V06`), Venue Scanner (`V07`), group booking, split-bill, AI features (`FUT-AI-01`), or real backend integrations. **`B2–B7` remain pending.**
 
 ---
@@ -133,4 +133,4 @@
 
 - **`B2–B7` remain pending founder approval** (illustrative sample cities, `+91`/6-digit/`30s` OTP rules, `#04BB49` vs `#10B981` delta, logo finalization, light-mode option if revisited later, responsive website parity).
 - **Module 02–07:** **`Not Started`** (`/home` is a transition placeholder only).
-- **Stop & Await Final Sign-Off:** Reply with **`Approve Module 01`** (and optionally name the next module — e.g., **Module 02: Discovery & Search** — when ready to start Gate 1).
+- **Approved (19 Dec 2026):** Module 01 (`M1.1–M1.6`, Gates 1–6) approved by user and live at `https://demo-huntmyshow.vercel.app`. **Stopped — awaiting explicit module selection before starting Module 02 (Discovery & Search).**
