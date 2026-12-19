@@ -14,6 +14,10 @@ import {
 import { MODULE_REGISTRY, type ScreenInspectorMeta } from '../../data/moduleRegistry';
 import type { ScreenId, UIPreviewState } from '../../types/huntmyshow';
 
+export type ActiveAppScreen =
+  | 'C01' | 'C02' | 'C03'
+  | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10';
+
 const STATE_LABELS: Record<UIPreviewState, string> = {
   default: 'Default',
   loading: 'Loading',
@@ -27,8 +31,8 @@ const STATE_LABELS: Record<UIPreviewState, string> = {
 interface InspectorRailProps {
   collapsed: boolean;
   onToggleCollapse: () => void;
-  activeScreen: 'C01' | 'C02' | 'C03' | 'M1_DONE';
-  onSelectScreen: (s: 'C01' | 'C02' | 'C03') => void;
+  activeScreen: ActiveAppScreen;
+  onSelectScreen: (s: ActiveAppScreen) => void;
   previewState: UIPreviewState;
   onChangeState: (st: UIPreviewState) => void;
   showGrid: boolean;
@@ -42,6 +46,22 @@ interface InspectorRailProps {
   screenMeta: ScreenInspectorMeta;
   onResetDemo: () => void;
 }
+
+const M1_SCREENS: { id: ActiveAppScreen; label: string }[] = [
+  { id: 'C01', label: 'Splash & Onboarding' },
+  { id: 'C02', label: 'Mobile & OTP Auth' },
+  { id: 'C03', label: 'City Selection' },
+];
+
+const M2_SCREENS: { id: ActiveAppScreen; label: string }[] = [
+  { id: 'C04', label: 'Home Discovery' },
+  { id: 'C05', label: 'Movies Catalog' },
+  { id: 'C06', label: 'Movie Details' },
+  { id: 'C07', label: 'Events & Attractions' },
+  { id: 'C08', label: 'Event Details' },
+  { id: 'C09', label: 'Unified Search' },
+  { id: 'C10', label: 'Profile Hub' },
+];
 
 export function InspectorRail({
   collapsed,
@@ -76,11 +96,7 @@ export function InspectorRail({
     );
   }
 
-  const m1Screens: { id: 'C01' | 'C02' | 'C03'; label: string }[] = [
-    { id: 'C01', label: 'Splash & Onboarding' },
-    { id: 'C02', label: 'Mobile & OTP Auth' },
-    { id: 'C03', label: 'City Selection' },
-  ];
+  const builtCount = MODULE_REGISTRY.filter((m) => m.unlocked).length;
 
   return (
     <aside className="w-full lg:w-[348px] shrink-0 bg-white/95 backdrop-blur-md border-b lg:border-b-0 lg:border-r border-[#E6EAEF] flex flex-col lg:h-screen z-40">
@@ -120,49 +136,49 @@ export function InspectorRail({
 
       {/* Scrollable Inspector Controls */}
       <div className="flex-1 overflow-y-auto rail-scroll px-5 py-4 space-y-5">
-        {/* Active Module 1 Screens */}
+        {/* Module 2 Live Screens */}
+        <section>
+          <div className="flex items-center justify-between mb-2">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#037E32]">
+              Module 2 · Discovery (New)
+            </h2>
+            <span className="px-2 py-0.5 rounded-full bg-[#E9FBF0] text-[#026E2B] text-[10px] font-bold">
+              C04–C10
+            </span>
+          </div>
+          <div className="space-y-1">
+            {M2_SCREENS.map((s) => (
+              <ScreenRow
+                key={s.id}
+                id={s.id}
+                label={s.label}
+                active={activeScreen === s.id}
+                onClick={() => onSelectScreen(s.id)}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Module 1 Live Screens */}
         <section>
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748B]">
-              Module 1 · Live Screens
+              Module 1 · Auth & City
             </h2>
-            <span className="px-2 py-0.5 rounded-full bg-[#E9FBF0] text-[#026E2B] text-[10px] font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-[#F1F3F6] text-[#4A5568] text-[10px] font-bold">
               C01–C03
             </span>
           </div>
-          <div className="space-y-1.5">
-            {m1Screens.map((s) => {
-              const active = activeScreen === s.id;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => onSelectScreen(s.id)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-[12px] border text-left transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#E9FBF0] border-[#9EEBB9] text-[#026E2B] shadow-[0_2px_8px_-3px_rgba(4,187,73,0.28)]'
-                      : 'bg-[#F7F8FA] border-transparent text-[#0E141B] hover:border-[#E6EAEF] hover:bg-white'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`px-1.5 py-0.5 rounded-[6px] text-[11px] font-bold ${
-                        active
-                          ? 'bg-[#04BB49] text-white'
-                          : 'bg-white text-[#4A5568] border border-[#E6EAEF]'
-                      }`}
-                      style={{ fontFamily: 'var(--font-mono)' }}
-                    >
-                      {s.id}
-                    </span>
-                    <span className="text-[13px] font-semibold">{s.label}</span>
-                  </div>
-                  <CheckCircle2
-                    className={`w-4 h-4 ${active ? 'text-[#04BB49]' : 'text-transparent'}`}
-                  />
-                </button>
-              );
-            })}
+          <div className="space-y-1">
+            {M1_SCREENS.map((s) => (
+              <ScreenRow
+                key={s.id}
+                id={s.id}
+                label={s.label}
+                active={activeScreen === s.id}
+                onClick={() => onSelectScreen(s.id)}
+              />
+            ))}
           </div>
         </section>
 
@@ -178,7 +194,7 @@ export function InspectorRail({
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#037E32] hover:underline cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
-              Reset M1
+              Reset
             </button>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -255,25 +271,18 @@ export function InspectorRail({
           </div>
         </section>
 
-        {/* Contrast Advisory Transparency */}
-        <section className="rounded-[14px] bg-[#FFF8EB] border border-[#FDE68A] p-3 text-[11.5px] leading-[1.45] text-[#78350F]">
-          <span className="font-bold">Brand Contrast Note:</span> Primary CTA uses exact{' '}
-          <code className="font-mono font-semibold">#FFFFFF</code> on{' '}
-          <code className="font-mono font-semibold">#04BB49</code> (2.56:1), softened with bold
-          ≥15px type + depth shadow. Inline green links on white use{' '}
-          <code className="font-mono font-semibold">#037E32</code> (5.21:1 AA).
-        </section>
-
         {/* Roadmap Gate — Locked Modules */}
         <section>
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748B]">
               Roadmap (One-by-One Gate)
             </h2>
-            <span className="text-[11px] font-medium text-[#64748B]">1 / 8 built</span>
+            <span className="text-[11px] font-semibold text-[#037E32]">
+              {builtCount} / {MODULE_REGISTRY.length} built
+            </span>
           </div>
           <div className="space-y-1">
-            {MODULE_REGISTRY.slice(1).map((mod) => (
+            {MODULE_REGISTRY.filter((m) => !m.unlocked).map((mod) => (
               <div
                 key={mod.id}
                 className="flex items-center justify-between px-3 py-2 rounded-[10px] bg-[#F7F8FA]/80 border border-dashed border-[#DCE2E8] text-[#64748B]"
@@ -296,6 +305,47 @@ export function InspectorRail({
         </section>
       </div>
     </aside>
+  );
+}
+
+function ScreenRow({
+  id,
+  label,
+  active,
+  onClick,
+}: {
+  id: ActiveAppScreen;
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`w-full flex items-center justify-between px-3 py-2 rounded-[11px] border text-left transition-all cursor-pointer ${
+        active
+          ? 'bg-[#E9FBF0] border-[#9EEBB9] text-[#026E2B] shadow-[0_2px_8px_-3px_rgba(4,187,73,0.28)]'
+          : 'bg-[#F7F8FA] border-transparent text-[#0E141B] hover:border-[#E6EAEF] hover:bg-white'
+      }`}
+    >
+      <div className="flex items-center gap-2.5">
+        <span
+          className={`px-1.5 py-0.5 rounded-[6px] text-[10.5px] font-bold ${
+            active
+              ? 'bg-[#04BB49] text-white'
+              : 'bg-white text-[#4A5568] border border-[#E6EAEF]'
+          }`}
+          style={{ fontFamily: 'var(--font-mono)' }}
+        >
+          {id}
+        </span>
+        <span className="text-[12.5px] font-semibold">{label}</span>
+      </div>
+      <CheckCircle2
+        className={`w-3.5 h-3.5 ${active ? 'text-[#04BB49]' : 'text-transparent'}`}
+      />
+    </button>
   );
 }
 

@@ -9,8 +9,8 @@ Original white-theme ticketing experience inspired by BookMyShow & District by Z
 | Module | Name | Screens | Status |
 |---|---|---|---|
 | **Plan & Structure** | V2.0 Analysis, DFDs, Skills, Tokens, Types, Folders | A–Z Blueprint | ✅ Completed |
-| **M1** | Onboarding, Mobile+OTP Auth & City Selection + Android Shell | `C01–C03` | 🟢 Built (Live Browser Review) |
-| **M2** | Home, Movies, Events, Search & Profile | `C04–C10` | 🔒 Planned |
+| **M1** | Onboarding, Mobile+OTP Auth & City Selection + Android Shell | `C01–C03` | ✅ Built (Gemini 3D Art) |
+| **M2** | Home, Movies, Events, Search & Profile | `C04–C10` | 🟢 Built (Live Browser Review) |
 | **M3** | Show/Slot, Quantity, Interactive Seat Map & GA | `C11–C14` | 🔒 Planned |
 | **M4** | Optional Venue Cafeteria Food & Booking Summary | `C15–C17` | 🔒 Planned |
 | **M5** | Offers, Checkout, Payment Status, Confirmation & Reward | `C18–C21`, `C25` | 🔒 Planned |
