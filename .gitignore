@@ -1,0 +1,19 @@
+# Dependencies (install fresh on Vercel Linux / local machines)
+node_modules/
+
+# Build output & TypeScript incremental cache
+dist/
+*.tsbuildinfo
+
+# Local env & secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local metadata
+.vercel/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
