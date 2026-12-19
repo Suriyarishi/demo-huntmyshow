@@ -36,10 +36,16 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
   const stateParam = forcedState ?? params.get('state');
   const contextParam: 'optional' | 'checkout' =
     otpChallenge?.context ?? (params.get('context') === 'checkout' ? 'checkout' : 'optional');
-  const returnTo = sanitizeReturnTo(
+  const returnToRaw = sanitizeReturnTo(
     otpChallenge?.returnTo ?? params.get('returnTo'),
     contextParam === 'checkout' ? '/booking/checkout' : '/home'
   );
+  // Optional OTP success with a saved city must always resolve to /home (never bounce back to /guest-entry)
+  const optionalSuccessTarget = savedCity
+    ? returnToRaw === '/guest-entry'
+      ? '/home'
+      : returnToRaw
+    : '/location-permission';
 
   // Determine effective screen state
   const derivedState =
@@ -70,6 +76,16 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
   const [resendNotice, setResendNotice] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
+  const navTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (navTimerRef.current !== null) {
+        window.clearTimeout(navTimerRef.current);
+        navTimerRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (staticMode) return;
@@ -204,19 +220,19 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
       setPostVerifyNotice(stillValid ? 'checkout-valid' : 'checkout-expired');
       return;
     }
-    window.setTimeout(() => {
-      if (!savedCity) {
-        navigate('/location-permission', { replace: true });
-      } else {
-        navigate(returnTo, { replace: true });
-      }
+    if (navTimerRef.current !== null) {
+      window.clearTimeout(navTimerRef.current);
+    }
+    navTimerRef.current = window.setTimeout(() => {
+      navTimerRef.current = null;
+      navigate(optionalSuccessTarget, { replace: true });
     }, 550);
   };
 
   const handleResend = () => {
     if (cooldownSec > 0 && !isExpired) return;
     if (!otpChallenge) {
-      navigate(`/login?context=${contextParam}&returnTo=${encodeURIComponent(returnTo)}`);
+      navigate(`/login?context=${contextParam}&returnTo=${encodeURIComponent(returnToRaw)}`);
       return;
     }
     const res = resendOtpChallenge();
@@ -234,15 +250,23 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
 
   // Separated actions per Gate 3 refinement: Change Number vs Cancel
   const handleChangeNumber = () => {
-    navigate(`/login?context=${contextParam}&returnTo=${encodeURIComponent(returnTo)}`);
+    if (navTimerRef.current !== null) {
+      window.clearTimeout(navTimerRef.current);
+      navTimerRef.current = null;
+    }
+    navigate(`/login?context=${contextParam}&returnTo=${encodeURIComponent(returnToRaw)}`);
   };
 
   const handleCancel = () => {
+    if (navTimerRef.current !== null) {
+      window.clearTimeout(navTimerRef.current);
+      navTimerRef.current = null;
+    }
     clearOtpChallenge();
     if (contextParam === 'checkout') {
       navigate('/home');
     } else {
-      navigate(savedCity ? returnTo : '/guest-entry');
+      navigate(savedCity ? (returnToRaw === '/guest-entry' ? '/home' : returnToRaw) : '/guest-entry');
     }
   };
 
@@ -430,7 +454,13 @@ export const VerifyOtpScreen: React.FC<Props> = ({ forcedState, staticMode = fal
           </>
         ) : isSuccess ? (
           <BtnPrimary
-            onClick={() => navigate(!savedCity && contextParam !== 'checkout' ? '/location-permission' : '/home', { replace: true })}
+            onClick={() => {
+              if (navTimerRef.current !== null) {
+                window.clearTimeout(navTimerRef.current);
+                navTimerRef.current = null;
+              }
+              navigate(contextParam === 'checkout' ? '/home' : optionalSuccessTarget, { replace: true });
+            }}
           >
             {!savedCity && contextParam !== 'checkout' ? 'Continue to City Setup' : 'Continue to /home'}
           </BtnPrimary>

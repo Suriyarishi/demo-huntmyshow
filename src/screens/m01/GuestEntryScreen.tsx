@@ -23,7 +23,7 @@ export const GuestEntryScreen: React.FC<Props> = ({ forcedState, staticMode = fa
 
   const handleSignIn = () => {
     enterAsGuest();
-    navigate('/login?context=optional&returnTo=/guest-entry');
+    navigate('/login?context=optional&returnTo=/home');
   };
 
   return (

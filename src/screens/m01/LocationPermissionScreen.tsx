@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { BtnPrimary, BtnSecondary, InlineAlert, ScreenFrame } from '../../components/ui';
@@ -21,9 +21,23 @@ export const LocationPermissionScreen: React.FC<Props> = ({ forcedState, staticM
   const returnTo = params.get('returnTo');
   const citySuffix = returnTo ? `&returnTo=${encodeURIComponent(returnTo)}` : '';
 
+  const gpsTimerRef = useRef<number | null>(null);
+
+  const clearGpsTimer = useCallback(() => {
+    if (gpsTimerRef.current !== null) {
+      window.clearTimeout(gpsTimerRef.current);
+      gpsTimerRef.current = null;
+    }
+  }, []);
+
+  // Always cancel any pending mock location-detection timer when leaving this screen
+  useEffect(() => clearGpsTimer, [clearGpsTimer]);
+
   const handleUseLocation = () => {
+    clearGpsTimer();
     setLocalState('loading');
-    window.setTimeout(() => {
+    gpsTimerRef.current = window.setTimeout(() => {
+      gpsTimerRef.current = null;
       if (demoOffline) {
         setLocalState('unavailable');
         return;
@@ -43,9 +57,15 @@ export const LocationPermissionScreen: React.FC<Props> = ({ forcedState, staticM
   };
 
   const handleManual = () => {
+    clearGpsTimer();
     setSuggestedCity(null);
     const qs = activeState === 'denied' ? '?state=permission-denied' : '?state=default';
     navigate(`/select-city${qs}${returnTo ? `&returnTo=${encodeURIComponent(returnTo)}` : ''}`);
+  };
+
+  const handleBack = () => {
+    clearGpsTimer();
+    navigate('/guest-entry');
   };
 
   const isDenied = activeState === 'denied' || activeState === 'permission-denied';
@@ -57,7 +77,7 @@ export const LocationPermissionScreen: React.FC<Props> = ({ forcedState, staticM
         <header className="flex h-11 items-center">
           <button
             type="button"
-            onClick={() => navigate('/guest-entry')}
+            onClick={handleBack}
             className="-ml-2 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[14px] font-medium text-[#F8FAFC] hover:bg-white/5"
           >
             <ChevronLeft size={20} strokeWidth={1.75} aria-hidden="true" />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -20,7 +20,7 @@ interface Props {
 export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }) => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const { draft, demoOffline, startOtpChallenge, ensureMockCheckoutDraft } = useAppState();
+  const { draft, savedCity, demoOffline, startOtpChallenge, ensureMockCheckoutDraft } = useAppState();
 
   const rawState = forcedState ?? params.get('state') ?? (demoOffline ? 'offline' : 'default');
   const context: 'optional' | 'checkout' =
@@ -36,6 +36,16 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
   );
   const [loading, setLoading] = useState(rawState === 'loading');
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const sendTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (sendTimerRef.current !== null) {
+        window.clearTimeout(sendTimerRef.current);
+        sendTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const isOffline = rawState === 'offline' || (!forcedState && !params.get('state') && demoOffline);
   const isDisabled = rawState === 'disabled';
@@ -76,17 +86,28 @@ export const LoginScreen: React.FC<Props> = ({ forcedState, staticMode = false }
     }
     setErrorMsg(null);
     setLoading(true);
-    window.setTimeout(() => {
+    if (sendTimerRef.current !== null) {
+      window.clearTimeout(sendTimerRef.current);
+    }
+    sendTimerRef.current = window.setTimeout(() => {
+      sendTimerRef.current = null;
       setLoading(false);
       navigate(`/verify-otp?context=${context}&returnTo=${encodeURIComponent(returnTo)}`);
     }, 280);
   };
 
   const handleCancel = () => {
+    if (sendTimerRef.current !== null) {
+      window.clearTimeout(sendTimerRef.current);
+      sendTimerRef.current = null;
+      setLoading(false);
+    }
     if (context === 'checkout') {
       navigate('/home');
+    } else if (returnTo === '/home') {
+      navigate(savedCity ? '/home' : '/guest-entry');
     } else {
-      navigate(returnTo === '/home' ? '/guest-entry' : returnTo);
+      navigate(returnTo);
     }
   };
 
