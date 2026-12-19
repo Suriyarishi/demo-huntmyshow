@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-hunt-green: #04BB49;
+  --color-hunt-green-hover: #039E3E;
+  --color-hunt-green-press: #028534;
+  --color-hunt-green-text: #037E32;
+  --color-hunt-green-wash: #E9FBF0;
+  --color-hunt-green-wash-text: #026E2B;
+  --color-hunt-green-border: #9EEBB9;
+  --color-hunt-coral: #E84A27;
+  --color-hunt-ink: #0E141B;
+  --color-hunt-ink-2: #4A5568;
+  --color-hunt-ink-muted: #64748B;
+  --color-hunt-alabaster: #F7F8FA;
+  --color-hunt-well: #F1F3F6;
+  --color-hunt-border: #E6EAEF;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: #EEF1F4;
+    color: #0E141B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.studio-backdrop {
+  background-color: #EFF2F5;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.92), transparent 65%),
+    radial-gradient(circle at 20% 80%, rgba(4, 187, 73, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(4, 187, 73, 0.05), transparent 36%),
+    radial-gradient(rgba(14, 20, 27, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary CTA subtle legibility shadow for #FFFFFF text on #04BB49 */
+.hunt-cta-primary {
+  background: linear-gradient(180deg, #05C44E 0%, #04BB49 52%, #03AD43 100%);
+  color: #FFFFFF;
+  text-shadow: 0 1px 1px rgba(1, 77, 30, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 24px -8px rgba(4, 187, 73, 0.48),
+    0 2px 6px rgba(4, 187, 73, 0.18);
+}
+
+.hunt-cta-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #04B347 0%, #039E3E 100%);
+}
+
+.hunt-cta-primary:active:not(:disabled) {
+  background: linear-gradient(180deg, #039E3E 0%, #028534 100%);
+}
+
+.hunt-cta-primary:disabled {
+  background: #E2E8F0;
+  color: #94A3B8;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* Custom thin scrollbars inside phone frame */
+.phone-scroll::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+.phone-scroll {
+  scrollbar-width: none;
+}
+
+.rail-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.rail-scroll::-webkit-scrollbar-thumb {
+  background: rgba(14, 20, 27, 0.14);
+  border-radius: 999px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #F1F3F6 25%,
+    #E6EAEF 50%,
+    #F1F3F6 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+/* 8pt Design Grid Overlay (toggleable from Inspector Rail) */
+.grid-8pt-overlay {
+  background-image:
+    linear-gradient(to right, rgba(4, 187, 73, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(4, 187, 73, 0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgba(232, 74, 39, 0.16) 1px, transparent 1px);
+  background-size: 8px 8px, 8px 8px, 16px 16px;
+}
+
+/* Perforation mask support for mini ticket cards */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+    background: #EFF1F4;
+  }
+}
