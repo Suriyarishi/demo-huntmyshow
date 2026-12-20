@@ -1,3 +1,4 @@
+import { FoodFlow } from './modules/m04-food/FoodFlow'
 import { Booking } from './modules/m03-booking/Booking'
 import {studio, readCity, readScreen, screenPath} from './routes';
 import { useEffect, useMemo, useState } from 'react';
@@ -184,7 +185,7 @@ export function App() {
     if(next==='C01') setIntroStep(0)
     if (next === 'C06' && !id) id = selectedMovie.id
     if (next === 'C08' && !id) id = selectedEvent.id
-    if (['C11','C12','C13','C14'].includes(next)) {
+    if (['C11','C12','C13','C14','C15','C16','C17'].includes(next)) {
       const item = [...ILLUSTRATIVE_MOVIES,...ILLUSTRATIVE_EVENTS].find(it=>it.id===id)
         ?? (next==='C14' ? ILLUSTRATIVE_EVENTS[0] : ILLUSTRATIVE_MOVIES[0])
       id = item.id
@@ -433,13 +434,22 @@ export function App() {
                   {(activeScreen === 'C11' || activeScreen === 'C12' || activeScreen === 'C13' || activeScreen === 'C14') && (
                     <Booking reducedMotion={reducedMotion} key={bookingItem.id + activeScreen} screen={activeScreen} item={bookingItem}
                       city={selectedCity.name} state={previewState}
-                      reset={() => setPreviewState('default')} done={() => navigate('C04')}
+                      reset={() => setPreviewState('default')}
                       back={() => back(bookingItem.kind === 'movie' ? 'C06' : 'C08')}
                       next={(step, draft) => {
                         navigate(step, bookingItem.id)
                         history.replaceState({...history.state, draft}, '')
                       }}
                     />
+                  )}
+                  {(activeScreen==='C15'||activeScreen==='C16'||activeScreen==='C17') && (
+                    <FoodFlow screen={activeScreen} item={bookingItem} key={bookingItem.id+activeScreen}
+                      state={previewState} reset={()=>setPreviewState('default')}
+                      done={()=>navigate('C04')}
+                      next={(step,draft)=>{
+                        navigate(step,bookingItem.id)
+                        history.replaceState({...history.state,draft},'')
+                      }}/>
                   )}
                   {activeScreen === 'C10' && (
                     <ProfileScreen onTour={()=>{setIntroStep(0);navigate('C01')}}

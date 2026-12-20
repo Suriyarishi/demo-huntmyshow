@@ -1,5 +1,6 @@
+import { cafeteria } from '../m04-food/menu'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Clock3, Minus, Plus, Ticket, X, Armchair, Check, CalendarDays, MapPin } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Clock3, Minus, Plus, Ticket, X, Armchair, Check } from 'lucide-react'
 import type { UIPreviewState } from '../../types/huntmyshow'
 import { initialDraft, price, rate, sameShow, zone, limit, holdMs, type Draft, type Item, type Show, type Step } from './schedule'
 import { ShowList } from './ShowList'
@@ -8,10 +9,10 @@ import './booking.css'
 
 interface Props {
   reducedMotion:boolean; screen:Step; item:Item; city:string; state:UIPreviewState
-  next:(step:Step,draft:Draft)=>void; back:()=>void; reset:()=>void; done:()=>void
+  next:(step:Step|'C15'|'C17',draft:Draft)=>void; back:()=>void; reset:()=>void
 }
 
-function Sheet({children,close,label,inactive=false}:{inactive?:boolean;children:ReactNode;close:()=>void;label:string}) {
+export function Sheet({children,close,label,inactive=false}:{inactive?:boolean;children:ReactNode;close:()=>void;label:string}) {
   const panel=useRef<HTMLDivElement>(null)
   useEffect(()=>{
     const before=document.activeElement as HTMLElement
@@ -34,7 +35,7 @@ function Sheet({children,close,label,inactive=false}:{inactive?:boolean;children
     </div>
   </div>
 }
-export function Booking({reducedMotion,screen,item,city,state,next,back,reset,done}:Props) {
+export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:Props) {
   const event=item.kind==='event'?item:null
   const ga=event?.entryMode==='general_admission'
   const listing=screen==='C11'
@@ -42,7 +43,6 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
   const fixed=event && !['museum','government_public'].includes(event.category)
   const [draft,setDraft]=useState<Draft>(()=>history.state?.draft ?? initialDraft(item))
   const [now,setNow]=useState(Date.now)
-  const [review,setReview]=useState<boolean>(()=>!!history.state?.review)
   const [panel,setPanel]=useState<'count'|'show'|'confirm'|null>(null)
   const [picker,setPicker]=useState<'language'|'format'|null>(null)
   const trigger=useRef<HTMLButtonElement|null>(null)
@@ -71,7 +71,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
     Math.max(...positions)-Math.min(...positions)+1!==seats.length ||
     (Math.min(...positions)<=4 && Math.max(...positions)>4))
   const stage=event?.category==='sports'?'Pitch':event?'Stage':'Screen'
-  const title=review?'Review selection':listing||quantity?(event?'Entry times':'Showtimes'):ga?'Select passes':'Select seats'
+  const title=listing||quantity?(event?'Entry times':'Showtimes'):ga?'Select passes':'Select seats'
   const showPanel=!unavailable && (quantity||panel!==null||picker!==null)
   const filterValue=panel==='show'?candidate:draft
   useEffect(()=>{if(unavailable)setPicker(null)},[unavailable])
@@ -82,9 +82,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
   },[until,expired])
   useEffect(()=>{
     const restore=()=>{
-      if(history.state?.draft && history.state?.review) setDraft(history.state.draft)
       setPicker(null)
-      setReview(!!history.state?.review)
       setPanel(null)
     }
     window.addEventListener('popstate',restore)
@@ -102,7 +100,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
     update({...changes,until:remaining?until||clock+holdMs:0})
   }
   function changeShow(show:Show) {
-    update({...show,seats:[],counts:[0,0],until:0})
+    update({...show,food:undefined,foodPrices:undefined,seats:[],counts:[0,0],until:0})
     setPanel(null)
   }
   function close(){if(quantity)back();else setPanel(null)}
@@ -112,17 +110,14 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
     select({qty:n,seats:kept},kept.length)
     setPanel(null)
   }
-  function openReview(){
+  function continueBooking(){
     setNow(Date.now())
     if(!ready||until<=Date.now())return
-    history.pushState({...history.state,draft,review:true},'')
-    setReview(true)
+    next(cafeteria(item,draft) ? 'C15' : 'C17',draft)
   }
   function recover(){
     reset()
     setPanel(null)
-    setReview(false)
-    history.replaceState({...history.state,review:false},'')
     update({seats:[],counts:[0,0],until:0})
     if(state==='sold_out'||state==='empty'){
       if(listing||fixed)back()
@@ -131,17 +126,15 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
   }
   const when=(s:Show)=>s.date+' · '+s.time
   const selection=ga?counts.map((n,i)=>n?n+' × '+(i?'VIP':'General'):'').filter(Boolean).join(', '):seats.join(', ')
-  const breakdown=ga?passes.map((p,i)=>({name:i?'VIP':'General',p,n:counts[i]})):
-    prices.map((p,i)=>({name:tiers[i],p,n:seats.filter(s=>zone(s[0])===i).length}))
   return <div className="booking">
     <div className="flow" inert={showPanel}>
       <header>
-        <button aria-label="Go back" onClick={review?()=>history.back():back}><ArrowLeft size={21}/></button>
+        <button aria-label="Go back" onClick={back}><ArrowLeft size={21}/></button>
         <div><h1>{title}</h1>{!listing&&!quantity&&<p>{item.title}</p>}</div>
         {until>0&&!expired?<strong className="clock" aria-label={'Demo hold, '+seconds+' seconds left'}><Clock3 size={14}/>{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,'0')}</strong>:
           <small className="sample">Demo</small>}
       </header>
-      <div className="scroll phone-scroll" key={String(review)+state+expired}>
+      <div className="scroll phone-scroll" key={state+expired}>
         {unavailable?<div className="notice" role="status">
           <Ticket size={42} color="var(--primary)"/>
           <h2>{expired?'Selection expired':state==='sold_out'?'Sold out':state==='loading'?'Checking availability…':state==='empty'?'No shows available':'Availability changed'}</h2>
@@ -152,21 +145,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
         </div>:listing||quantity?
           <ShowList openPicker={openPicker} item={item} city={city} value={draft} selected={quantity?draft:undefined}
             onFilter={update} onPick={s=>next(ga?'C14':'C12',{...draft,...s})}/>:
-          review?<div className="review">
-            <div className="receipt">
-              <div className="identity"><img src={item.posterUrl} alt=""/><div><h2>{item.title}</h2>
-                <p>{ga?'General admission':event?'Assigned seating':draft.language+' · '+draft.format}</p>
-              </div></div>
-              <p><CalendarDays size={17}/>{when(draft)}</p><p><MapPin size={17}/>{draft.venue}</p>
-              <p><Ticket size={17}/>{selection}</p>
-              {split&&<p className="split">These seats are separated.</p>}
-              <div className="tear"/>
-              {breakdown.filter(b=>b.n).map(b=><div key={b.name} className="line"><span>{b.name} · {b.n} × {price(b.p)}</span><b>{price(b.n*b.p)}</b></div>)}
-              <div className="line"><h3>Ticket subtotal</h3><h2>{price(total)}</h2></div>
-            </div>
-            <p>Preview only. No reservation or payment has been made. Fees are excluded.</p>
-            <button className="edit" onClick={()=>history.back()}>Edit selection</button>
-          </div>:<>
+<>
             <div className="context"><div><b>{when(draft)}</b><p>{draft.venue}{!event&&' · '+draft.language+' · '+draft.format}</p></div>
               {!fixed&&<button className="edit" onClick={()=>{setCandidate(draft);setPanel('show')}}>Change</button>}
             </div>
@@ -185,7 +164,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
               edit={()=>setPanel('count')} select={s=>select({seats:s},s.length)}/>}
           </>}
       </div>
-      {!unavailable&&!listing&&!quantity&&(review?<footer><button className="action" onClick={done}>Return home</button></footer>:
+      {!unavailable&&!listing&&!quantity&&(
         <footer>
           <div className="hint">{count>0?<><span className={split?'split':''}>{split?'Seats are separated.':ready?'Ticket subtotal · Fees excluded':ga?'5-min demo hold':'Tap a selected seat to remove it.'}</span><button onClick={()=>select({seats:[],counts:[0,0]},0)}>Clear</button></>:
             ga?'Choose a pass to see your subtotal.':qty>1&&qty<=4?'Tap a green group price or choose seats yourself.':qty>4?'Up to 4 seats together per side of the aisle.':'Tap an open seat to select it.'}</div>
@@ -194,7 +173,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset,do
                 {seats.map(id=><span key={id} data-stub={id}>{id}</span>)}
               </div>:<small>{selection||'Per ticket'}</small>}
               <b>{count?price(total):base?'From '+price(base):'Free'}</b></div>
-            <button className="action" disabled={!ready} onClick={openReview}>{ready?<>Review <ArrowRight size={18}/></>:ga?'Add passes':count?'Pick '+(qty-count)+' more':'Select seats'}</button>
+            <button className="action" disabled={!ready} onClick={continueBooking}>{ready?<>Continue <ArrowRight size={18}/></>:ga?'Add passes':count?'Pick '+(qty-count)+' more':'Select seats'}</button>
           </div>
         </footer>)}
     </div>

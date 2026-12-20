@@ -21,7 +21,7 @@ export const MODULE_REGISTRY: ModuleRegistryItem[] = [
   { id: 'M1', title: 'Onboarding, Auth & City', screensRange: 'C01–C03', unlocked: true },
   { id: 'M2', title: 'Home, Discovery, Search & Profile', screensRange: 'C04–C10', unlocked: true },
   { id: 'M3', title: 'Show/Slot, Qty, Seat Map & GA', screensRange: 'C11–C14', unlocked: true },
-  { id: 'M4', title: 'Cafeteria Food & Summary', screensRange: 'C15–C17', unlocked: false },
+  { id: 'M4', title: 'Cafeteria Food & Summary', screensRange: 'C15–C17', unlocked: true },
   { id: 'M5', title: 'Offers, Checkout & Reward', screensRange: 'C18–C21, C25', unlocked: false },
   { id: 'M6', title: 'Hunt Wallet System', screensRange: 'C22–C24', unlocked: false },
   { id: 'M7', title: '3D Ticket, Punch & Gifting', screensRange: 'C26–C30', unlocked: false },
@@ -29,9 +29,30 @@ export const MODULE_REGISTRY: ModuleRegistryItem[] = [
 ];
 
 export const SCREEN_META: Record<
-  'C01' | 'C02' | 'C03' | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10' | 'C11' | 'C12' | 'C13' | 'C14',
+  'C01' | 'C02' | 'C03' | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10' | 'C11' | 'C12' | 'C13' | 'C14' | 'C15' | 'C16' | 'C17',
   ScreenInspectorMeta
 > = {
+  C15: {
+    id: 'C15', moduleId: 'M4', title: 'Food & Drinks',
+    shortDesc: 'Skip food at any point without losing tickets.',
+    availableStates: ['default', 'loading', 'error', 'expired', 'empty', 'sold_out', 'price_changed'],
+    uxLaws: [{ law: 'User control', applied: 'Skip food at any point without losing tickets.' }],
+    benchmarkNote: 'Sample menu, pricing and pickup instructions.',
+  },
+  C16: {
+    id: 'C16', moduleId: 'M4', title: 'Food Cart',
+    shortDesc: 'Resolve sold-out items and price changes before continuing.',
+    availableStates: ['default', 'loading', 'error', 'expired', 'empty', 'sold_out', 'price_changed'],
+    uxLaws: [{ law: 'Error recovery', applied: 'Resolve sold-out items and price changes before continuing.' }],
+    benchmarkNote: 'Sample menu, pricing and pickup instructions.',
+  },
+  C17: {
+    id: 'C17', moduleId: 'M4', title: 'Booking Summary',
+    shortDesc: 'Keep the booking, pickup and costs visible together.',
+    availableStates: ['default', 'loading', 'error', 'expired'],
+    uxLaws: [{ law: 'Recognition over recall', applied: 'Keep the booking, pickup and costs visible together.' }],
+    benchmarkNote: 'Sample menu, pricing and pickup instructions.',
+  },
   C11: {
     id: 'C11', moduleId: 'M3', title: 'Showtimes & Slots',
     shortDesc: 'Only show options relevant to the selected experience.',

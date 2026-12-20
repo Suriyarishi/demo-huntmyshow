@@ -6,6 +6,7 @@ export type Show = {
   date:string; venue:string; time:string; language:string; format:string
 }
 export type Draft = Show & {
+  food?:Record<string,number>; foodPrices?:Record<string,number>
   qty:number; seats:string[]; counts:number[]; until:number
 }
 export const price = (n:number) => n ? '₹'+n.toLocaleString('en-IN') : 'Free'

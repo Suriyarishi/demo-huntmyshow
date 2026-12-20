@@ -32,6 +32,7 @@ export type UIPreviewState =
   | 'error'
   | 'sold_out'
   | 'permission_denied'
+  | 'price_changed'
   | 'expired';
 
 export type BottomTabId = 'home' | 'movies' | 'events' | 'bookings' | 'profile';

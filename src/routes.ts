@@ -6,6 +6,7 @@ const paths = {
   C01:'/onboarding', C02:'/login', C03:'/select-city', C04:'/home',
   C05:'/movies', C06:'/movies/', C07:'/events', C08:'/events/', C09:'/search', C10:'/profile',
   C11:'/showtimes/', C12:'/ticket-quantity/', C13:'/seat-map/', C14:'/passes/',
+  C15:'/food-menu/', C16:'/food-cart/', C17:'/booking-summary/',
 } as const
 
 export const studio = location.pathname === '/prototype'
@@ -23,14 +24,14 @@ export function readScreen() {
   }
   const movie = ILLUSTRATIVE_MOVIES.find(m => path === paths.C06 + m.id)
   const event = ILLUSTRATIVE_EVENTS.find(e => path === paths.C08 + e.id)
-  for (const screen of ['C11','C12','C13','C14'] as const) {
+  for (const screen of ['C11','C12','C13','C14','C15','C16','C17'] as const) {
     const prefix = paths[screen]
     if (!path.startsWith(prefix)) continue
     const id = path.slice(prefix.length)
     const item = [...ILLUSTRATIVE_MOVIES, ...ILLUSTRATIVE_EVENTS].find(it => it.id === id)
     if (!item || (item.kind === 'movie' && item.status === 'upcoming')) break
     const ga = item.kind === 'event' && item.entryMode === 'general_admission'
-    if (screen !== 'C11' && (screen === 'C14') !== ga) break
+    if (['C12','C13','C14'].includes(screen) && (screen === 'C14') !== ga) break
     return {screen, item, missing:false, movie: item.kind === 'movie' ? item : undefined,
       event: item.kind === 'event' ? item : undefined}
   }
