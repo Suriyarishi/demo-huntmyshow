@@ -20,7 +20,7 @@ export interface ModuleRegistryItem {
 export const MODULE_REGISTRY: ModuleRegistryItem[] = [
   { id: 'M1', title: 'Onboarding, Auth & City', screensRange: 'C01–C03', unlocked: true },
   { id: 'M2', title: 'Home, Discovery, Search & Profile', screensRange: 'C04–C10', unlocked: true },
-  { id: 'M3', title: 'Show/Slot, Qty, Seat Map & GA', screensRange: 'C11–C14', unlocked: false },
+  { id: 'M3', title: 'Show/Slot, Qty, Seat Map & GA', screensRange: 'C11–C14', unlocked: true },
   { id: 'M4', title: 'Cafeteria Food & Summary', screensRange: 'C15–C17', unlocked: false },
   { id: 'M5', title: 'Offers, Checkout & Reward', screensRange: 'C18–C21, C25', unlocked: false },
   { id: 'M6', title: 'Hunt Wallet System', screensRange: 'C22–C24', unlocked: false },
@@ -29,9 +29,37 @@ export const MODULE_REGISTRY: ModuleRegistryItem[] = [
 ];
 
 export const SCREEN_META: Record<
-  'C01' | 'C02' | 'C03' | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10',
+  'C01' | 'C02' | 'C03' | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10' | 'C11' | 'C12' | 'C13' | 'C14',
   ScreenInspectorMeta
 > = {
+  C11: {
+    id: 'C11', moduleId: 'M3', title: 'Showtimes & Slots',
+    shortDesc: 'Only show options relevant to the selected experience.',
+    availableStates: ['default', 'loading', 'sold_out', 'error', 'empty'],
+    uxLaws: [{ law: 'Hick’s Law', applied: 'Only show options relevant to the selected experience.' }],
+    benchmarkNote: 'Sample inventory only. No real reservation.',
+  },
+  C12: {
+    id: 'C12', moduleId: 'M3', title: 'Ticket Quantity',
+    shortDesc: 'Set the group size before opening the map.',
+    availableStates: ['default', 'loading', 'sold_out', 'error', 'empty'],
+    uxLaws: [{ law: 'Hick’s Law', applied: 'Set the group size before opening the map.' }],
+    benchmarkNote: 'Sample inventory only. No real reservation.',
+  },
+  C13: {
+    id: 'C13', moduleId: 'M3', title: 'Choose Seats',
+    shortDesc: 'Pair seat colours with symbols and a live subtotal.',
+    availableStates: ['default', 'loading', 'sold_out', 'error', 'expired'],
+    uxLaws: [{ law: 'Hick’s Law', applied: 'Pair seat colours with symbols and a live subtotal.' }],
+    benchmarkNote: 'Sample inventory only. No real reservation.',
+  },
+  C14: {
+    id: 'C14', moduleId: 'M3', title: 'Admission Passes',
+    shortDesc: 'Adjust pass counts without a separate quantity screen.',
+    availableStates: ['default', 'loading', 'sold_out', 'error', 'expired'],
+    uxLaws: [{ law: 'Hick’s Law', applied: 'Adjust pass counts without a separate quantity screen.' }],
+    benchmarkNote: 'Sample inventory only. No real reservation.',
+  },
   C01: {
     id: 'C01',
     moduleId: 'M1',

@@ -1,0 +1,142 @@
+.booking{--ink:#111d24;--primary:var(--color-hunt-green);--green:var(--color-hunt-green-text);--line:#e5e9ec;--mint:#effbf3;--muted:#586673;--pad:18px;position:relative;display:flex;flex:1;min-height:0;flex-direction:column;background:#fff;color:var(--ink);font:14px/1.45 var(--font-sans);overflow:hidden;container-type:inline-size}
+.booking .flow{display:flex;flex-direction:column;min-height:0;flex:1}
+.booking .scroll{overflow:auto;flex:1;min-height:0}
+.booking header,.booking .line,.booking .identity,.booking .venue,.booking .stepper,.booking .context,.booking .legend,.booking .hint,.booking .filters,.booking .key{display:flex;align-items:center;gap:10px}
+.booking .line,.booking .hint,.booking .legend,.booking .context{justify-content:space-between}
+.booking h1,.booking h2,.booking h3,.booking h4{font:800 19px/1.3 var(--font-display);letter-spacing:-.56px}
+.booking h2{font-size:20px}
+.booking h3{font-size:17px}
+.booking h4{font-size:14px;letter-spacing:-.25px;font-weight:750}
+.booking p,.booking small{color:var(--muted);font-size:12px;line-height:1.55;font-weight:500}
+.booking small{font-size:11px}
+.booking button,.booking .filters button,.booking .cinema,.booking .clock,.booking .prices span,.booking .receipt>p,.booking .identity span,.booking .date-strip span,.booking .demo{display:inline-flex;justify-content:center;align-items:center;gap:6px}
+.booking button{border-radius:13px;min-height:44px;font-weight:700;font-size:13px}
+.booking button:disabled{cursor:default}
+.booking button:not(:disabled):active{filter:brightness(.92)}
+.booking header{padding:10px 16px;border-bottom:1px solid var(--line);background:white;flex:none}
+.booking header>div{min-width:0;flex:1}
+.booking header p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.booking header button,.booking .sheet-head button,.booking .zoom{background:#f3f5f6;border-radius:50%;width:44px;flex:none}
+.booking .sample,.booking .clock{border-radius:30px;font-size:12px;background:var(--mint);color:var(--green);padding:7px 11px;font-weight:700;font-variant-numeric:tabular-nums}
+.booking .identity{margin:17px var(--pad) 18px;gap:15px}
+.booking .identity img{width:64px;height:84px;border-radius:12px;object-fit:cover;box-shadow:0 5px 12px #14261f22}
+.booking .identity p{margin:5px 0}
+.booking .identity span,.booking .date-strip span{font-size:12px;font-weight:650;color:var(--green);gap:4px}
+.booking .date-strip{padding:0 var(--pad)}
+.booking .date-strip span{color:var(--muted)}
+.booking .dates{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:13px 0 14px}
+.booking .dates button{background:#f4f6f8;flex-direction:column;gap:2px;min-height:65px;color:var(--muted);font-size:11px;font-weight:550}
+.booking .dates b{font:800 17px var(--font-display);color:var(--ink)}
+.booking .dates button[aria-pressed=true],.booking .numbers button[aria-pressed=true]{background:var(--primary);color:#fff;box-shadow:0 4px 10px rgb(4 187 73 / 18%)}
+.booking .dates button[aria-pressed=true] b{color:white}
+.booking .filters{flex-wrap:wrap;margin:0 var(--pad) 17px}
+.booking .filters button{border:1px solid #dadfe2;min-height:44px;border-radius:24px;position:relative;padding:0 13px;gap:8px;font-weight:600;font-size:13px}
+.booking .shows{background:#f5f7f8;padding:17px 14px 20px;border-top:1px solid #eef0f1;min-height:240px}
+.booking .shows>.line{padding:0 4px}
+.booking .shows section,.booking .pass{background:white;border:1px solid #e7ebee;border-radius:19px;padding:15px 13px;margin-top:12px;box-shadow:0 3px 5px #17254004}
+.booking .cinema{width:40px;height:40px;background:#f1f4f7;border-radius:13px;flex:none;color:#3a4b59}
+.booking .venue p,.booking .pass p{margin-top:3px}
+.booking .slots{display:flex;gap:7px;margin-top:14px}
+.booking .slots button{flex:1;min-width:0;position:relative;flex-direction:column;border:1px solid #99d7b2;color:var(--green);font-size:12px;gap:2px;border-radius:11px;min-height:57px;background:#f7fef9;padding:6px 0}
+.booking .slots small{color:#466653}
+.booking .slots button:disabled,.booking .slots button:disabled small{background:#f5f6f8;color:#75818b;border-color:#e6eaee}
+.booking .slots button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--primary);background:var(--primary);color:white}
+.booking .slots button[aria-pressed=true] small{color:white}
+.booking .slots button span,.booking .key i,.booking .key span{background:#ed970c;border-radius:50%;height:7px;width:7px}
+.booking .slots button span{position:absolute;top:-3px;right:6px}
+.booking .key{justify-content:center;font-size:11px;margin:15px 0;gap:6px}
+.booking .key span{background:#bfc9d1;margin-left:10px}
+.booking .demo{width:100%;font-size:11px}
+.booking .shade{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;background:#08182570;backdrop-filter:blur(2px)}
+.booking .sheet{outline:none;background:#fff;border-radius:28px 28px 0 0;width:100%;max-height:95%;overflow:auto;padding-bottom:max(24px,env(safe-area-inset-bottom));box-shadow:0 -12px 36px #0a1d3017}
+.booking .sheet-head{padding:13px var(--pad) 9px;position:sticky;top:0;background:white;z-index:2}
+.booking .sheet-head button{min-height:38px;width:38px}
+.booking .qty-card,.booking .context{background:linear-gradient(105deg,#ebfaf0,#f3f8f5);padding:14px;margin:5px var(--pad);border-radius:16px}
+.booking .qty-card p,.booking .context p{margin-top:3px}
+.booking .instruction{font-size:13px;margin:20px var(--pad) 12px;color:#344553}
+.booking .numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0 var(--pad)}
+.booking .numbers button{font-size:17px;background:var(--mint);border:1px solid #a8dbba;color:var(--green);min-height:54px}
+.booking .numbers button[aria-pressed=false]:hover,.booking .slots button[aria-pressed=false]:enabled:hover{background:#ddf8e8}
+.booking .prices{margin:24px var(--pad) 0;border-top:1px dashed #ccd4d8;padding-top:17px}
+.booking .prices .line{font-size:13px;margin-top:12px}
+.booking .prices span{color:var(--muted)}
+.booking .prices svg{color:var(--green)}
+.booking .context{margin:0;border-radius:0;padding:12px var(--pad);font-size:13px}
+.booking .edit,.booking .hint button{color:var(--green);font-size:13px;flex:none}
+.booking .context .edit{background:#fff;border:1px solid #c9e6d1;padding:0 11px;border-radius:24px;min-height:38px}
+.booking .seat-area{padding:4px var(--pad) 13px}
+.booking .legend{gap:4px;font-size:11px;color:#44515a}
+.booking .legend span{display:flex;align-items:center;gap:4px}
+.booking .zoom{min-height:34px;width:34px}
+.booking .legend i,.booking .row button{display:grid;place-items:center;border-radius:8px 8px 5px 5px;border:1px solid #72c28e;border-bottom-width:3px;color:var(--green);font-style:normal;padding:0;background:#f6fff9}
+.booking .legend i{width:15px;height:15px;line-height:1;border-radius:4px}
+.booking .pan{overflow-x:auto;margin-inline:-6px}
+.booking .map{padding:5px}
+.booking .enlarged{width:490px}
+.booking .stage{border-top:3px solid #87a6c3;border-radius:50% 50% 0 0 / 13px 13px 0 0;background:linear-gradient(#e5f1fa,white);width:78%;margin:9px auto 0;padding:9px 0 4px;text-align:center;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#40576c;font-weight:650}
+.booking .tier>.line{min-height:43px}
+.booking .tier h4{font-size:13px}
+.booking .tier h4 span{font-family:var(--font-sans);color:var(--muted);font-weight:600}
+.booking .group-pick{background:#eaf9ef;font-size:11px;min-height:34px;padding:0 10px;color:var(--green);border-radius:22px;white-space:nowrap}
+.booking .row{display:grid;grid-template-columns:13px repeat(4,1fr) 9px repeat(4,1fr);gap:5px;align-items:center;margin-bottom:5px}
+.booking .row button{min-height:36px;font-size:12px}
+.booking .enlarged button:not(.group-pick){min-height:48px}
+.booking .row button:nth-of-type(5){grid-column:7}
+.booking .row button.Selected,.booking .legend i.Selected{background:var(--primary);color:white;border-color:var(--primary)}
+.booking .row .Blocked,.booking .legend .Blocked{background:repeating-linear-gradient(135deg,#f8f9f9,#f8f9f9 3px,#dfe3e8 4px);color:#556273;border-color:#d6dce0}
+.booking .row .Sold,.booking .legend .Sold{background:#dce2e6;color:#64707a;border-color:#dce2e6}
+.booking .pass-area,.booking .review{padding:0 var(--pad) 20px}
+.booking .pass-area .identity{margin:20px 0}
+.booking .pass-area h3{margin:25px 0 3px}
+.booking .stepper button{width:44px;color:var(--green);background:#ecfaf1}
+.booking .stepper button:disabled{opacity:.45}
+.booking .stepper button:nth-child(2){order:2}
+.booking .rules{margin-top:24px}
+.booking .rules p{margin-top:8px}
+.booking .review{background:#f5f8f7;min-height:100%;padding-top:20px;text-align:center}
+.booking .receipt{text-align:left;background:white;border-radius:20px;padding:18px;box-shadow:0 8px 22px #0c35180c;margin-bottom:23px}
+.booking .receipt .identity{margin:0 0 20px}
+.booking .receipt>p{justify-content:flex-start;display:flex;gap:10px;color:var(--ink);font-size:13px;margin:13px 0}
+.booking .receipt svg{color:var(--green);flex:none}
+.booking .tear{height:1px;border-top:2px dashed #dbe5e0;margin:23px -18px;position:relative}
+.booking .tear:before,.booking .tear:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;left:-10px;top:-11px;background:#f5f8f7}
+.booking .tear:after{left:auto;right:-10px}
+.booking .receipt .line{margin-top:13px;font-size:13px}
+.booking .receipt .line:last-child{padding-top:16px;border-top:1px solid var(--line)}
+.booking .notice{text-align:center;display:grid;justify-items:center;gap:16px;padding:80px 16px}
+.booking footer{border-top:1px solid #e4e9ec;padding:0 var(--pad) max(14px,env(safe-area-inset-bottom));box-shadow:0 -5px 18px #12332106}
+.booking .hint{font-size:12px;color:var(--muted);min-height:38px}
+.booking .hint button{min-height:38px}
+.booking footer b{display:block;font-size:17px}
+.booking .action{background:var(--primary);color:white;font-size:16px;min-height:51px;border-radius:16px;min-width:46%;flex:none;padding:10px 16px;text-shadow:0 1px 1px #014d1e55;box-shadow:0 5px 12px rgb(4 187 73 / 14%)}
+.booking .action:disabled{background:#eef2f3;color:#53616a;text-shadow:none;box-shadow:none}
+.booking footer>.action{margin-top:14px;width:100%}
+.booking .confirm{display:grid;gap:6px;margin:18px var(--pad) 0}
+@container(max-width:370px){
+  .booking .scroll,.booking .sheet,.booking footer{--pad:12px}
+  .booking .legend{font-size:10px}
+  .booking .dates,.booking .numbers{gap:4px}
+  .booking .slots{gap:4px;flex-wrap:wrap}
+  .booking .slots button{font-size:11px;min-width:60px}
+  .booking .group-pick{font-size:10px;padding:0 6px}
+  .booking .row{gap:3px}
+  .booking .hint{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .booking .sheet{animation:sheet-in .2s ease-out}
+  @keyframes sheet-in{from{transform:translateY(16px);opacity:.7}}
+}
+.booking .hint .split,.booking .receipt .split{font-weight:700;color:#924800}
+.booking .picker-options{display:grid;gap:8px;padding:4px var(--pad) 8px}
+.booking .picker-options button{display:flex;justify-content:space-between;background:#fff;color:var(--ink);border:1px solid #dde3e7;padding:0 16px;min-height:56px;font-size:15px;font-weight:600}
+.booking .picker-options button span{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid #a1aeb7;border-radius:50%}
+.booking .picker-options button[aria-pressed=true]{border-color:var(--primary);background:var(--mint);color:var(--green);font-weight:750}
+.booking .picker-options button[aria-pressed=true] span{background:var(--primary);border-color:var(--primary);color:white}
+.booking .picker-options button:focus-visible{outline-offset:1px}
+@media(hover:hover){.booking .picker-options button:hover,.booking .filters button:hover{background:#f1fbf5;border-color:var(--primary)}}
+.booking .row button.Selected,.booking .dates button[aria-pressed=true],.booking .numbers button[aria-pressed=true],.booking .slots button[aria-pressed=true]{font-weight:800;text-shadow:0 1px 1px rgb(0 0 0 / 22%)}
+.booking .row button.Selected{box-shadow:inset 0 -2px 0 rgb(0 0 0 / 10%)}
+.booking .seat-stubs{display:flex;gap:4px;flex-wrap:wrap;max-width:100%;padding:1px 0 3px;pointer-events:none}
+.booking .seat-stubs span{position:relative;z-index:3;display:grid;place-content:center;width:27px;height:21px;color:white;background:var(--primary);font-size:11px;line-height:1;font-weight:800;text-shadow:0 1px 1px #0003;border-radius:4px;filter:drop-shadow(0 2px 2px #0001);mask:radial-gradient(circle at 0 50%,transparent 2px,black 2.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 2px,black 2.5px) right/51% 100% no-repeat}
+.booking .seat-stubs span:after{content:"";position:absolute;inset:3px 0 3px auto;width:4px;border-left:1px dashed #ffffff80}
+.booking footer .line>div{min-width:0}

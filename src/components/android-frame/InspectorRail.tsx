@@ -16,7 +16,7 @@ import type { ScreenId, UIPreviewState } from '../../types/huntmyshow';
 
 export type ActiveAppScreen =
   | 'C01' | 'C02' | 'C03'
-  | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10';
+  | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10' | 'C11' | 'C12' | 'C13' | 'C14';
 
 const STATE_LABELS: Record<UIPreviewState, string> = {
   default: 'Default',
@@ -51,6 +51,13 @@ const M1_SCREENS: { id: ActiveAppScreen; label: string }[] = [
   { id: 'C01', label: 'Splash & Onboarding' },
   { id: 'C02', label: 'Mobile & OTP Auth' },
   { id: 'C03', label: 'City Selection' },
+];
+
+const M3_SCREENS: { id: ActiveAppScreen; label: string }[] = [
+  { id: 'C11', label: 'Showtimes & Slots' },
+  { id: 'C12', label: 'Ticket Quantity' },
+  { id: 'C13', label: 'Choose Seats' },
+  { id: 'C14', label: 'Admission Passes' },
 ];
 
 const M2_SCREENS: { id: ActiveAppScreen; label: string }[] = [
@@ -179,11 +186,34 @@ export function InspectorRail({
 
       {/* Scrollable Inspector Controls */}
       <div className="flex-1 min-h-0 overflow-y-auto rail-scroll px-5 py-4 space-y-5">
+        {/* Module 3 Live Screens */}
+        <section>
+          <div className="flex items-center justify-between mb-2">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#037E32]">
+              Module 3 · Booking (New)
+            </h2>
+            <span className="px-2 py-0.5 rounded-full bg-[#E9FBF0] text-[#026E2B] text-[10px] font-bold">
+              C11–C14
+            </span>
+          </div>
+          <div className="space-y-1">
+            {M3_SCREENS.map((s) => (
+              <ScreenRow
+                key={s.id}
+                id={s.id}
+                label={s.label}
+                active={activeScreen === s.id}
+                onClick={() => onSelectScreen(s.id)}
+              />
+            ))}
+          </div>
+        </section>
+
         {/* Module 2 Live Screens */}
         <section>
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#037E32]">
-              Module 2 · Discovery (New)
+              Module 2 · Discovery
             </h2>
             <span className="px-2 py-0.5 rounded-full bg-[#E9FBF0] text-[#026E2B] text-[10px] font-bold">
               C04–C10

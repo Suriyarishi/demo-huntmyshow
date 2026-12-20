@@ -1,3 +1,4 @@
+import { Booking } from './modules/m03-booking/Booking'
 import {studio, readCity, readScreen, screenPath} from './routes';
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
@@ -31,20 +32,6 @@ import type { BottomTabId, City, EventCategory, UIPreviewState } from './types/h
 const TAB_SCREENS = new Set<ActiveAppScreen>(['C04', 'C05', 'C07', 'C10']);
 
 const GATE_PROMPTS: Record<string, GatePrompt> = {
-  m3_movie: {
-    moduleLabel: 'Module 3',
-    screenRange: 'C11–C13',
-    title: 'Showtimes & Interactive Seat Map',
-    description:
-      'Pick cinema, date, format/language, showtime, quantity, and zoom into a curved-screen interactive seat map with price zones and legend.',
-  },
-  m3_event: {
-    moduleLabel: 'Module 3',
-    screenRange: 'C11, C13–C14',
-    title: 'Slots, Seat Map or GA Tiers',
-    description:
-      'Choose admission windows and either assigned seats (stadiums/theatre) or General/VIP standing tiers (concerts/museums/public events).',
-  },
   offers: {
     moduleLabel: 'Module 5',
     screenRange: 'C18, C25',
@@ -98,6 +85,7 @@ const GATE_PROMPTS: Record<string, GatePrompt> = {
 
 const initial = readScreen()
 export function App() {
+  const [bookingItem, setBookingItem] = useState<CatalogMovie | CatalogEvent>(initial.item ?? ILLUSTRATIVE_MOVIES[0])
   const [missing, setMissing] = useState(initial.missing)
   const [viewportWidth, setViewportWidth] = useState(window.innerWidth)
   // Keep the inspector independent of /prototype so shared screen links still work.
@@ -171,6 +159,7 @@ export function App() {
     const restore = () => {
       if (location.pathname === '/verify-otp') history.replaceState(history.state, '', '/login')
       const route = readScreen()
+      if (route.item) setBookingItem(route.item)
       setMissing(route.missing)
       if (route.screen === 'C01') setIntroStep(history.state?.slide ?? 0)
       setGatePrompt(null)
@@ -195,6 +184,14 @@ export function App() {
     if(next==='C01') setIntroStep(0)
     if (next === 'C06' && !id) id = selectedMovie.id
     if (next === 'C08' && !id) id = selectedEvent.id
+    if (['C11','C12','C13','C14'].includes(next)) {
+      const item = [...ILLUSTRATIVE_MOVIES,...ILLUSTRATIVE_EVENTS].find(it=>it.id===id)
+        ?? (next==='C14' ? ILLUSTRATIVE_EVENTS[0] : ILLUSTRATIVE_MOVIES[0])
+      id = item.id
+      setBookingItem(item)
+      if (item.kind === 'movie') setSelectedMovie(item)
+      else setSelectedEvent(item)
+    }
     const url = screenPath(next, id)
     if (url !== location.pathname + location.search) {
       history[replace ? 'replaceState' : 'pushState']({from: activeScreen}, '', url)
@@ -390,7 +387,7 @@ export function App() {
                       previewState={previewState}
                       reducedMotion={reducedMotion}
                       onBack={() => back('C05')}
-                      onBookTickets={() => setGatePrompt(GATE_PROMPTS.m3_movie)}
+                      onBookTickets={() => navigate('C11',selectedMovie.id)}
                       onOpenOffersGate={() => setGatePrompt(GATE_PROMPTS.offers)}
                     />
                   )}
@@ -414,7 +411,7 @@ export function App() {
                       previewState={previewState}
                       reducedMotion={reducedMotion}
                       onBack={() => back('C07')}
-                      onBookNow={() => setGatePrompt(GATE_PROMPTS.m3_event)}
+                      onBookNow={() => navigate(['museum','government_public'].includes(selectedEvent.category) ? 'C11' : selectedEvent.entryMode==='general_admission' ? 'C14' : 'C12',selectedEvent.id)}
                       onOpenMapsGate={() => setGatePrompt(GATE_PROMPTS.maps)}
                     />
                   )}
@@ -431,6 +428,17 @@ export function App() {
                         navigate('C08', ev.id);
                       }}
                       onSelectVenue={() => setGatePrompt(GATE_PROMPTS.maps)}
+                    />
+                  )}
+                  {(activeScreen === 'C11' || activeScreen === 'C12' || activeScreen === 'C13' || activeScreen === 'C14') && (
+                    <Booking reducedMotion={reducedMotion} key={bookingItem.id + activeScreen} screen={activeScreen} item={bookingItem}
+                      city={selectedCity.name} state={previewState}
+                      reset={() => setPreviewState('default')} done={() => navigate('C04')}
+                      back={() => back(bookingItem.kind === 'movie' ? 'C06' : 'C08')}
+                      next={(step, draft) => {
+                        navigate(step, bookingItem.id)
+                        history.replaceState({...history.state, draft}, '')
+                      }}
                     />
                   )}
                   {activeScreen === 'C10' && (
