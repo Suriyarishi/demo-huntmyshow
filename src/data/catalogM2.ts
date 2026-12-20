@@ -1,6 +1,19 @@
+import artJazz from '../assets/lineup/jazz.webp'
+import artClay from '../assets/lineup/clay.webp'
+import artPuppets from '../assets/lineup/puppets.webp'
+import artComic from '../assets/lineup/comic.webp'
+import artRun from '../assets/lineup/run.webp'
+import artDance from '../assets/lineup/dance.webp'
+import artSolstice from '../assets/lineup/print-0.webp'
+import artMonsoon from '../assets/lineup/print-1.webp'
+import artDeccan from '../assets/lineup/print-2.webp'
+import artMeridian from '../assets/lineup/print-3.webp'
+import artVeranda from '../assets/lineup/print-4.webp'
+import artConcert from '../assets/lineup/print-5.webp'
+import artComedy from '../assets/lineup/print-6.webp'
+import artStage from '../assets/lineup/print-7.webp'
+import artGarden from '../assets/lineup/print-8.webp'
 import posterSolstice from '../assets/generated/poster-movie-solstice.jpg';
-import posterMonsoon from '../assets/generated/poster-movie-monsoon.jpg';
-import posterDeccan from '../assets/generated/poster-movie-deccan.jpg';
 import posterConcert from '../assets/generated/poster-event-concert.jpg';
 import posterSports from '../assets/generated/poster-event-sports.jpg';
 import posterMuseum from '../assets/generated/poster-event-museum.jpg';
@@ -111,7 +124,7 @@ export const ILLUSTRATIVE_MOVIES: CatalogMovie[] = [
     status: 'now_showing',
     ratingIllustrative: 9.1,
     posterAccent: '#04BB49',
-    posterUrl: posterSolstice,
+    posterUrl: artSolstice,
     availabilityLabel: 'Filling Fast',
     isIllustrative: true,
   },
@@ -131,7 +144,7 @@ export const ILLUSTRATIVE_MOVIES: CatalogMovie[] = [
     status: 'now_showing',
     ratingIllustrative: 8.8,
     posterAccent: '#D97706',
-    posterUrl: posterMonsoon,
+    posterUrl: artMonsoon,
     availabilityLabel: 'Booking Open',
     isIllustrative: true,
   },
@@ -151,7 +164,7 @@ export const ILLUSTRATIVE_MOVIES: CatalogMovie[] = [
     status: 'now_showing',
     ratingIllustrative: 8.6,
     posterAccent: '#037E32',
-    posterUrl: posterDeccan,
+    posterUrl: artDeccan,
     availabilityLabel: 'Booking Open',
     isIllustrative: true,
   },
@@ -170,7 +183,7 @@ export const ILLUSTRATIVE_MOVIES: CatalogMovie[] = [
     releaseDate: '15 Jan 2027',
     status: 'upcoming',
     posterAccent: '#1D4ED8',
-    posterUrl: posterSolstice,
+    posterUrl: artMeridian,
     availabilityLabel: 'Coming Soon',
     isIllustrative: true,
   },
@@ -189,7 +202,7 @@ export const ILLUSTRATIVE_MOVIES: CatalogMovie[] = [
     releaseDate: '29 Jan 2027',
     status: 'upcoming',
     posterAccent: '#D97706',
-    posterUrl: posterMonsoon,
+    posterUrl: artVeranda,
     availabilityLabel: 'Coming Soon',
     isIllustrative: true,
   },
@@ -225,7 +238,7 @@ export const ILLUSTRATIVE_EVENTS: CatalogEvent[] = [
     ageAndEntryRules: 'Ages 12+ · Valid digital QR pass required at Gate A/B. No outside glass bottles.',
     cancellationTerms: 'Free cancellation up to 48 hours before gate opening (illustrative policy).',
     posterAccent: '#04BB49',
-    posterUrl: posterConcert,
+    posterUrl: artConcert,
     dateBucket: 'weekend',
     badgeLabel: 'Standing + VIP',
     isIllustrative: true,
@@ -288,7 +301,7 @@ export const ILLUSTRATIVE_EVENTS: CatalogEvent[] = [
     ageAndEntryRules: 'Ages 18+ only · Late seating at host discretion after first 10 minutes.',
     cancellationTerms: 'Refundable up to 24 hours prior to doors opening.',
     posterAccent: '#D97706',
-    posterUrl: posterConcert,
+    posterUrl: artComedy,
     dateBucket: 'today',
     badgeLabel: '18+ · Intimate',
     isIllustrative: true,
@@ -309,7 +322,7 @@ export const ILLUSTRATIVE_EVENTS: CatalogEvent[] = [
     ageAndEntryRules: 'Ages 10+ · Phones on silent during performance.',
     cancellationTerms: 'Partial refund (75%) up to 24 hours before curtain.',
     posterAccent: '#7C3AED',
-    posterUrl: posterMuseum,
+    posterUrl: artStage,
     dateBucket: 'month',
     badgeLabel: 'Two-Act Play',
     isIllustrative: true,
@@ -330,10 +343,76 @@ export const ILLUSTRATIVE_EVENTS: CatalogEvent[] = [
     ageAndEntryRules: 'Free public pass registration required for crowd management · Wheelchair accessible.',
     cancellationTerms: 'Free pass may be cancelled anytime to release slot for others.',
     posterAccent: '#04BB49',
-    posterUrl: posterMuseum,
+    posterUrl: artGarden,
     dateBucket: 'month',
     badgeLabel: 'Free Public Entry',
     isIllustrative: true,
+  },
+  {
+    kind: 'event', id: 'ev-jazz-by-night', category: 'concert',
+    title: 'Jazz Under the Stars', organizer: 'After Eight Quartet (Sample)',
+    description: 'An evening of saxophone, upright bass and piano in the open air. The quartet closes with requests from the audience.',
+    venueId: 'v-emerald-arena', dateLabel: 'Sun, 27 Dec 2026',
+    admissionWindow: 'Gates 6:00 PM · Show 7:00 PM', entryMode: 'general_admission',
+    startingPrice: 649, ageAndEntryRules: 'Ages 8 and up. Under 16s must be with an adult.',
+    cancellationTerms: 'Full refund up to 24 hours before the show.',
+    posterAccent: '#04BB49', posterUrl: artJazz, dateBucket: 'weekend',
+    badgeLabel: 'Open air', isIllustrative: true,
+  },
+  {
+    kind: 'event', id: 'ev-clay-studio', category: 'other',
+    title: 'The Clay Studio', organizer: 'Riverbed Ceramics (Sample)',
+    description: 'Try the pottery wheel, shape a small bowl and choose a glaze. Clay, firing and tools are included. Pick up your piece at the studio the following week.',
+    venueId: 'v-heritage-court', dateLabel: 'Wed, 23 Dec 2026',
+    admissionWindow: '3:00 PM – 5:00 PM', entryMode: 'general_admission',
+    startingPrice: 449, ageAndEntryRules: 'Ages 12 and up. Beginners welcome. Wear clothes you can get muddy.',
+    cancellationTerms: 'Full refund up to 48 hours before the workshop.',
+    posterAccent: '#04BB49', posterUrl: artClay, dateBucket: 'month',
+    badgeLabel: 'Pottery workshop', isIllustrative: true,
+  },
+  {
+    kind: 'event', id: 'ev-shadow-tales', category: 'theatre',
+    title: 'Shadow Tales', organizer: 'Little Lamp Theatre (Sample)',
+    description: 'A lost elephant follows a flock of birds home. Watch the story unfold through shadow puppets, drums and a live storyteller, then meet the puppeteers.',
+    venueId: 'v-kala-auditorium', dateLabel: 'Sat, 26 Dec 2026',
+    admissionWindow: '11:00 AM – 12:00 PM', entryMode: 'assigned_seats',
+    startingPrice: 199, ageAndEntryRules: 'Ages 4 and up. Each child needs a seat and must be with an adult.',
+    cancellationTerms: 'Full refund until 24 hours before the show.',
+    posterAccent: '#04BB49', posterUrl: artPuppets, dateBucket: 'weekend',
+    badgeLabel: 'Puppet theatre', isIllustrative: true,
+  },
+  {
+    kind: 'event', id: 'ev-off-script', category: 'comedy',
+    title: 'Off Script', organizer: 'Kala Laugh Lab (Sample)',
+    description: 'Two comics turn audience stories into an unscripted show in Tamil and English. Joining in is optional.',
+    venueId: 'v-kala-auditorium', dateLabel: 'Fri, 25 Dec 2026',
+    admissionWindow: '8:30 PM – 9:45 PM', entryMode: 'general_admission',
+    startingPrice: 299, ageAndEntryRules: '18+ only. Bring photo ID and arrive 15 minutes early.',
+    cancellationTerms: 'Tickets are non-refundable after purchase.',
+    posterAccent: '#04BB49', posterUrl: artComic, dateBucket: 'month',
+    badgeLabel: 'Improv comedy', isIllustrative: true,
+  },
+  {
+    kind: 'event', id: 'ev-sunrise-run', category: 'sports',
+    title: 'Sunrise 5K', organizer: 'City Striders (Sample)',
+    description: 'Start at the stadium and follow a tree-lined loop back to the finish. Runners and walkers share the route. Water stations are available at the halfway point and finish.',
+    venueId: 'v-civic-stadium', dateLabel: 'Sat, 26 Dec 2026',
+    admissionWindow: '6:30 AM – 8:30 AM', entryMode: 'general_admission',
+    startingPrice: 150, ageAndEntryRules: 'Ages 12 and up. Collect your race bib at Gate A by 6:15 AM.',
+    cancellationTerms: 'Full refund up to 48 hours before the run.',
+    posterAccent: '#04BB49', posterUrl: artRun, dateBucket: 'weekend',
+    badgeLabel: 'Community run', isIllustrative: true,
+  },
+  {
+    kind: 'event', id: 'ev-anjali', category: 'theatre',
+    title: 'Anjali', organizer: 'Nila Dance Ensemble (Sample)',
+    description: 'An evening of Bharatanatyam exploring the changing seasons through movement and rhythm, accompanied by live vocals, violin and mridangam.',
+    venueId: 'v-kala-auditorium', dateLabel: 'Tue, 29 Dec 2026',
+    admissionWindow: '6:00 PM – 7:30 PM', entryMode: 'assigned_seats',
+    startingPrice: 550, ageAndEntryRules: 'Ages 6 and up. Late seating during the interval only.',
+    cancellationTerms: 'Full refund up to 24 hours before the performance.',
+    posterAccent: '#04BB49', posterUrl: artDance, dateBucket: 'month',
+    badgeLabel: 'Bharatanatyam', isIllustrative: true,
   },
 ];
 

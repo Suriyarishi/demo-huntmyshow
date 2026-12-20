@@ -129,48 +129,10 @@ button:focus-visible { outline:3px solid #036631; outline-offset:2px }
   .hunt-cta-primary:not(:disabled):hover,.dock-search:hover {filter:brightness(.96)}
 }
 .hunt-cta-primary:not(:disabled):active,.dock-search:active {filter:brightness(.88)}
-.discover-head,.carousel-nav {display:flex;align-items:center;justify-content:space-between;gap:8px}
-.carousel-nav button {display:grid;place-items:center;width:26px;height:44px}
-.carousel-nav button span {display:block;background:#cbd5df;border-radius:8px}
-.carousel-nav button[aria-pressed=true] span {width:23px;background:var(--color-hunt-green)}
-.discovery {container-type:inline-size;--edge:18px}
-.discover-head {padding:9px var(--edge) 5px;min-height:58px}
-.place {display:flex;align-items:center;gap:4px;min-width:0;min-height:44px;font-weight:650;font-size:14px}
-.place span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.place svg {flex-shrink:0;color:var(--color-hunt-green-text)}
-.feature {margin:0 var(--edge);position:relative;touch-action:pan-y}
-.feature-card {width:100%;height:clamp(196px,57cqi,250px);border-radius:22px;position:relative;display:block;overflow:hidden;text-align:left;color:white;background:#173327}
-.feature-card img,.feature-card:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 31%}
-.feature-card:after {content:"";background:linear-gradient(180deg,#0715103d,transparent 35%,#040f1380 62%,#030e11ed)}
-.feature-tag {position:absolute;z-index:1;left:16px;top:15px;background:#0e171bbd;border:1px solid #ffffff4d;border-radius:30px;display:flex;align-items:center;gap:7px;padding:6px 11px;font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.feature-tag:before {content:"";width:6px;height:6px;background:#47ed88;border-radius:50%}
-.feature-copy {position:absolute;z-index:1;bottom:20px;left:17px;right:64px;font-size:13px}
-.feature-copy strong {display:block;font:800 clamp(23px,6.7cqi,29px)/1.08 var(--font-display);letter-spacing:-.045em;margin-bottom:7px}
-.feature-go {position:absolute;z-index:1;bottom:21px;right:16px;width:41px;height:41px;border-radius:50%;display:grid;place-items:center;background:white;color:#0e141b}
-.carousel-nav {justify-content:center;height:34px}
-.carousel-nav button {height:32px}
-.carousel-nav button span {height:5px;width:5px}
-.genres>div {gap:6px;padding:2px 12px 0}
-.genres button>div {border:0;box-shadow:none}
-.discovery .phone-scroll>section:not(.genres,.feature) {margin-top:20px}
-.discovery section h2 {font-size:20px;letter-spacing:-.04em;font-weight:800}
-.discovery h2+ p {font-size:13px}
-.discovery section button.hover\:underline {min-height:40px;font-size:13px}
-.discovery section .mb-2\.5 {margin-bottom:6px}
-
-.discovery .overflow-x-auto {overscroll-behavior-x:contain}
-@container (max-width:365px) {
- .feature-copy {font-size:12px}
- .place {font-size:12px}
-}
 @media (max-width:599px) {
   [data-studio=false].studio-backdrop {min-height:0;height:100dvh}
   [data-studio=false] main {min-height:0;width:100%}
 }
-.my-shows h2 {padding:0 18px 12px;font-weight:800;font-family:var(--font-display)}
-.my-shows>div {display:flex;gap:10px;overflow-x:auto;padding-inline:18px}
-.my-shows button {flex:none;display:flex;align-items:center;width:210px;text-align:left;gap:12px;padding:8px;background:#f4f7f6;border-radius:16px;font-size:14px;font-weight:650}
-.my-shows img {width:46px;height:62px;object-fit:cover;border-radius:10px}
 .detail-actions {display:flex;gap:8px}
 .detail-actions button {display:grid;place-items:center;height:44px;width:44px;border-radius:50%;background:white}
 .detail-actions button[aria-pressed=true] {color:var(--color-hunt-green-text)}
@@ -180,11 +142,6 @@ button.bg-\[\#04BB49\].text-white {text-shadow:0 1px 1px rgb(1 77 30 / 30%)}
 .mobile-screen button[aria-label="Go back"], .mobile-screen button[aria-label^="Search"] {min-width:44px;min-height:44px}
 .mobile-screen input {min-width:0}
 .mobile-screen .phone-scroll {overscroll-behavior:contain}
-.discover-head>div {flex-shrink:0}
-@container (max-width:345px) {
-  .discover-head>div>span {font-size:15px}
-}
-
 /* Floating dock. Scroll under the glass, with enough space to reach the last row. */
 div:has(> .glass-dock) .overflow-y-auto.phone-scroll {padding-bottom:110px;scroll-padding-bottom:110px}
 .glass-dock {

@@ -105,7 +105,7 @@ export function App() {
   // Module 2 navigation context
   const [selectedMovie, setSelectedMovie] = useState<CatalogMovie>(initial.movie ?? ILLUSTRATIVE_MOVIES[0]);
   const [selectedEvent, setSelectedEvent] = useState<CatalogEvent>(initial.event ?? ILLUSTRATIVE_EVENTS[0]);
-  const [eventCatInit, setEventCatInit] = useState<'all' | EventCategory>('all');
+  const [eventCatInit, setEventCatInit] = useState<'all' | EventCategory>(history.state?.initialCategory || 'all');
   const [gatePrompt, setGatePrompt] = useState<GatePrompt | null>(null);
 
   // Studio Inspector Controls
@@ -169,6 +169,7 @@ export function App() {
       setPrevScreen(history.state?.from || 'C04')
       if (route.movie) setSelectedMovie(route.movie)
       if (route.event) setSelectedEvent(route.event)
+      if (route.screen === 'C07') setEventCatInit(history.state?.initialCategory || 'all')
       if (route.screen === 'C09') {
         setSearchText(history.state?.term || '')
         setSearchScope(history.state?.scope || 'all')
@@ -343,7 +344,7 @@ export function App() {
                       onConfirmCity={(city) => {
                         setSelectedCity(city);
                         try { localStorage.setItem('hunt.city', city.id) } catch { /* session only */ }
-                        if (['C07','C10','C04'].includes(prevScreen) && history.state?.from) back('C04')
+                        if (['C07','C10','C04','C05','C09'].includes(prevScreen) && history.state?.from) back('C04')
                         else navigate('C04', '', true);
                       }}
                     />
@@ -351,14 +352,28 @@ export function App() {
 
                   {activeScreen === 'C04' && (
                     <HomeScreen
+                      onOpenGifts={() => setGatePrompt(GATE_PROMPTS.gifts)}
+                      reset={() => setPreviewState('default')}
+                      onSearch={() => navigate('C09')}
                       city={selectedCity}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
                       onChangeCity={() => navigate('C03')}
-                      onOpenMoviesTab={() => navigate('C05')}
-                      onOpenEventsTab={(cat) => {
-                        setEventCatInit(cat ?? 'all');
+                      onOpenMoviesTab={(filters = {}) => {
+                        navigate('C05')
+                        history.replaceState({...history.state, filters}, '')
+                      }}
+                      onOpenVenue={(venue) => {
+                        navigate('C09')
+                        const term = venue?.name ?? ''
+                        setSearchScope('venues')
+                        setSearchText(term)
+                        history.replaceState({...history.state, scope:'venues', term, filters:{venue:venue?.id}}, '')
+                      }}
+                      onOpenEventsTab={(cat, filters = {}) => {
                         navigate('C07');
+                        setEventCatInit(cat ?? 'all');
+                        history.replaceState({...history.state, initialCategory:cat || 'all', filters}, '')
                       }}
                       onSelectMovie={(mv) => {
                         setSelectedMovie(mv);
@@ -372,7 +387,7 @@ export function App() {
                     />
                   )}
                   {activeScreen === 'C05' && (
-                    <MoviesScreen
+                    <MoviesScreen reset={()=>setPreviewState('default')} onChangeCity={()=>navigate('C03')}
                       city={selectedCity}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
@@ -393,7 +408,7 @@ export function App() {
                     />
                   )}
                   {activeScreen === 'C07' && (
-                    <EventsAttractionsScreen
+                    <EventsAttractionsScreen reset={()=>setPreviewState('default')}
                       key={`ev-${eventCatInit}`}
                       city={selectedCity}
                       initialCategory={eventCatInit}
@@ -407,7 +422,7 @@ export function App() {
                     />
                   )}
                   {activeScreen === 'C08' && (
-                    <EventDetailsScreen
+                    <EventDetailsScreen city={selectedCity.name}
                       event={selectedEvent}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
@@ -417,7 +432,20 @@ export function App() {
                     />
                   )}
                   {activeScreen === 'C09' && (
-                    <SearchScreen query={searchText} setQuery={term=>{setSearchText(term);history.replaceState({...history.state,term},'')}} scope={searchScope} setScope={scope=>{setSearchScope(scope);history.replaceState({...history.state,scope},'')}}
+                    <SearchScreen
+                      reset={() => setPreviewState('default')}
+                      city={selectedCity}
+                      onChangeCity={() => navigate('C03')}
+                      query={searchText}
+                      setQuery={term => {
+                        setSearchText(term)
+                        history.replaceState({...history.state, term}, '')
+                      }}
+                      scope={searchScope}
+                      setScope={scope => {
+                        setSearchScope(scope)
+                        history.replaceState({...history.state, scope}, '')
+                      }}
                       previewState={previewState}
                       onBack={() => back('C04')}
                       onSelectMovie={(mv) => {
@@ -428,7 +456,7 @@ export function App() {
                         setSelectedEvent(ev);
                         navigate('C08', ev.id);
                       }}
-                      onSelectVenue={() => setGatePrompt(GATE_PROMPTS.maps)}
+
                     />
                   )}
                   {(activeScreen === 'C11' || activeScreen === 'C12' || activeScreen === 'C13' || activeScreen === 'C14') && (
@@ -452,7 +480,10 @@ export function App() {
                       }}/>
                   )}
                   {activeScreen === 'C10' && (
-                    <ProfileScreen onTour={()=>{setIntroStep(0);navigate('C01')}}
+                    <ProfileScreen onShow={s=>{
+                        if(s.kind==='movie'){setSelectedMovie(s);navigate('C06',s.id)}
+                        else {setSelectedEvent(s);navigate('C08',s.id)}
+                      }} onTour={()=>{setIntroStep(0);navigate('C01')}}
                       city={selectedCity}
                       authenticatedPhone={authenticatedPhone}
                       previewState={previewState}

@@ -23,7 +23,7 @@ export function DetailActions({id,title,kind}:{id:string,title:string,kind:'movi
     } catch { setNotice('Storage unavailable on this device') }
   }
   async function share() {
-    const url = location.origin + '/' + kind + 's/' + id
+    const url = location.protocol === 'file:' ? location.href.split('#')[0] + '#/' + kind + 's/' + id : location.origin + '/' + kind + 's/' + id
     try {
       if (navigator.share) {
         await navigator.share({title,url})
