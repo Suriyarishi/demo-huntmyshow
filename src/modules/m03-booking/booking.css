@@ -108,7 +108,7 @@
 .booking .hint{font-size:12px;color:var(--muted);min-height:38px}
 .booking .hint button{min-height:38px}
 .booking footer b{display:block;font-size:17px}
-.booking .action{background:var(--primary);color:white;font-size:16px;min-height:51px;border-radius:16px;min-width:46%;flex:none;padding:10px 16px;text-shadow:0 1px 1px #014d1e55;box-shadow:0 5px 12px rgb(4 187 73 / 14%)}
+.booking .action{background:var(--primary);color:var(--color-on-primary);font-size:16px;min-height:51px;border-radius:16px;min-width:46%;flex:none;padding:10px 16px;text-shadow:0 1px 1px #014d1e55;box-shadow:0 5px 12px rgb(4 187 73 / 14%)}
 .booking .action:disabled{background:#eef2f3;color:#53616a;text-shadow:none;box-shadow:none}
 .booking footer>.action{margin-top:14px;width:100%}
 .booking .confirm{display:grid;gap:6px;margin:18px var(--pad) 0}

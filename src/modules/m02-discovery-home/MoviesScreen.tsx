@@ -9,6 +9,8 @@ onChangeCity: () => void; reset:()=>void;
 }
 import { useEntryState } from '../../useEntryState'
 import { formatDuration } from '../../data/catalogM2'
+import projector from '../../assets/passes/projector.webp'
+import calendar from '../../assets/passes/calendar.webp'
 import { ArrowUpRight } from 'lucide-react'
 import { CityButton, Empty, Loading, Page, Rating, Sample, films } from './Discovery'
 import { Choice } from './Choices'
@@ -20,7 +22,16 @@ export function MoviesScreen(p:MoviesScreenProps){
   if(p.previewState==='loading')return <Loading/>
   const list=p.previewState==='empty'?[]:films.filter(f=>f.status===tab&&(lang==='All'||f.languages.includes(lang))&&(genre==='All'||f.genres.includes(genre)))
   return <Page><header className="m-header"><h1>Movies</h1><CityButton name={p.city.name} change={p.onChangeCity}/></header>
-    <nav className="m-tabs">{['now_showing','upcoming'].map((t,i)=><button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{i?'Coming soon':'Now showing'}</button>)}</nav>
+    <nav className="release-tickets" aria-label="Movie releases">
+      {['now_showing','upcoming'].map((t,i)=>{
+        const label=i?'Coming soon':'Now showing'
+        const count=films.filter(f=>f.status===t).length
+        return <button key={t} className="ticket-card" aria-label={label} aria-pressed={t===tab} onClick={()=>setTab(t)}>
+          <img src={i?calendar:projector} alt=""/>
+          <span>{label}<small>{count} {count===1?'film':'films'}</small></span>
+        </button>
+      })}
+    </nav>
     <div className="m-filters">
       <Choice label="Language" value={lang} choose={setLang} options={[...new Set(films.flatMap(f=>f.languages))]}/>
       <Choice label="Genre" value={genre} choose={setGenre} options={[...new Set(films.flatMap(f=>f.genres))]}/>

@@ -1,0 +1,182 @@
+/* Mobile discovery. Preserve the original spotlight and the faceted app canvas. */
+@font-face{font-family:HuntScript;font-weight:700;src:url(../../assets/scripts/Tamil.woff);unicode-range:U+0B80-0BFF}
+@font-face{font-family:HuntScript;font-weight:700;src:url(../../assets/scripts/Devanagari.woff);unicode-range:U+0900-097F}
+@font-face{font-family:HuntScript;font-weight:700;src:url(../../assets/scripts/Telugu.woff);unicode-range:U+0C00-0C7F}
+@font-face{font-family:HuntScript;font-weight:700;src:url(../../assets/scripts/Kannada.woff);unicode-range:U+0C80-0CFF}
+@font-face{font-family:HuntScript;font-weight:700;src:url(../../assets/scripts/Malayalam.woff);unicode-range:U+0D00-0D7F}
+
+/* The selector is a single die-cut stub that slides between the illustrations. */
+.event-shelf {
+  --cream:#fffdf5;
+  background:radial-gradient(ellipse 84% 66% at 5% 65%,#9cebc177,transparent),
+             radial-gradient(ellipse 67% 70% at 94% 54%,#ffd68450,transparent),
+             linear-gradient(var(--cream) 14%,#fffaeb 54%,#e7f9ed);
+  border-radius:0 0 24px 24px;
+}
+.shelf-tabs {
+  --slot:clamp(74px,20cqi,94px);--gap:6px;display:flex;gap:var(--gap);
+  position:relative;isolation:isolate;overflow-x:auto;padding:8px var(--edge) 14px;
+  overscroll-behavior-inline:contain;
+}
+.guide-marker {
+  position:absolute;left:var(--edge);top:8px;width:var(--slot);height:91px;pointer-events:none;
+  filter:drop-shadow(0 5px 4px #003b2425);
+}
+.guide-marker svg {
+  width:100%;height:100%;border-radius:50% 50% 14px 14px / 36% 36% 14px 14px;
+  background:repeating-conic-gradient(from 0deg at 50% 29%,transparent 0deg 12deg,#ffffff0c 12deg 19deg),
+    radial-gradient(ellipse at 50% 30%,#67e998,#0b9061 33%,#034530 65%,#03271e);
+  mask:radial-gradient(circle at 0 49px,transparent 6px,black 7px) left/51% 100% no-repeat,
+       radial-gradient(circle at 100% 49px,transparent 6px,black 7px) right/51% 100% no-repeat;
+  clip-path:polygon(0 0,100% 0,100% 92%,67% 92%,50% 100%,33% 92%,0 92%);
+}
+.shelf-tabs button {
+  flex:none;width:var(--slot);height:91px;display:flex;justify-content:flex-start;align-items:center;flex-direction:column;
+  position:relative;gap:7px;color:#243c30;font-size:12px;letter-spacing:-.02em;font-weight:700;padding:6px 0 0;
+}
+.shelf-tabs button:before {content:'';position:absolute;inset:8px 8px 34px;background:radial-gradient(#ffdb9166,transparent 73%);z-index:-1}
+.shelf-tabs img {height:43px;width:48px;object-fit:contain;filter:drop-shadow(0 4px 3px #61260023)}
+.shelf-tabs [aria-pressed=true] {color:white;text-shadow:0 1px 3px #003525}
+.shelf-tabs button:focus-visible,.release-tickets button:focus-visible {outline:2px solid #057337;outline-offset:2px;border-radius:17px}
+.shelf-shows,.shelf-all {border:0;background:none;margin:0}
+.shelf-shows {padding-top:3px}
+.shelf-all {min-height:48px}
+.m2>.shelf-tabs {padding-bottom:0}
+.m2>.shelf-tabs+.m-filters {padding-block:9px 5px}
+.m-search .m-tabs {border:0;margin:8px 12px;padding:3px;background:#ffffff96;border-radius:18px}
+.m-search .m-tabs button {flex:1;min-width:0;border:0;display:grid;place-items:center;font-size:13px;border-radius:16px}
+.m-search .m-tabs button[aria-pressed=true] {background:var(--hms-night);color:white}
+
+/* Native typography is decorative. Each English label opens the original filtered list. */
+.language-grid {gap:10px}
+.language-grid button {
+  --start:#06482b;--end:#08ac62;isolation:isolate;overflow:hidden;position:relative;border-radius:16px;
+  padding:13px 11px 11px;text-align:left;color:white;
+  background:radial-gradient(ellipse at 124% -23%,#e7ff9999,transparent 60%),linear-gradient(34deg,var(--start) 8%,var(--end));
+  box-shadow:inset 0 1px 0 #ffffff55,0 4px 12px #0737200e;
+}
+.language-grid button:nth-child(2),.language-grid button:nth-child(6){--start:#053a40;--end:#098f81}
+.language-grid button:nth-child(3),.language-grid button:nth-child(4){--start:#11492c;--end:#499339}
+.language-grid button:after {
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:repeating-radial-gradient(ellipse 90% 92% at 108% 118%,transparent 0 5px,#e9ffd72b 6px 6.5px,transparent 7px 10px);
+  mask:linear-gradient(108deg,transparent 43%,black)
+}
+.language-grid span {display:flex;align-items:center;height:31px;color:#f2ffcf;font:700 clamp(16px,4.75cqi,24px)/1.25 HuntScript,serif;margin-bottom:10px;text-shadow:0 2px 5px #00572a4a}
+.language-grid span[lang=en] {font-size:26px}
+.language-grid span[lang=ml] {font-size:clamp(14px,3.9cqi,21px)}
+.language-grid b {font:750 14px/1.3 var(--font-display);letter-spacing:-.03em}
+.language-grid small {color:#e1f9ea;margin-top:2px;font-size:12px}
+.language-grid svg {position:absolute;bottom:11px;right:10px;border-radius:50%;background:#ffffff27;width:20px;height:20px;padding:3px}
+.free-pick,.m-pass {isolation:isolate;overflow:hidden;position:relative;display:flex;align-items:center;text-align:left;color:white;width:calc(100% - 2 * var(--edge));margin:24px var(--edge) 7px;border-radius:22px}
+.hms-scene .free-pick {--stub:65%;min-height:207px;background:#063028;padding:20px 0 20px 20px}
+.garden-scene {position:absolute;inset:0 0 0 auto;width:68%;height:100%;object-fit:cover;z-index:-2}
+.free-pick:before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(85deg,#022a23 9%,#064333 42%,#06523566 67%,transparent 95%),linear-gradient(transparent 70%,#001f16c9)}
+.garden-blooms {position:absolute;right:-4%;bottom:-6%;width:43%;z-index:-1;filter:drop-shadow(-5px 5px 8px #03241266)}
+.garden-edge {position:absolute;inset:7px;border:1px solid #fff3b278;border-radius:17px;pointer-events:none}
+.free-pick:after,.m-pass:after {content:'';position:absolute;top:13px;bottom:13px;left:var(--stub);width:1px;background:repeating-linear-gradient(#fffbdab0 0 4px,transparent 4px 8px)}
+.free-pick span {width:60%;display:block}
+.free-pick b {display:inline-block;text-transform:uppercase;letter-spacing:.13em;font-size:10px;color:#003621;background:linear-gradient(110deg,#fdf2ba,#deff9b);border-radius:5px;padding:4px 8px}
+.free-pick strong {font-size:clamp(18px,5.1cqi,26px);margin:11px 0 6px;text-wrap:balance}
+.free-pick small {color:#dbf6d3;font-weight:550}
+.free-pick em,.m-pass em {display:inline-flex;align-items:center;gap:7px;margin-top:15px;background:var(--color-hunt-green);color:var(--color-on-primary);text-shadow:0 1px 1px #014d1e40;font-weight:750;font-size:12px;font-style:normal;border-radius:30px;padding:8px 13px}
+.hms-scene .m-pass {
+  --stub:89%;margin:12px var(--edge) 22px;min-height:158px;padding:22px 18px;
+  background:repeating-conic-gradient(from 6deg at 72% 45%,#e4f6bb09 0deg 7deg,transparent 7deg 16deg),
+    radial-gradient(ellipse 45% 98% at 76% 28%,#69d989,#038457 47%,transparent 83%),linear-gradient(115deg,#041d1b,#044936);
+}
+.m-pass span {z-index:1}
+.m-pass strong {font-size:clamp(21px,6.1cqi,30px);letter-spacing:-.05em;margin-bottom:4px}
+.m-pass img {position:absolute;width:33%;right:12.5%;top:0;height:100%;object-fit:contain;filter:drop-shadow(0 9px 9px #00281588)}
+.m-pass em {margin-top:19px}
+.m-pass i {position:absolute;right:3.6%;top:17%;bottom:17%;width:4%;background:repeating-linear-gradient(#e2ffcb 0 1px,transparent 1px 3px,#e2ffcb 3px 5px,transparent 5px 8px,#e2ffcb 8px 12px,transparent 12px 14px);opacity:.78}
+.hms-scene .m-pass:after {display:block;right:auto;border-radius:0;background:repeating-linear-gradient(#fffbdab0 0 4px,transparent 4px 8px)}
+.m-pass:before {content:'';display:block;position:absolute;inset:7px;width:auto;height:auto;border-radius:17px;border:1px solid #e2f9b746;background:none}
+
+/* Two release windows, two illustrated cinema stubs */
+.release-tickets {display:grid;grid-template-columns:1fr 1fr;margin:6px var(--edge) 4px;gap:10px}
+.release-tickets button {min-height:82px;display:flex;align-items:center;text-align:left;isolation:isolate;position:relative;border-radius:17px;padding:8px 5px 10px 9px;gap:5px;color:#213c32;background:linear-gradient(140deg,#fffdfb,#ffdfcb);font:800 clamp(13px,3.55cqi,17px)/1.25 var(--font-display);letter-spacing:-.04em}
+.release-tickets button:first-child {background:linear-gradient(135deg,#f7f8ff,#e2dbfe)}
+.release-tickets button:before {content:'';position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(at 17% 50%,#ffffff15 0deg 5deg,transparent 5deg 13deg);mask:linear-gradient(95deg,black,transparent 86%)}
+.release-tickets button[aria-pressed=true] {background:radial-gradient(ellipse at 5% -10%,#51dd83,transparent 67%),linear-gradient(120deg,#037c4e,#05342c);color:white}
+.release-tickets [aria-pressed=true]:after {content:'';position:absolute;height:4px;width:24%;bottom:4px;left:38%;border-radius:9px;background:#abff96}
+.release-tickets img {width:32%;max-height:64px;object-fit:contain;filter:drop-shadow(0 4px 3px #37264628)}
+.release-tickets small {font-family:var(--font-sans,sans-serif);font-size:12px;margin-top:4px;font-weight:550;letter-spacing:-.01em}
+.release-tickets [aria-pressed=true] small {color:#d6ffdc}
+.hms-scene .release-tickets .ticket-card {--cut:5px}
+@container(max-width:370px){
+ .release-tickets {gap:7px;margin-inline:12px}
+ .release-tickets button {padding-inline:8px;gap:4px}
+ .release-tickets img {width:30%}
+ .language-grid {grid-template-columns:1fr 1fr}
+ .hms-scene .m-pass {padding:18px 14px}
+ .m-pass img {width:29%}
+ .m-pass small {font-size:11px}
+ .free-pick span {width:62%}
+ .hms-scene .free-pick {padding-left:15px}
+}
+
+/* One poster fold and one booking surface for both kinds of show. */
+.hms-scene[data-screen=C08] {background:linear-gradient(#dbf6e7,#f5fdf8 46%,#e1f8eb)}
+.hms-scene .film-hero.m-live {height:calc(clamp(243px,min(82cqi,39dvh),390px) + var(--stretch)*125px)}
+.m-live>img {object-position:50% 43%}
+.m-live .venue-tag {position:absolute;bottom:46px;left:50%;transform:translateX(-50%);white-space:nowrap;user-select:none;min-height:44px;display:flex;align-items:center;gap:8px;background:#021e19a6;backdrop-filter:blur(13px);border:1px solid #ffffff61;border-radius:22px;color:white;font-size:13px;font-weight:650;line-height:1;padding:6px 14px 6px 9px;z-index:1}
+.venue-tag img {position:static;transform:none;height:27px;width:30px;object-fit:contain}
+.film-info.event-info {padding-top:26px}
+.event-info h1 {text-wrap:balance}
+.event-info>p:first-of-type {font-weight:550}
+.venue-slip {background:linear-gradient(112deg,#fffe,#fffffff0);margin-top:17px;border-radius:18px;padding:0 16px;box-shadow:inset 0 0 0 1px #dbeee2}
+.venue-slip .m-time {padding:13px 0;border-color:#bbd9ca;min-height:72px}
+.venue-slip .m-time span {flex:1;min-width:0;overflow-wrap:anywhere}
+.venue-slip .m-time:last-child {border:0}
+.venue-slip .m-time>svg:first-child {background:#dcf9e9;width:37px;height:37px;border-radius:13px;padding:9px;color:#086742}
+.venue-slip .m-time>svg:last-child {color:#017c42}
+.entry-frame,.credits-frame {margin:21px var(--edge) 0;background:linear-gradient(127deg,#ffffffed,#f7fffb);border-radius:22px;border:1px solid white;box-shadow:0 8px 19px #12472609}
+.entry-frame {padding:17px 18px}
+.entry-frame h2 {display:flex;align-items:center;gap:8px;font-size:17px;color:#0a3828}
+.entry-frame svg {color:#037b46}
+.entry-frame h2:not(:first-child) {border-top:1px dashed #c5dfd2;padding-top:16px;margin-top:16px}
+.entry-frame p {font-size:14px;line-height:1.55;margin-top:7px;color:#32463c}
+.credits-frame {padding:2px 0 15px}
+.credits-frame .cast-list {gap:13px}
+.credits-frame .cast-list>div {width:85px}
+.credits-frame .cast-list span {border-radius:50%;box-shadow:0 0 0 2px white,0 0 0 3px #c1e6d2;width:74px;margin:4px 3px 10px}
+.cine-reviews article {position:relative;overflow:hidden;border:none;background:linear-gradient(120deg,#d1f5df,#fafff9);box-shadow:inset 0 0 0 1px #a7dec4}
+.cine-reviews article:after {content:'”';position:absolute;font:90px/1 Georgia,serif;color:#076d3218;right:10px;top:0}
+.stills-frame {margin-top:23px;padding:1px 0 20px;position:relative;isolation:isolate;background:var(--hms-glass),var(--hms-night);color:white}
+.stills-frame:before,.stills-frame:after {content:'';position:absolute;inset:5px 0 auto;height:4px;background:repeating-linear-gradient(to right,transparent 0 6px,#d6ffdb66 6px 14px)}
+.stills-frame:after {top:auto;bottom:5px}
+.stills-frame .cine-gallery button {overflow:hidden;border-radius:13px;min-height:0}
+.stills-frame .cine-gallery {grid-template-rows:repeat(2,24cqi)}
+.cine-foot {display:block;container-type:inline-size;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#ddf6e9,#e7faf11a);border:none;box-shadow:none}
+.booking-strip {
+  display:flex;align-items:center;gap:10px;min-height:73px;border-radius:23px;
+  padding:9px 10px 9px 18px;overflow:hidden;
+  color:white;background:linear-gradient(121deg,transparent 34%,#b7ffdb10 34.3%,transparent 60%),radial-gradient(ellipse at 85% 125%,#0d7149,transparent 68%),linear-gradient(115deg,#04281f,#074c35);
+  box-shadow:0 6px 14px #052b1b22,inset 0 1px 0 #ffffff3b
+}
+.booking-strip span {display:flex;flex:1;min-width:0;flex-direction:column;line-height:1.3;gap:3px}
+.booking-strip small {font-size:11.5px;color:#bceace;font-weight:550}
+.booking-strip span b {font-size:clamp(14px,4.1cqi,17px);font-family:var(--font-display);letter-spacing:-.03em;line-height:1.14;overflow-wrap:anywhere}
+.booking-strip>.m-primary {
+  flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:53px;font-size:clamp(14px,4.2cqi,16px);font-weight:800;padding-inline:clamp(13px,5cqi,24px);
+  border-radius:15px;box-shadow:inset 0 1px 1px #acffc781;letter-spacing:-.03em;
+}
+.booking-strip .m-primary:before {content:'';position:absolute;right:calc(100% + 10px);height:33px;width:1px;background:repeating-linear-gradient(#cceddc91 0 3px,transparent 3px 6px)}
+.booking-strip span:has(+button) {padding-right:8px}
+.booking-strip .m-primary svg {transform:rotate(-18deg)}
+.booking-strip>svg {color:#bdff9a}
+@container(max-width:310px){
+  .booking-strip {padding-left:12px}
+  .booking-strip>.m-primary {padding-inline:11px;gap:5px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-still=false] .guide-marker {transition:transform .33s cubic-bezier(.21,.8,.22,1.08)}
+  [data-still=false] .shelf-tabs button {transition:color .15s .08s}
+  [data-still=false] .release-tickets [aria-pressed=true] img {animation:spot-pop .38s ease-out}
+  [data-still=false] .language-grid button,[data-still=false] .m-pass img,[data-still=false] .garden-blooms {transition:transform .26s ease-out}
+  [data-still=false] .language-grid button:active {transform:scale(.95)}
+  [data-still=false] .m-pass:is(:hover,:focus-visible) img {transform:scale(1.07) rotate(5deg)}
+  [data-still=false] .free-pick:is(:hover,:focus-visible) .garden-blooms {transform:translate(-3%,-3%) rotate(-5deg)}
+}

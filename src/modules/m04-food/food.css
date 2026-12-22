@@ -2,7 +2,7 @@
 .food .food-photo{display:block;flex:none;width:90px;aspect-ratio:1;background-size:300% 300%;background-repeat:no-repeat;mix-blend-mode:multiply}
 .food .food-tabs{display:flex;gap:7px;overflow:auto;padding:13px var(--pad);position:sticky;top:0;background:white;z-index:2}
 .food .food-tabs button{min-height:40px;flex:none;border:1px solid var(--line);padding:0 13px;font-size:12px;border-radius:24px;font-weight:600;color:#44505c}
-.food .food-tabs button[aria-pressed=true],.food .count-food{background:var(--primary);color:white;border-color:var(--primary);text-shadow:0 1px 1px #003f1e48}
+.food .food-tabs button[aria-pressed=true]{background:var(--primary);color:white;border-color:var(--primary);text-shadow:0 1px 1px #003f1e48}
 .food .feature{isolation:isolate;display:flex;align-items:center;justify-content:space-between;position:relative;margin:2px var(--pad) 22px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 82% 60%,#fffdf7 0%,#ffebc6 42%,transparent 65%),linear-gradient(100deg,#fff4df,#ffdfad);padding:19px 0 18px 17px}
 .food .feature:before{content:"";position:absolute;width:78%;aspect-ratio:1;right:-25%;border:1px solid #ffffffc9;box-shadow:0 0 0 14px #fff5,0 0 0 30px #fff4;border-radius:50%;z-index:-1}
 .food .feature .food-photo{width:48%;margin-right:2%;transform:rotate(5deg);}
@@ -13,7 +13,7 @@
 .food .add-food,.food .count-food,.food .out{display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-size:14px;width:110px;background:white;color:var(--green);border:1px solid #a3e8bb;border-radius:13px;box-shadow:0 3px 7px #03351c0c}
 .food .add-food{min-height:44px}
 .food .out{font-size:12px;color:#63707a;background:#f2f4f6;border-color:#e6e9eb;font-weight:600}
-.food .count-food{background:var(--mint);color:var(--green);text-shadow:none;gap:5px}
+.food .count-food{gap:5px}
 .food .count-food button{flex:1;min-height:42px}
 .food .count-food button:disabled{opacity:.45}
 .food .menu-heading{display:flex;justify-content:space-between;align-items:center;margin:0 var(--pad)}
@@ -31,7 +31,7 @@
 .food .food-footer .running{font-size:13px;margin-bottom:10px}
 .food .running strong{font-size:16px}
 .food .skip{flex:1;color:var(--ink);font-size:15px;background:#fff;border:1px solid #cdd6dd;min-height:51px;border-radius:16px}
-.food .skip:only-child{color:var(--green);background:var(--mint);border-color:#97e8b6}
+.food .skip:only-child,.food .add-food,.food .count-food{color:var(--color-on-primary);background:var(--primary);border-color:var(--primary);text-shadow:0 1px 1px #014d1e40;font-size:15px;font-weight:750}
 .food .food-footer .action{font-size:15px;min-width:50%}
 .food .disclaimer{margin:16px auto;font-size:11px;text-align:center;width:90%}
 .food .pickup,.food .bag-context{display:flex;gap:11px;align-items:center;border-radius:16px;background:#effaf3;color:#124829;padding:14px;font-size:13px;margin:14px 0}

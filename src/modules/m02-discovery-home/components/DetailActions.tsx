@@ -9,16 +9,20 @@ export function savedShows(): string[] {
   } catch { return [] }
 }
 
+export function toggleSaved(id:string) {
+  const list = new Set(savedShows())
+  if (list.has(id)) list.delete(id)
+  else list.add(id)
+  localStorage.setItem(key,JSON.stringify([...list]))
+  return [...list]
+}
+
 export function DetailActions({id,title,kind}:{id:string,title:string,kind:'movie'|'event'}) {
   const [saved, setSaved] = useState(() => savedShows().includes(id))
   const [notice, setNotice] = useState('')
   function toggle() {
-    const list = new Set(savedShows())
-    if (saved) list.delete(id)
-    else list.add(id)
     try {
-      localStorage.setItem(key,JSON.stringify([...list]))
-      setSaved(!saved)
+      setSaved(toggleSaved(id).includes(id))
       setNotice(saved ? 'Removed from saved' : 'Saved on this device · View on Home')
     } catch { setNotice('Storage unavailable on this device') }
   }

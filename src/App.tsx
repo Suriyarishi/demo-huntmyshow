@@ -212,6 +212,16 @@ export function App() {
     setActiveScreen(next);
   };
 
+  // Swiping changes the current URL, keeping Back tied to the original list.
+  const swipeDetail = (item:CatalogMovie|CatalogEvent) => {
+    const focusSkip=document.activeElement?.matches('.film-skip:focus-visible')
+      ? document.activeElement.classList.contains('next')?'next':'prev' : null
+    const screen=item.kind==='movie'?'C06':'C08'
+    history.replaceState({from:history.state?.from,focusSkip},'',screenPath(screen,item.id))
+    if(item.kind==='movie')setSelectedMovie(item)
+    else setSelectedEvent(item)
+  }
+
   const back = (fallback: ActiveAppScreen) => {
     if (history.state?.from) history.back()
     else navigate(fallback, '', true)
@@ -253,7 +263,7 @@ export function App() {
   };
 
   const showBottomTabs = TAB_SCREENS.has(activeScreen);
-  const darkSplashStatusBar = activeScreen === 'C01' && previewState === 'loading';
+  const darkSplashStatusBar = (activeScreen === 'C01' && previewState === 'loading') || activeScreen === 'C06' || activeScreen === 'C02';
 
   const Frame = !showInspector ? MobileFrame : AndroidPhoneFrame
   return (
@@ -309,7 +319,8 @@ export function App() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -8 }}
                   transition={{ duration: reducedMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex-1 min-h-0 flex flex-col overflow-hidden"
+                  className="hms-scene flex-1 min-h-0 flex flex-col overflow-hidden"
+                  data-screen={activeScreen} data-still={reducedMotion}
                 >
                   {activeScreen === 'C01' && (
                     <SplashOnboardingScreen slideIdx={introStep} setSlideIdx={slide=>{setIntroStep(slide);history.replaceState({...history.state,slide},'')}}
@@ -398,7 +409,9 @@ export function App() {
                     />
                   )}
                   {activeScreen === 'C06' && (
-                    <MovieDetailsScreen
+                    <MovieDetailsScreen key={selectedMovie.id}
+                      onSwipe={swipeDetail}
+                      onSelectMovie={film=>{setSelectedMovie(film);navigate('C06',film.id)}}
                       movie={selectedMovie}
                       previewState={previewState}
                       reducedMotion={reducedMotion}
@@ -422,7 +435,8 @@ export function App() {
                     />
                   )}
                   {activeScreen === 'C08' && (
-                    <EventDetailsScreen city={selectedCity.name}
+                    <EventDetailsScreen key={selectedEvent.id} city={selectedCity.name}
+                      onSwipe={swipeDetail}
                       event={selectedEvent}
                       previewState={previewState}
                       reducedMotion={reducedMotion}

@@ -1,16 +1,15 @@
 import { ChevronDown, Clock3, MapPin, CalendarDays, Film, Building2, Languages } from 'lucide-react'
 import { getVenueById } from '../../data/catalogM2'
-import { price, rate, schedule, sameShow, type Show, type Item } from './schedule'
+import { price, rate, schedule, sameShow, showStatus, type Show, type Item } from './schedule'
 
 interface Props {
-  item: Item; city: string; value:Show; selected?:Show
+  fixedDate?: boolean; item: Item; city: string; value:Show; selected?:Show
   openPicker:(key:'language'|'format',trigger:HTMLButtonElement)=>void
   onFilter:(part:Partial<Show>)=>void; onPick:(s:Show)=>void
 }
-export function ShowList({item,city,value,selected,openPicker,onFilter,onPick}:Props) {
+export function ShowList({fixedDate,item,city,value,selected,openPicker,onFilter,onPick}:Props) {
   const {days,venues,slots}=schedule(item)
   const movie=item.kind==='movie'
-  const offset=days.indexOf(value.date)+ (movie?item.languages.indexOf(value.language):0)
   return <>
     <div className="identity">
       <img src={item.posterUrl} alt=""/>
@@ -20,7 +19,7 @@ export function ShowList({item,city,value,selected,openPicker,onFilter,onPick}:P
         <span><MapPin size={14}/>{movie?city:getVenueById(item.venueId).area+', Bengaluru'}</span>
       </div>
     </div>
-    {days.length>1 && <div className="date-strip">
+    {!fixedDate&&days.length>1 && <div className="date-strip">
       <div className="line"><h3>Pick a date</h3><span><CalendarDays size={15}/>December 2026</span></div>
       <div className="dates">{days.map(day=>
         <button key={day} aria-label={day} aria-pressed={day===value.date} onClick={()=>onFilter({date:day})}>
@@ -42,15 +41,14 @@ export function ShowList({item,city,value,selected,openPicker,onFilter,onPick}:P
           <h4>{venue}</h4>
           <p>{movie? value.language+' · '+value.format : item.admissionWindow}</p>
         </div></div>
-        <div className="slots">{slots[i].map((time,j)=>{
+        <div className="slots">{slots[i].map(time=>{
           const show={venue,time,date:value.date,language:value.language,format:value.format}
-          const status=(offset+i+j)%6
-          const full=slots[i].length>1 && status===3
+          const {full,busy}=showStatus(item,show)
           return <button key={time} disabled={full} aria-pressed={!!selected&&sameShow(show,selected)}
             onClick={()=>onPick(show)}>
             <b>{time}</b>
             <small>{full?'Sold out':price(rate(item,show))}</small>
-            {!full&&status===1&&slots[i].length>1&&<span aria-label="Filling fast"/>}
+            {busy&&<span aria-label="Filling fast"/>}
           </button>
         })}</div>
       </section>)}

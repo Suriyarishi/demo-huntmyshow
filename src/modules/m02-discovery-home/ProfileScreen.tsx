@@ -11,7 +11,8 @@ interface ProfileScreenProps {
   onOpenGate: (kind: 'bookings' | 'wallet' | 'offers' | 'gifts' | 'help' | 'legal') => void;
 onShow:(s:Show)=>void;
 }
-import { ChevronRight, Gift, CircleHelp, Ticket, Wallet, Tag, FileText, UserRound, RotateCcw, LogOut } from 'lucide-react'
+import { ChevronRight, Gift, CircleHelp, ArrowUpRight, Wallet, Tag, FileText, UserRound, RotateCcw, LogOut } from 'lucide-react'
+import admission from '../../assets/passes/ticket.webp'
 import { CityButton, Heading, Loading, Page, Saved, type Show } from './Discovery'
 
 export function ProfileScreen(p:ProfileScreenProps){
@@ -20,7 +21,13 @@ export function ProfileScreen(p:ProfileScreenProps){
   return <Page><header className="m-header"><h1>Profile</h1><CityButton name={p.city.name} change={p.onChangeCity}/></header>
     <div className="m-account"><UserRound size={27}/><span><strong>{phone?'My account':'Guest'}</strong><small>{phone?'+91 •••••• '+phone.slice(-4):'Sign in to see your tickets'}</small></span>
       {!phone&&<button className="m-primary" onClick={p.onSignIn}>Sign in</button>}</div>
-    <button className="m-pass" onClick={()=>p.onOpenGate('bookings')}><Ticket size={28}/><span><strong>My bookings</strong><small>Tickets &amp; booking history</small></span><ChevronRight/></button>
+    <button className="m-pass" onClick={()=>p.onOpenGate('bookings')}>
+      <span><strong>My bookings</strong><small>Tickets &amp; booking history</small>
+        <em>View bookings <ArrowUpRight size={15}/></em>
+      </span>
+      <img src={admission} alt=""/>
+      <i aria-hidden="true"/>
+    </button>
     <Saved open={p.onShow}/>
     <Heading>Benefits</Heading>
     {([['wallet','Wallet',Wallet],['gifts','Gifts & transfers',Gift],['offers','Offers & coupons',Tag],['help','Help & support',CircleHelp],['legal','Terms & privacy',FileText]] as const).map(([key,title,Icon])=><div key={key}>

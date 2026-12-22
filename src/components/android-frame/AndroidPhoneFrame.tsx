@@ -93,7 +93,7 @@ export function AndroidPhoneFrame({
             {/* Status Bar (36px) */}
             <div
               className={`relative z-30 shrink-0 h-[38px] px-7 flex items-center justify-between text-[12px] font-semibold tracking-[-0.01em] select-none transition-colors ${
-                darkStatusBar ? 'text-white bg-[#04BB49]' : 'text-[#0E141B] bg-white/95 backdrop-blur-sm'
+                darkStatusBar ? 'text-white bg-[#042c23]' : 'text-[#0E141B] bg-[#caf5dc]'
               }`}
             >
               <span className="tabular-nums font-semibold" style={{ fontFamily: 'var(--font-mono)' }}>
@@ -145,14 +145,12 @@ export function AndroidPhoneFrame({
             {/* Android Navigation Gesture Pill Bar */}
             <div
               className={`relative z-30 shrink-0 h-[22px] flex items-center justify-center select-none ${
-                darkStatusBar ? 'bg-[#04BB49]' : 'bg-white'
+                darkStatusBar ? 'bg-[#f8fffa]' : 'bg-[#e6f8ee]'
               }`}
               aria-hidden="true"
             >
               <div
-                className={`w-[122px] h-[4.5px] rounded-full ${
-                  darkStatusBar ? 'bg-white/60' : 'bg-[#0E141B]/22'
-                }`}
+                className="w-[122px] h-[4.5px] rounded-full bg-[#0E141B]/30"
               />
             </div>
           </div>

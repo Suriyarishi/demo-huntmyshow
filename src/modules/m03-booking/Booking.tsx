@@ -2,8 +2,9 @@ import { cafeteria } from '../m04-food/menu'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Clock3, Minus, Plus, Ticket, X, Armchair, Check } from 'lucide-react'
 import type { UIPreviewState } from '../../types/huntmyshow'
-import { initialDraft, price, rate, sameShow, zone, limit, holdMs, type Draft, type Item, type Show, type Step } from './schedule'
+import { initialDraft, price, rate, seatInventory, availableCount, sameShow, zone, limit, holdMs, type Draft, type Item, type Show, type Step } from './schedule'
 import { ShowList } from './ShowList'
+import { SeatDates } from './SeatDates'
 import { SeatMap } from './SeatMap'
 import './booking.css'
 
@@ -55,7 +56,14 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
     requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}))
   }
   const [candidate,setCandidate]=useState<Show>(draft)
-  const {qty,seats,counts,until}=draft
+  // Only draft owns a hold. Comparing dates never writes a second reservation.
+  const [preview,setPreview]=useState<{date:string;seats:string[]}|null>(null)
+  const {qty,counts,until}=draft
+  const movieMap=screen==='C13'&&item.kind==='movie'
+  const seats=preview?.seats??draft.seats
+  const date=preview?.date??draft.date
+  const sold=seatInventory(item,{...draft,date})
+  const full=movieMap&&!availableCount(sold)
   const seconds=Math.max(0,Math.ceil((until-now)/1000))
   const expired=state==='expired'||(until>0&&!seconds)
   const unavailable=expired||state!=='default'
@@ -65,7 +73,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
   const passes=event?.category==='concert'?[base,base+800]:[base]
   const count=ga?counts[0]+counts[1]:seats.length
   const total=ga?passes.reduce((sum,p,i)=>sum+p*counts[i],0):seats.reduce((sum,s)=>sum+prices[zone(s[0])],0)
-  const ready=ga?count>0:count===qty
+  const ready=ga?count>0:!full&&count===qty&&seats.every(id=>!sold.has(id))
   const positions=seats.map(id=>Number(id.slice(1)))
   const split=seats.length>1 && (seats.some(s=>s[0]!==seats[0][0]) ||
     Math.max(...positions)-Math.min(...positions)+1!==seats.length ||
@@ -82,6 +90,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
   },[until,expired])
   useEffect(()=>{
     const restore=()=>{
+      setPreview(null)
       setPicker(null)
       setPanel(null)
     }
@@ -99,7 +108,27 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
     if(until&&until<=clock)return
     update({...changes,until:remaining?until||clock+holdMs:0})
   }
+  function previewDay(day:string) {
+    if(day===date)return
+    if(day===draft.date)return setPreview(null)
+    if(!draft.seats.length)return changeShow({...draft,date:day})
+    const taken=seatInventory(item,{...draft,date:day})
+    setPreview({date:day,seats:draft.seats.filter(id=>!taken.has(id))})
+  }
+  function acceptDay(){
+    const clock=Date.now()
+    setNow(clock)
+    if(!preview||!ready||until<=clock)return
+    // Start the new demo hold only after the user commits the new show.
+    update({...preview,until:clock+holdMs,food:undefined,foodPrices:undefined})
+    setPreview(null)
+  }
+  function openTimes(){
+    setCandidate({...draft,date})
+    setPanel('show')
+  }
   function changeShow(show:Show) {
+    setPreview(null)
     update({...show,food:undefined,foodPrices:undefined,seats:[],counts:[0,0],until:0})
     setPanel(null)
   }
@@ -116,6 +145,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
     next(cafeteria(item,draft) ? 'C15' : 'C17',draft)
   }
   function recover(){
+    setPreview(null)
     reset()
     setPanel(null)
     update({seats:[],counts:[0,0],until:0})
@@ -134,7 +164,8 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
         {until>0&&!expired?<strong className="clock" aria-label={'Demo hold, '+seconds+' seconds left'}><Clock3 size={14}/>{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,'0')}</strong>:
           <small className="sample">Demo</small>}
       </header>
-      <div className="scroll phone-scroll" key={state+expired}>
+      {movieMap&&!unavailable&&<SeatDates movie={item} draft={draft} date={date} onDate={previewDay} onTimes={openTimes}/>}
+      <div className={'scroll phone-scroll'+(movieMap?' movie-seating':'')} key={state+expired}>
         {unavailable?<div className="notice" role="status">
           <Ticket size={42} color="var(--primary)"/>
           <h2>{expired?'Selection expired':state==='sold_out'?'Sold out':state==='loading'?'Checking availability…':state==='empty'?'No shows available':'Availability changed'}</h2>
@@ -146,9 +177,9 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
           <ShowList openPicker={openPicker} item={item} city={city} value={draft} selected={quantity?draft:undefined}
             onFilter={update} onPick={s=>next(ga?'C14':'C12',{...draft,...s})}/>:
 <>
-            <div className="context"><div><b>{when(draft)}</b><p>{draft.venue}{!event&&' · '+draft.language+' · '+draft.format}</p></div>
+            {!movieMap&&<div className="context"><div><b>{when(draft)}</b><p>{draft.venue}{!event&&' · '+draft.language+' · '+draft.format}</p></div>
               {!fixed&&<button className="edit" onClick={()=>{setCandidate(draft);setPanel('show')}}>Change</button>}
-            </div>
+            </div>}
             {ga?<div className="pass-area">
               <div className="identity"><img src={item.posterUrl} alt=""/><div><h2>{item.title}</h2><p>Entry only · No assigned seats</p></div></div>
               <h3>How many passes?</h3><p>Up to {limit} in total</p>
@@ -160,20 +191,25 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
                   {d===1?<Plus size={16}/>:<Minus size={16}/>}</button>)}<b>{counts[i]}</b></div>
               </div>)}
               <div className="rules"><h4>Before you go</h4><p>{event?.ageAndEntryRules}</p><p>{event?.cancellationTerms}</p></div>
-            </div>:<SeatMap reducedMotion={reducedMotion} stage={stage} qty={qty} seats={seats} tiers={tiers} prices={prices}
-              edit={()=>setPanel('count')} select={s=>select({seats:s},s.length)}/>}
+            </div>:<SeatMap sold={sold} compare={preview?draft.seats:undefined} reducedMotion={reducedMotion} stage={stage} qty={qty} seats={seats} tiers={tiers} prices={prices}
+              edit={()=>setPanel('count')} select={s=>preview?setPreview({...preview,seats:s}):select({seats:s},s.length)}/>}
           </>}
       </div>
       {!unavailable&&!listing&&!quantity&&(
         <footer>
-          <div className="hint">{count>0?<><span className={split?'split':''}>{split?'Seats are separated.':ready?'Ticket subtotal · Fees excluded':ga?'5-min demo hold':'Tap a selected seat to remove it.'}</span><button onClick={()=>select({seats:[],counts:[0,0]},0)}>Clear</button></>:
+          <div className="hint">{preview?<><span>Held on {draft.date} · {draft.seats.join(', ')}{split&&<strong className="split"> · New seats are separated</strong>}</span>
+            <button onClick={()=>setPreview(null)}>Return</button></>:full?'Try a different time or date.':count>0?<><span className={split?'split':''}>{split?'Seats are separated.':ready?'Ticket subtotal · Fees excluded':ga?'5-min demo hold':'Tap a selected seat to remove it.'}</span><button onClick={()=>select({seats:[],counts:[0,0]},0)}>Clear</button></>:
             ga?'Choose a pass to see your subtotal.':qty>1&&qty<=4?'Tap a green group price or choose seats yourself.':qty>4?'Up to 4 seats together per side of the aisle.':'Tap an open seat to select it.'}</div>
           <div className="line">
             <div aria-live="polite">{!ga&&seats.length ? <div className="seat-stubs" aria-label={selection}>
                 {seats.map(id=><span key={id} data-stub={id}>{id}</span>)}
-              </div>:<small>{selection||'Per ticket'}</small>}
-              <b>{count?price(total):base?'From '+price(base):'Free'}</b></div>
-            <button className="action" disabled={!ready} onClick={continueBooking}>{ready?<>Continue <ArrowRight size={18}/></>:ga?'Add passes':count?'Pick '+(qty-count)+' more':'Select seats'}</button>
+              </div>:<small>{full?date:selection||'Per ticket'}</small>}
+              <b>{full?'Sold out':count?price(total):base?'From '+price(base):'Free'}</b></div>
+            {full?<button className="action" onClick={openTimes}>Other times</button>:
+              preview?<button className="action" disabled={!ready} onClick={acceptDay}>
+                {ready?'Use '+date.slice(4):'Pick '+(qty-count)+' more'}
+              </button>:
+            <button className="action" disabled={!ready} onClick={continueBooking}>{ready?<>Continue <ArrowRight size={18}/></>:ga?'Add passes':count?'Pick '+(qty-count)+' more' :'Select seats'}</button>}
           </div>
         </footer>)}
     </div>
@@ -186,9 +222,9 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
         <button key={i} aria-label={(i+1)+(i?' tickets':' ticket')} aria-pressed={!quantity&&qty===i+1} onClick={()=>chooseCount(i+1)}>{i+1}</button>)}</div>
       <div className="prices"><h4>Price per seat</h4>{tiers.map((t,i)=><div className="line" key={t}><span><Armchair size={17}/>{t}</span><b>{price(prices[i])}</b></div>)}</div>
     </Sheet>}
-    {showPanel&&panel==='show'&&<Sheet inactive={!!picker} label="Change show" close={close}>
-      <ShowList openPicker={openPicker} item={item} city={city} selected={draft} value={candidate} onFilter={f=>setCandidate({...candidate,...f})}
-        onPick={s=>{if(sameShow(s,draft))return close(); if(!count)return changeShow(s);setCandidate(s);setPanel('confirm')}}/>
+    {showPanel&&panel==='show'&&<Sheet inactive={!!picker} label={movieMap?date+' · Showtimes':'Change show'} close={close}>
+      <ShowList fixedDate={movieMap} openPicker={openPicker} item={item} city={city} selected={{...draft,date}} value={candidate} onFilter={f=>setCandidate({...candidate,...f})}
+        onPick={s=>{if(sameShow(s,{...draft,date}))return close(); if(!(ga?count:draft.seats.length))return changeShow(s);setCandidate(s);setPanel('confirm')}}/>
     </Sheet>}
     {showPanel&&picker&&item.kind==='movie'&&
       <Sheet label={picker==='language'?'Choose language':'Choose format'} close={closePicker}>
@@ -209,7 +245,7 @@ export function Booking({reducedMotion,screen,item,city,state,next,back,reset}:P
       </Sheet>}
     {showPanel&&panel==='confirm'&&<Sheet label="Switch shows?" close={close}>
       <div className="qty-card"><strong>{when(candidate)}</strong><p>{candidate.venue} · {candidate.language} {candidate.format}</p></div>
-      <p className="instruction">Switching releases {selection}. Your current selection stays if you cancel.</p>
+      <p className="instruction">Switching releases {ga?selection:draft.seats.join(', ')}. Your current selection stays if you cancel.</p>
       <div className="confirm"><button className="action" onClick={()=>changeShow(candidate)}>Switch and release</button><button className="edit" onClick={close}>Keep current show</button></div>
     </Sheet>}
   </div>

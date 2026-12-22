@@ -155,7 +155,7 @@ export const SCREEN_META: Record<
       { law: 'Fitts’s Law', applied: 'Sticky 50px Hunt Green "Book Tickets" CTA anchored in the bottom thumb zone.' },
       { law: 'Progressive Disclosure', applied: 'Read the synopsis before opening offers or picking a show.' },
     ],
-    benchmarkNote: 'Film artwork and title share a single header.',
+    benchmarkNote: 'A scrollable poster opens a concept preview. Rating, cast, reviews, gallery and similar movies follow.',
   },
   C07: {
     id: 'C07',

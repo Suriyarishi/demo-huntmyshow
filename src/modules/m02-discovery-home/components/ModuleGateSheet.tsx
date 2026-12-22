@@ -27,7 +27,7 @@ export function ModuleGateSheet({
   return (
     <AnimatePresence>
       {gate && (
-        <div className="absolute inset-0 z-50 flex flex-col justify-end">
+        <div data-gate-open className="absolute inset-0 z-50 flex flex-col justify-end">
           <motion.button
             type="button"
             aria-label="Close preview notice"

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 168" fill="none">
+<defs>
+ <linearGradient id="ice" x1=".2" y1="0" x2=".76" y2="1"><stop stop-color="#fff"/><stop offset=".23" stop-color="#b8ffdd"/><stop offset=".5" stop-color="#66eeb7"/><stop offset="1" stop-color="#00835a"/></linearGradient>
+ <linearGradient id="foil" x1="0" y1="0" x2=".94" y2=".8"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b6ffe0"/><stop offset=".52" stop-color="#88edbc"/><stop offset=".87" stop-color="#e5fff8"/><stop offset="1" stop-color="#84f2c8"/></linearGradient>
+ <linearGradient id="emerald" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#cbffe2"/><stop offset=".35" stop-color="#5affb7"/><stop offset=".82" stop-color="#04bb49"/><stop offset="1" stop-color="#008852"/></linearGradient>
+ <radialGradient id="orb" cx=".28" cy=".16" r=".85"><stop stop-color="#bafee3"/><stop offset=".27" stop-color="#4bd9ae"/><stop offset=".83" stop-color="#0aa575"/><stop offset="1" stop-color="#065536"/></radialGradient>
+ <radialGradient id="pool"><stop stop-color="#e4ffff"/><stop offset="1" stop-color="#73ffcb" stop-opacity="0"/></radialGradient>
+ <path id="star" d="M0-8Q1-1 7 0 1 1 0 8-1 1-7 0-1-1 0-8" fill="white"/>
+ <path id="stub" d="M-48-22Q-48-31-39-31H39Q48-31 48-22V-9A9 9 0 0 0 48 9V22Q48 31 39 31H-39Q-48 31-48 22V9A9 9 0 0 0-48-9Z"/>
+ <path id="pin" d="M0 45C-10 26-33 9-33-10A33 33 0 0 1 33-10C33 9 10 26 0 45Z" fill="url(#orb)" stroke="url(#ice)" stroke-width="2"/>
+</defs>
+<ellipse cx="170" cy="139" rx="140" ry="21" stroke="#9fffcf" stroke-opacity=".55"/>
+<ellipse cx="170" cy="139" rx="103" ry="14" fill="url(#pool)"/>
+<ellipse cx="170" cy="139" rx="79" ry="10" stroke="#beffdf" stroke-opacity=".45"/>
+<use href="#star" x="94" y="44"/><use href="#star" x="234" y="117"/><use href="#star" x="236" y="24"/>
+<g transform="translate(54 79) scale(.8)"><use href="#pin"/>
+<g transform="translate(0 -10) rotate(-24)"><rect x="-9" y="-21" width="18" height="30" rx="9" fill="url(#foil)"/><path d="M-15-5V-1A15 15 0 0 0 15-1V-5M0 14V21M-8 21H8" stroke="white" stroke-width="4" stroke-linecap="round"/></g></g>
+<g transform="translate(286 72) scale(.82)"><use href="#pin"/>
+<g transform="rotate(13)"><path d="M-17-17L-12 11H12L17-17Z" fill="url(#foil)"/><path d="M-10-15L-7 10M0-15V10M10-15L7 10" stroke="#0ea971" stroke-width="5"/><g fill="#fff0c2"><circle cx="-12" cy="-19" r="7"/><circle cy="-24" r="9"/><circle cx="11" cy="-18" r="8"/></g><circle cx="-3" cy="-16" r="7" fill="white"/></g></g>
+<g transform="translate(171 72) rotate(14)"><use href="#stub" fill="url(#foil)" transform="translate(1 -10)"/></g>
+<g transform="translate(170 77) rotate(-13) scale(1.25)"><use href="#stub" fill="#07593c" y="4"/><use href="#stub" fill="url(#emerald)" stroke="#bfffe9"/>
+<path d="M22-30V30" stroke="#006b64" stroke-width="2.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+<path d="M-23-12Q-23-17-18-14L2-2Q5 0 2 2L-18 14Q-23 17-23 12Z" fill="#006054" transform="translate(0 2)"/>
+<path d="M-23-12Q-23-17-18-14L2-2Q5 0 2 2L-18 14Q-23 17-23 12Z" fill="white"/></g>
+<use href="#star" x="112" y="63"/><use href="#star" x="202" y="103"/>
+</svg>

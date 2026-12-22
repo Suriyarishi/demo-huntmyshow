@@ -2,6 +2,7 @@ import { ArrowUpRight, ChevronRight } from 'lucide-react'
 import { getVenueById, type CatalogEvent } from '../../data/catalogM2'
 import type { EventCategory } from '../../types/huntmyshow'
 import { Heading, Row, Saved, clean, eventDate, events, films, locality, price, shortTitle, when, type Show } from './Discovery'
+import blooms from '../../assets/passes/blooms.webp'
 import cinema from '../../assets/lineup/cinema.webp'
 import arena from '../../assets/lineup/arena.webp'
 import theatre from '../../assets/lineup/theatre.webp'
@@ -25,7 +26,10 @@ const stage = picks('ev-anjali','ev-theatre-stage')
 const free = events.find(e => e.startingPrice===0)
 const upcoming = films.filter(f => f.status==='upcoming')
 const playing = films.filter(f => f.status==='now_showing')
-const languages = ['Tamil','Hindi','Telugu','Malayalam','Kannada','English']
+const languages = [
+  ['Tamil','தமிழ்','ta'],['Hindi','हिन्दी','hi'],['Telugu','తెలుగు','te'],
+  ['Malayalam','മലയാളം','ml'],['Kannada','ಕನ್ನಡ','kn'],['English','Aa','en']
+]
 const locations = [
   {id:'v-inox-metro',image:cinema},
   {id:'v-emerald-arena',image:arena},
@@ -35,7 +39,7 @@ const locations = [
 export function HomeCollections({city,open,movies,browse,venues}:Props) {
   return <>
     <Saved open={open}/>
-    <section className="weekend-guide">
+    <section className="weekend-guide ticket-band">
       <Heading more={()=>browse(undefined,{date:'26–27 Dec'})}>Next weekend</Heading>
       <div className="m-track phone-scroll" data-track="weekend">
         {weekend.map(e=>
@@ -66,16 +70,18 @@ export function HomeCollections({city,open,movies,browse,venues}:Props) {
     </div>
     <Heading>Movies by language</Heading>
     <div className="language-grid">
-      {languages.map(lang=>{
+      {languages.map(([lang,word,code])=>{
         const count=playing.filter(f=>f.languages.includes(lang)).length
         return count>0 && <button key={lang} onClick={()=>movies({lang})}>
-          <b>{lang}</b><small>{count} {count===1?'film':'films'}</small>
+          <span aria-hidden="true" lang={code}>{word}</span><b>{lang}</b><small>{count} {count===1?'film':'films'}</small>
           <ChevronRight size={14}/>
         </button>
       })}
     </div>
     {free && <button className="free-pick" onClick={()=>open(free)}>
-      <img src={free.posterUrl} alt=""/>
+      <img className="garden-scene" src={free.posterUrl} alt=""/>
+      <img className="garden-blooms" src={blooms} alt=""/>
+      <i className="garden-edge" aria-hidden="true"/>
       <span><b>Free entry</b><strong>{shortTitle(free)}</strong>
         <small>{eventDate(free)}</small>
         <em>View details <ArrowUpRight size={15}/></em>

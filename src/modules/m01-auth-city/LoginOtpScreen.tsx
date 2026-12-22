@@ -10,7 +10,7 @@ import {
   ShieldCheck,
   Ticket,
 } from 'lucide-react';
-import { OtpShield3D } from '../../components/vectors3d/Module1Vectors';
+import spotlight from '../../assets/spotlight.svg'
 import { HuntButton, SkeletonBlock } from '../../components/design-system/Primitives';
 import type { UIPreviewState } from '../../types/huntmyshow';
 
@@ -171,7 +171,7 @@ export function LoginOtpScreen({ otpOpen,onStep,
   }
 
   return (
-    <div className="flex-1 flex flex-col bg-white relative overflow-hidden">
+    <div className="auth-sky flex-1 flex flex-col relative overflow-hidden">
       {/* Top Bar */}
       <header className="px-4 pt-3 pb-2 flex items-center justify-between">
         <button
@@ -206,7 +206,8 @@ export function LoginOtpScreen({ otpOpen,onStep,
         </div>
       </header>
 
-      <div className="flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-4 flex flex-col">
+      <div className="flex-1 overflow-y-auto phone-scroll px-5 pt-2 pb-4 flex flex-col auth-body">
+        <div className="auth-show"><img src={spotlight} alt="" className="auth-art" /></div>
         {/* Contextual Banner when opened at Checkout */}
         {contextMode === 'checkout_gate' && (
           <div className="mb-4 p-3 rounded-[14px] bg-[#E9FBF0] border border-[#9EEBB9] flex items-center gap-2.5">
@@ -224,11 +225,7 @@ export function LoginOtpScreen({ otpOpen,onStep,
           </div>
         )}
 
-        {/* Hero 3D Studio Render — floats cleanly on pure white */}
         <div className="flex flex-col items-center text-center mt-1 mb-5">
-          <div className="mb-3 flex items-center justify-center">
-            <OtpShield3D size={142} reducedMotion={reducedMotion} />
-          </div>
           <h1
             className="text-[22px] leading-[28px] font-bold tracking-[-0.02em] text-[#0E141B]"
             style={{ fontFamily: 'var(--font-display)' }}

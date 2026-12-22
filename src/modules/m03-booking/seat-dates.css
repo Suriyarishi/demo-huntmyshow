@@ -1,0 +1,62 @@
+/* Keep the calendar in reach when the lower seating tiers are in view. */
+.booking .seat-dates {
+  flex:none;padding:6px var(--pad) 8px;
+  background:linear-gradient(132deg,#ffffffa1,#f6fff987 52%,#ddf8e991);
+  border-bottom:1px solid #a2d4b75e;box-shadow:0 4px 12px #12412906;
+}
+.seat-dates .show-place>div{min-width:0}
+.seat-dates .show-place b{display:block;font:800 14px var(--font-display);letter-spacing:-.35px}
+.seat-dates .show-place p {font-size:12px;margin-top:3px;color:#375547}
+.booking .time-menu {
+  flex:none;gap:5px;padding-inline:13px;min-height:42px;letter-spacing:-.2px;
+  color:#095931;background:#fff;border:1px solid #bfe8d1;border-radius:22px;box-shadow:0 2px 7px #09352008
+}
+.booking .day-caption {margin:6px 0 6px;font-size:12px}
+.day-caption b,.day-caption span {display:inline-flex;align-items:center;gap:5px}
+.day-caption b {font-weight:750}
+.day-caption span {font-weight:650;color:#365744;font-size:11.5px}
+.day-caption svg {color:#04783c}
+.seat-week {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.booking .seat-week button {
+  position:relative;isolation:isolate;flex-direction:column;gap:2px;padding:5px 0;
+  background:linear-gradient(150deg,#fff,#f4fff9);color:#3a5349;font-size:11px;
+  border-radius:13px;box-shadow:inset 0 0 0 1px #cce5d8;line-height:1.25;font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.seat-week b {font:800 18px/1.15 var(--font-display);color:#0b261e;letter-spacing:-.6px}
+.seat-week em {
+  font-style:normal;font-size:10.5px;font-weight:750;min-width:72%;padding-top:4px;margin-top:1px;
+  border-top:1px dashed #90bca7;color:#076235;
+}
+.booking .seat-week button[data-full=true]:not([aria-pressed=true]) {background:#eef3f0;color:#60726b}
+.booking .seat-week button[data-full=true] em {color:#894518}
+.booking .seat-week button[aria-pressed=true] {
+  background:var(--primary);color:var(--color-on-primary);font-weight:750;text-shadow:0 1px 1px #014d1e55;box-shadow:inset 0 1px 0 #ffffff77;
+  mask:radial-gradient(circle at 0 calc(100% - 23px),transparent 2.4px,#000 3.3px) left/51% 100% no-repeat,
+       radial-gradient(circle at 100% calc(100% - 23px),transparent 2.4px,#000 3.3px) right/51% 100% no-repeat;
+}
+.seat-week button[aria-pressed=true] b {color:inherit}
+.booking .seat-week button[aria-pressed=true] em {color:inherit;border-color:#ffffffbd}
+.booking .seat-week button:focus-visible {outline:2px solid #003e22;outline-offset:-3px}
+.movie-seating .seat-area>.line:first-child {min-height:42px}
+.booking .movie-seating .seat-area>.line:first-child h3 {font-size:16px}
+.booking .row button[data-missing=true] {border:1px dashed #9b582b;color:#76380f;background:#fff1d9;font-weight:800}
+.booking .movie-seating .tier>.line {min-height:36px}
+.booking .movie-seating .stage {margin-top:6px;padding-top:6px}
+.booking .movie-seating .row button {min-height:34px}
+.booking .movie-seating .enlarged .row button {min-height:48px}
+.booking .movie-seating+footer .hint span {line-height:1.4}
+.booking .movie-seating+footer .hint button {flex:none}
+@container(max-width:370px) {
+  .booking .seat-dates {--pad:12px}
+  .booking .seat-week {gap:4px}
+  .booking .time-menu {font-size:12px;padding-inline:9px}
+  .seat-dates .show-place b {font-size:13px}
+  .booking .seat-week button {font-size:10px;border-radius:10px}
+  .booking .day-caption span {font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-still=false] .seat-week [aria-pressed=true] {animation:day-stamp .25s ease-out}
+  [data-still=false] .movie-seating .row button {transition:background-color .18s,color .18s,border-color .18s}
+  @keyframes day-stamp {from {transform:translateY(3px) scale(.95)} 60%{transform:translateY(-2px)}}
+}

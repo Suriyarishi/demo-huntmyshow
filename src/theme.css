@@ -1,0 +1,93 @@
+/* The routed screen owns the light. Surfaces and cards sit above it. */
+.hms-scene {
+  --hms-sky:#caf5dc;
+  --hms-light:linear-gradient(125deg,#d6f5e2,#f2fff8 57%,#bcefd2);
+  --hms-night:radial-gradient(ellipse at 76% 136%,#38d590 0%,transparent 55%),linear-gradient(114deg,#042c23,#056442);
+  --hms-glass:linear-gradient(110deg,transparent 47%,#ffffff50 47.2%,transparent 72%),
+    linear-gradient(58deg,transparent 56%,#ffffff54 56.2%,transparent 80%);
+  --hms-canvas:var(--hms-glass),
+    radial-gradient(ellipse 78% 32% at 98% 12%,#68dfab99,transparent 85%),
+    radial-gradient(ellipse 86% 34% at 0 82%,#a3eccb70,transparent 82%),
+    linear-gradient(170deg,var(--hms-sky),#e7faef 22%,#f9fefa 50%,#effbf4 90%,#ccf1db);
+  background:var(--hms-canvas);
+  position:relative;
+  isolation:isolate;
+}
+.hms-scene :is(.m2,.booking,.welcome,.discover-loading,.booking .review,.summary-page),
+.hms-scene[data-screen=C03]>.bg-white,.hms-scene[data-screen=C02]>.bg-white {background:transparent}
+.hms-scene :is(.m2,.booking){--line:#c6e4d3;--muted:#3d554b}
+.hms-scene[data-screen=C01]>.text-white {background:var(--hms-night)}
+.hms-scene .welcome .reel-art img {mix-blend-mode:multiply}
+.auth-sky {background:#042c23}
+.auth-sky header>button,.auth-sky header>button:hover {background:#ffffff22;color:white}
+.auth-body {background:linear-gradient(#e1f8eb,#f4fff8 65%,#fff);padding-top:0}
+.auth-body>* {flex:none}
+.auth-show {background:radial-gradient(ellipse at 50% 87%,#40e798,#04764e 42%,#042c23 80%);margin:0 -20px 17px;position:relative;padding-bottom:42px}
+.auth-show::after {content:'';position:absolute;inset:auto 0 0;height:30px;border-radius:32px 32px 0 0;background:#e1f8eb}
+.auth-art {width:90%;max-height:184px;display:block;margin:auto}
+@media(prefers-reduced-motion:no-preference) {
+ .hms-scene[data-still=false] .auth-art {animation:auth-float 3.5s ease-in-out alternate 2}
+ @keyframes auth-float {to {transform:translateY(-6px) rotate(-1deg)}}
+}
+.hms-scene .m-search {background:linear-gradient(#caf5dc,#e8f9f0)}
+.hms-scene .m-finder,.hms-scene .m-suggest button,.hms-scene .m-filters>button:not(.m-clear,[aria-pressed=true]),
+.hms-scene .booking .filters button,.hms-scene .booking header button,.hms-scene .booking .dates button:not([aria-pressed=true]),
+.hms-scene .food .food-tabs button[aria-pressed=false] {background:#ffffffeb;box-shadow:0 3px 10px #0b75440a}
+.hms-scene .m-header>img {mix-blend-mode:multiply}
+.hms-scene .m-promo,.hms-scene .booking .qty-card,.hms-scene .booking .context,.hms-scene .food .bag-context {
+  background:var(--hms-glass),var(--hms-light);border:1px solid #ffffffc9;box-shadow:0 3px 10px #144e360a;
+}
+.hms-scene .weekend-guide,.hms-scene .m-pass {background:var(--hms-night);color:white}
+.hms-scene .weekend-guide .m-heading button,.hms-scene .m-pass small {color:#ecfff4}
+.hms-scene .weekend-guide .m-heading h2:after {content:'✦';font-weight:400;color:#84f1ac;margin-left:8px}
+.hms-scene .booking header {background:transparent}
+.hms-scene .booking .shows {background:#e3f9ed91;border-color:var(--line)}
+.hms-scene .booking :is(.shows section,.pass,.summary-panel,.ticket-detail) {box-shadow:0 4px 16px #12523909;border-color:#c5e6d770}
+.hms-scene .booking .stage {background:linear-gradient(#93ecc5,transparent);border-color:#35a273}
+.hms-scene .booking .sheet,.hms-scene .m-picker>div {background:linear-gradient(#def7e8,#fff 70%)}
+.hms-scene .booking .sheet-head {background:#def7e8}
+.hms-scene .booking .food-tabs {background:#def8ebf2;backdrop-filter:blur(14px)}
+.hms-scene .food .feature {background:radial-gradient(ellipse at 78% 60%,white 15%,transparent 57%),linear-gradient(116deg,#b7f4cf,#75e6b5);border:1px solid white}
+.hms-scene .food .feature :is(h2,p,.eyebrow) {color:#103b2a}
+.hms-scene .food .feature:before {box-shadow:0 0 0 17px #fff3,0 0 0 32px #fff4}
+.hms-scene .food .ticket-detail .tear:before,.hms-scene .food .ticket-detail .tear:after{background:#dbf6e7}
+
+/* Actual negative space. Each notch reveals whatever is underneath the ticket. */
+.hms-scene .ticket-band {
+  position:relative;
+  padding-block:16px 29px;
+  mask:
+    radial-gradient(circle at 50% 0,transparent 3.2px,#000 4px) top / 14px 6px repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 11px) no-repeat,
+    radial-gradient(circle at 50% 100%,transparent 3.2px,#000 4px) bottom / 14px 6px repeat-x;
+}
+.ticket-band:before,.ticket-band:after {
+  content:'';position:absolute;left:0;right:0;top:6px;height:6px;pointer-events:none;
+  background:repeating-linear-gradient(121deg,#a8ffc966 0 3px,transparent 3px 8px)
+}
+.ticket-band:after {top:auto;bottom:6px;transform:scaleX(-1)}
+.hms-scene :is(.ticket-card,.weekend-guide .m-track button,.opening-soon button,.food .feature,.cine-offer,.m-promo,.booking .qty-card,.booking .bag-context) {
+  --cut:8px;
+  --fold:50%;
+  mask:radial-gradient(circle at left var(--fold),transparent calc(var(--cut) - .7px),#000 var(--cut)) left / 51% 100% no-repeat,
+       radial-gradient(circle at right var(--fold),transparent calc(var(--cut) - .7px),#000 var(--cut)) right / 51% 100% no-repeat;
+}
+.hms-scene :is(.weekend-guide .m-track button,.opening-soon button) {
+  --fold:54%;--cut:9px;
+}
+.weekend-guide .m-track button:before,.opening-soon button:before {
+  content:'';position:absolute;left:12px;right:12px;top:var(--fold);height:1px;
+  background:repeating-linear-gradient(to right,#fffc 0 4px,transparent 4px 8px);
+  pointer-events:none;
+}
+.hms-scene .opening-soon button {--fold:40%;--cut:7px}
+.hms-scene :is(.m-pass,.free-pick){
+  --stub:calc(100% - 64px);
+  mask:radial-gradient(circle at var(--stub) top,transparent 8px,#000 9px) top / 100% 51% no-repeat,
+       radial-gradient(circle at var(--stub) bottom,transparent 8px,#000 9px) bottom / 100% 51% no-repeat;
+}
+.hms-scene :is(.m-promo,.cine-offer) {position:relative}
+.hms-scene :is(.m-promo,.cine-offer):after {
+  content:'';position:absolute;inset:0 15px auto;height:5px;
+  background:repeating-linear-gradient(120deg,currentColor 0 2px,transparent 2px 6px);opacity:.14
+}

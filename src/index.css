@@ -6,6 +6,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-hunt-green: #04BB49;
+  --color-on-primary: #FFFFFF;
   --color-hunt-green-hover: #039E3E;
   --color-hunt-green-press: #028534;
   --color-hunt-green-text: #037E32;
@@ -39,8 +40,8 @@
   background-color: #EFF2F5;
   background-image:
     radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.92), transparent 65%),
-    radial-gradient(circle at 20% 80%, rgba(4, 187, 73, 0.06), transparent 40%),
-    radial-gradient(circle at 85% 30%, rgba(4, 187, 73, 0.05), transparent 36%),
+    radial-gradient(circle at 20% 80%, rgba(50, 196, 113, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(74, 204, 142, 0.16), transparent 36%),
     radial-gradient(rgba(14, 20, 27, 0.06) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
 }
@@ -122,7 +123,7 @@
 button { cursor:pointer }
 button:focus-visible { outline:3px solid #036631; outline-offset:2px }
 .hunt-cta-primary:not(:disabled) {
-  background:var(--color-hunt-green); color:white; font-weight:700;
+  background:var(--color-hunt-green); color:var(--color-on-primary); font-weight:700;
   text-shadow:0 1px 1px rgb(1 77 30 / 30%); box-shadow:0 5px 12px -6px #04673555;
 }
 @media (hover:hover) {

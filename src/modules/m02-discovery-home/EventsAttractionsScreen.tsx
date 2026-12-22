@@ -10,6 +10,7 @@ interface EventsScreenProps {
  reset:()=>void;
 }
 import { useEntryState } from '../../useEntryState'
+import { CategoryRail } from './CategoryRail'
 import { Choice } from './Choices'
 import { CityButton, Empty, Loading, Page, Sample, locality, categories, eventDate, events, price, shortTitle, when } from './Discovery'
 
@@ -18,7 +19,9 @@ const recurring=(e:CatalogEvent)=>e.category==='museum'||e.category==='governmen
 const dayOfMonth=(e:CatalogEvent)=>Number(e.dateLabel.match(/(\d+) Dec/)?.[1]??20)
 
 export function EventsAttractionsScreen(p:EventsScreenProps){
-  const labels=Object.values(categories).map(c=>c.label)
+  const options = [['All','picks','All'],...Object.entries(categories).map(([key,value])=>[
+    value.shortLabel, key==='government_public'?'public':key==='other'?'events':key,value.label
+  ] as const)] as const
   const [cat,setCat]=useEntryState('category',p.initialCategory&&p.initialCategory!=='all'?categories[p.initialCategory].label:'All')
   const [date,setDate]=useEntryState('date','All')
   const [cost,setCost]=useEntryState('price','All')
@@ -30,8 +33,8 @@ export function EventsAttractionsScreen(p:EventsScreenProps){
     (cost==='All'||(cost==='Free'?e.startingPrice===0:cost==='Under ₹500'?e.startingPrice<500:e.startingPrice>=500)))
     .sort((a,b)=>dayOfMonth(a)-dayOfMonth(b))
   return <Page><header className="m-header"><h1>Events</h1><CityButton name={p.city.name} change={p.onChangeCity}/></header>
+    <CategoryRail items={options} selected={options.findIndex(item=>item[2]===cat)} onPick={i=>setCat(options[i][2])} still={p.reducedMotion}/>
     <div className="m-filters">
-      <Choice label="Category" value={cat} options={labels} choose={setCat}/>
       <Choice label="Date" value={date} options={['Today','26–27 Dec','31 Dec']} choose={setDate}/>
       <Choice label="Price" value={cost} options={['Free','Under ₹500','₹500+']} choose={setCost}/>
     </div>

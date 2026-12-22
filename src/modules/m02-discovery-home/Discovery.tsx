@@ -19,9 +19,10 @@ export const when = (e:CatalogEvent)=>e.admissionWindow.split(' · ').pop()!.rep
 export function Loading(){
   return <div role="status" aria-label="Loading" className="discover-loading"><i/><i/><i/><i/></div>
 }
-export function Page({children,dock=true}:{children:ReactNode;dock?:boolean}){
+export function Page({children,dock=true,standby=false}:{children:ReactNode;dock?:boolean;standby?:boolean}){
   const scroll=useRef<HTMLDivElement>(null)
   useLayoutEffect(()=>{
+    if(standby)return
     const el=scroll.current!
     const entry=location.href
     const tracks=[el,...el.querySelectorAll<HTMLElement>('[data-track]')]
@@ -31,7 +32,7 @@ export function Page({children,dock=true}:{children:ReactNode;dock?:boolean}){
     }
     tracks.forEach(t=>{
       if(t===el)t.scrollTop=restore?.y||0
-      else t.scrollLeft=restore?.[t.dataset.track!]||0
+      else if(restore?.[t.dataset.track!] != null)t.scrollLeft=restore[t.dataset.track!]
       t.addEventListener('scroll',remember)
     })
     // Save even if the user taps before the browser dispatches the last scroll event.
@@ -40,7 +41,7 @@ export function Page({children,dock=true}:{children:ReactNode;dock?:boolean}){
       el.removeEventListener('click',remember,true)
       tracks.forEach(t=>t.removeEventListener('scroll',remember))
     }
-  },[])
+  },[standby])
   return <div ref={scroll} className={'m2 phone-scroll '+(dock?'with-dock':'')}>{children}</div>
 }
 export function CityButton({name,change}:{name:string;change:()=>void}){
