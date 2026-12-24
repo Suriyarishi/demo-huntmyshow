@@ -25,7 +25,7 @@ export function Sheet({children,close,label,inactive=false}:{inactive?:boolean;c
       className="sheet phone-scroll" onKeyDown={e=>{
         if(e.key==='Escape') close()
         if(e.key==='Tab') {
-          const els=panel.current!.querySelectorAll<HTMLElement>('button:enabled,select')
+          const els=panel.current!.querySelectorAll<HTMLElement>('button:enabled,select,input:enabled')
           const last=els[els.length-1]
           if(e.shiftKey && (document.activeElement===els[0]||document.activeElement===panel.current)){e.preventDefault();last.focus()}
           else if(!e.shiftKey && document.activeElement===last){e.preventDefault();els[0].focus()}

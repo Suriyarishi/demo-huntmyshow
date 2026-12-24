@@ -33,7 +33,8 @@ export type UIPreviewState =
   | 'sold_out'
   | 'permission_denied'
   | 'price_changed'
-  | 'expired';
+  | 'expired'
+  | 'applied' | 'pending' | 'received' | 'success' | 'failed' | 'cancelled' | 'insufficient' | 'used';
 
 export type BottomTabId = 'home' | 'movies' | 'events' | 'bookings' | 'profile';
 
@@ -199,7 +200,8 @@ export type GiftTransferState =
   | 'pending_acceptance'
   | 'accepted_transferred'
   | 'declined'
-  | 'expired';
+  | 'expired'
+  | 'applied' | 'pending' | 'received' | 'success' | 'failed' | 'cancelled' | 'insufficient' | 'used';
 
 export interface DigitalTicket {
   ticketId: string;

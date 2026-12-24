@@ -7,6 +7,14 @@ const paths = {
   C05:'/movies', C06:'/movies/', C07:'/events', C08:'/events/', C09:'/search', C10:'/profile',
   C11:'/showtimes/', C12:'/ticket-quantity/', C13:'/seat-map/', C14:'/passes/',
   C15:'/food-menu/', C16:'/food-cart/', C17:'/booking-summary/',
+  C18:'/offers/',
+  C19:'/checkout/',
+  C20:'/payment-status/',
+  C21:'/booking-confirmed/',
+  C22:'/wallet/',
+  C23:'/wallet/recharge/',
+  C24:'/wallet/payment/',
+  C25:'/coupon-reward/',
 } as const
 
 export const studio = location.pathname === '/prototype'
@@ -24,7 +32,7 @@ export function readScreen() {
   }
   const movie = ILLUSTRATIVE_MOVIES.find(m => path === paths.C06 + m.id)
   const event = ILLUSTRATIVE_EVENTS.find(e => path === paths.C08 + e.id)
-  for (const screen of ['C11','C12','C13','C14','C15','C16','C17'] as const) {
+  for (const screen of ['C11','C12','C13','C14','C15','C16','C17', 'C18', 'C19', 'C20', 'C21', 'C23', 'C24', 'C22', 'C25'] as const) {
     const prefix = paths[screen]
     if (!path.startsWith(prefix)) continue
     const id = path.slice(prefix.length)

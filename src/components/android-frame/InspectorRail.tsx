@@ -16,7 +16,7 @@ import type { ScreenId, UIPreviewState } from '../../types/huntmyshow';
 
 export type ActiveAppScreen =
   | 'C01' | 'C02' | 'C03'
-  | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10' | 'C11' | 'C12' | 'C13' | 'C14' | 'C15' | 'C16' | 'C17';
+  | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10' | 'C11' | 'C12' | 'C13' | 'C14' | 'C15' | 'C16' | 'C17' | 'C18' | 'C19' | 'C20' | 'C21' | 'C22' | 'C23' | 'C24' | 'C25';
 
 const STATE_LABELS: Record<UIPreviewState, string> = {
   default: 'Default',
@@ -27,6 +27,15 @@ const STATE_LABELS: Record<UIPreviewState, string> = {
   price_changed: 'Price Change',
   permission_denied: 'No GPS',
   expired: 'Expired',
+  applied: 'Applied',
+  pending: 'Pending',
+  received: 'Paid · Verifying',
+  success: 'Success',
+  failed: 'Failed',
+  cancelled: 'Cancelled',
+  insufficient: 'Low Balance',
+  used: 'Used',
+
 };
 
 interface InspectorRailProps {
@@ -54,10 +63,21 @@ const M1_SCREENS: { id: ActiveAppScreen; label: string }[] = [
   { id: 'C03', label: 'City Selection' },
 ];
 
+const M5_SCREENS: { id: ActiveAppScreen; label: string }[] = [
+  { id: 'C17', label: 'Booking Summary' },
+  { id: 'C18', label: 'Offers & Coupons' },
+  { id: 'C19', label: 'Checkout' },
+  { id: 'C20', label: 'Payment Status' },
+  { id: 'C21', label: 'Booking Confirmed' },
+  { id: 'C22', label: 'Hunt Wallet' },
+  { id: 'C23', label: 'Add Money' },
+  { id: 'C24', label: 'Wallet Payment' },
+  { id: 'C25', label: 'Your Reward' },
+];
+
 const M4_SCREENS: { id: ActiveAppScreen; label: string }[] = [
   { id: 'C15', label: 'Food & Drinks' },
   { id: 'C16', label: 'Food Cart' },
-  { id: 'C17', label: 'Booking Summary' },
 ];
 
 const M3_SCREENS: { id: ActiveAppScreen; label: string }[] = [
@@ -193,14 +213,37 @@ export function InspectorRail({
 
       {/* Scrollable Inspector Controls */}
       <div className="flex-1 min-h-0 overflow-y-auto rail-scroll px-5 py-4 space-y-5">
+        {/* Module 5 Live Screens */}
+        <section>
+          <div className="flex items-center justify-between mb-2">
+            <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#037E32]">
+              Module 5 · Checkout
+            </h2>
+            <span className="px-2 py-0.5 rounded-full bg-[#E9FBF0] text-[#026E2B] text-[10px] font-bold">
+              C17–C25
+            </span>
+          </div>
+          <div className="space-y-1">
+            {M5_SCREENS.map((s) => (
+              <ScreenRow
+                key={s.id}
+                id={s.id}
+                label={s.label}
+                active={activeScreen === s.id}
+                onClick={() => onSelectScreen(s.id)}
+              />
+            ))}
+          </div>
+        </section>
+
         {/* Module 4 Live Screens */}
         <section>
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#037E32]">
-              Module 4 · Food (New)
+              Module 4 · Food
             </h2>
             <span className="px-2 py-0.5 rounded-full bg-[#E9FBF0] text-[#026E2B] text-[10px] font-bold">
-              C15–C17
+              C15–C16
             </span>
           </div>
           <div className="space-y-1">

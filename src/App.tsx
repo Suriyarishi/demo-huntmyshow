@@ -1,3 +1,5 @@
+import { latestBooking, resetCheckout } from './modules/m05-checkout/model'
+import { Checkout, isCheckout } from './modules/m05-checkout/Checkout'
 import { FoodFlow } from './modules/m04-food/FoodFlow'
 import { Booking } from './modules/m03-booking/Booking'
 import {studio, readCity, readScreen, screenPath} from './routes';
@@ -186,7 +188,7 @@ export function App() {
     if(next==='C01') setIntroStep(0)
     if (next === 'C06' && !id) id = selectedMovie.id
     if (next === 'C08' && !id) id = selectedEvent.id
-    if (['C11','C12','C13','C14','C15','C16','C17'].includes(next)) {
+    if (['C11','C12','C13','C14','C15','C16','C17', 'C18', 'C19', 'C20', 'C21', 'C22', 'C23', 'C24', 'C25'].includes(next)) {
       const item = [...ILLUSTRATIVE_MOVIES,...ILLUSTRATIVE_EVENTS].find(it=>it.id===id)
         ?? (next==='C14' ? ILLUSTRATIVE_EVENTS[0] : ILLUSTRATIVE_MOVIES[0])
       id = item.id
@@ -212,6 +214,11 @@ export function App() {
     setActiveScreen(next);
   };
 
+  function browseOffers() {
+    navigate('C18', selectedMovie.id)
+    history.replaceState({...history.state, browse:true}, '')
+  }
+
   // Swiping changes the current URL, keeping Back tied to the original list.
   const swipeDetail = (item:CatalogMovie|CatalogEvent) => {
     const focusSkip=document.activeElement?.matches('.film-skip:focus-visible')
@@ -227,6 +234,7 @@ export function App() {
     else navigate(fallback, '', true)
   }
   const handleReset = () => {
+    resetCheckout()
     setIntroStep(0)
     try { localStorage.removeItem('hunt.city') } catch { /* session only */ }
     navigate('C04', '', true)
@@ -263,7 +271,7 @@ export function App() {
   };
 
   const showBottomTabs = TAB_SCREENS.has(activeScreen);
-  const darkSplashStatusBar = (activeScreen === 'C01' && previewState === 'loading') || activeScreen === 'C06' || activeScreen === 'C02';
+  const darkSplashStatusBar = (activeScreen === 'C01' && previewState === 'loading') || activeScreen === 'C06';
 
   const Frame = !showInspector ? MobileFrame : AndroidPhoneFrame
   return (
@@ -394,7 +402,7 @@ export function App() {
                         setSelectedEvent(ev);
                         navigate('C08', ev.id);
                       }}
-                      onOpenOffersGate={() => setGatePrompt(GATE_PROMPTS.offers)}
+                      onOpenOffersGate={browseOffers}
                     />
                   )}
                   {activeScreen === 'C05' && (
@@ -417,7 +425,7 @@ export function App() {
                       reducedMotion={reducedMotion}
                       onBack={() => back('C05')}
                       onBookTickets={() => navigate('C11',selectedMovie.id)}
-                      onOpenOffersGate={() => setGatePrompt(GATE_PROMPTS.offers)}
+                      onOpenOffersGate={browseOffers}
                     />
                   )}
                   {activeScreen === 'C07' && (
@@ -484,7 +492,7 @@ export function App() {
                       }}
                     />
                   )}
-                  {(activeScreen==='C15'||activeScreen==='C16'||activeScreen==='C17') && (
+                  {(activeScreen==='C15'||activeScreen==='C16') && (
                     <FoodFlow screen={activeScreen} item={bookingItem} key={bookingItem.id+activeScreen}
                       state={previewState} reset={()=>setPreviewState('default')}
                       done={()=>navigate('C04')}
@@ -493,8 +501,23 @@ export function App() {
                         history.replaceState({...history.state,draft},'')
                       }}/>
                   )}
+                  {isCheckout(activeScreen) && (
+                    <Checkout key={bookingItem.id+activeScreen} screen={activeScreen}
+                      item={bookingItem} state={previewState} reset={()=>setPreviewState('default')}
+                      phone={authenticatedPhone} authenticate={setAuthenticatedPhone}
+                      leave={()=>back('C04')}
+                      go={(screen,extra={},replace=false)=>{
+                        navigate(screen,screen==='C04'?'':bookingItem.id,replace)
+                        history.replaceState({...history.state,...extra},'')
+                      }} />
+                  )}
                   {activeScreen === 'C10' && (
-                    <ProfileScreen onShow={s=>{
+                    <ProfileScreen recent={latestBooking()?.order} onRecent={()=>{
+                       const last=latestBooking()
+                       if(!last)return
+                       navigate(last.order.status==='success'?'C21':'C20',last.itemId)
+                       history.replaceState({...history.state,draft:last.order.draft},'')
+                     }} onShow={s=>{
                         if(s.kind==='movie'){setSelectedMovie(s);navigate('C06',s.id)}
                         else {setSelectedEvent(s);navigate('C08',s.id)}
                       }} onTour={()=>{setIntroStep(0);navigate('C01')}}
@@ -508,7 +531,7 @@ export function App() {
                         setAuthenticatedPhone(null);
                         navigate('C01');
                       }}
-                      onOpenGate={(kind) => setGatePrompt(GATE_PROMPTS[kind])}
+                      onOpenGate={kind=>kind==='wallet'?navigate('C22',bookingItem.id):kind==='offers'?browseOffers():setGatePrompt(GATE_PROMPTS[kind])}
                     />
                   )}
                 </motion.div>

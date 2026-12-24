@@ -1,5 +1,7 @@
 import type { City, UIPreviewState } from '../../types/huntmyshow'
 interface ProfileScreenProps {
+  recent?:{status:string;ref:string}
+  onRecent:()=>void
   city: City;
   authenticatedPhone: string | null;
   previewState: UIPreviewState;
@@ -28,6 +30,9 @@ export function ProfileScreen(p:ProfileScreenProps){
       <img src={admission} alt=""/>
       <i aria-hidden="true"/>
     </button>
+    {p.recent&&<button className="m-link" onClick={p.onRecent}>
+       <ArrowUpRight size={18}/>{p.recent.status==='success'?'Last booking':'Check payment'} · {p.recent.ref}<ChevronRight size={17}/>
+    </button>}
     <Saved open={p.onShow}/>
     <Heading>Benefits</Heading>
     {([['wallet','Wallet',Wallet],['gifts','Gifts & transfers',Gift],['offers','Offers & coupons',Tag],['help','Help & support',CircleHelp],['legal','Terms & privacy',FileText]] as const).map(([key,title,Icon])=><div key={key}>

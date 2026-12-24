@@ -17,18 +17,6 @@
 .hms-scene[data-screen=C03]>.bg-white,.hms-scene[data-screen=C02]>.bg-white {background:transparent}
 .hms-scene :is(.m2,.booking){--line:#c6e4d3;--muted:#3d554b}
 .hms-scene[data-screen=C01]>.text-white {background:var(--hms-night)}
-.hms-scene .welcome .reel-art img {mix-blend-mode:multiply}
-.auth-sky {background:#042c23}
-.auth-sky header>button,.auth-sky header>button:hover {background:#ffffff22;color:white}
-.auth-body {background:linear-gradient(#e1f8eb,#f4fff8 65%,#fff);padding-top:0}
-.auth-body>* {flex:none}
-.auth-show {background:radial-gradient(ellipse at 50% 87%,#40e798,#04764e 42%,#042c23 80%);margin:0 -20px 17px;position:relative;padding-bottom:42px}
-.auth-show::after {content:'';position:absolute;inset:auto 0 0;height:30px;border-radius:32px 32px 0 0;background:#e1f8eb}
-.auth-art {width:90%;max-height:184px;display:block;margin:auto}
-@media(prefers-reduced-motion:no-preference) {
- .hms-scene[data-still=false] .auth-art {animation:auth-float 3.5s ease-in-out alternate 2}
- @keyframes auth-float {to {transform:translateY(-6px) rotate(-1deg)}}
-}
 .hms-scene .m-search {background:linear-gradient(#caf5dc,#e8f9f0)}
 .hms-scene .m-finder,.hms-scene .m-suggest button,.hms-scene .m-filters>button:not(.m-clear,[aria-pressed=true]),
 .hms-scene .booking .filters button,.hms-scene .booking header button,.hms-scene .booking .dates button:not([aria-pressed=true]),

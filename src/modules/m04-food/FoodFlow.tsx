@@ -230,7 +230,7 @@ export function FoodFlow({item,screen,state,reset,next,done}:Props){
       </div>
       {!expired&&(!summary||!problem)&&<footer className="food-footer">
         {summary?<div className="line"><div><small>Demo total</small><b>{money(due)}</b></div>
-          <button className="action" onClick={()=>setConfirm('end')}>Continue <ArrowRight size={17}/></button></div>:
+          <button className="action" onClick={()=>go('C17')}>Continue <ArrowRight size={17}/></button></div>:
         <>{!!count&&!problem&&<div className="line running"><span>Food subtotal · {count} item{count===1?'':'s'}</span><strong aria-live="polite">{money(subtotal)}</strong></div>}
           <div className="line">{skipButton}
           {!!count&&!problem&&<button className="action" disabled={blocked} onClick={()=>go(cart?'C17':'C16')}>{cart?'Review booking':'View cart'} <ArrowRight size={16}/></button>}</div></>}

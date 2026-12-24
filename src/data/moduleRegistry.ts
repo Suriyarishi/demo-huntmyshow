@@ -21,15 +21,14 @@ export const MODULE_REGISTRY: ModuleRegistryItem[] = [
   { id: 'M1', title: 'Onboarding, Auth & City', screensRange: 'C01–C03', unlocked: true },
   { id: 'M2', title: 'Home, Discovery, Search & Profile', screensRange: 'C04–C10', unlocked: true },
   { id: 'M3', title: 'Show/Slot, Qty, Seat Map & GA', screensRange: 'C11–C14', unlocked: true },
-  { id: 'M4', title: 'Cafeteria Food & Summary', screensRange: 'C15–C17', unlocked: true },
-  { id: 'M5', title: 'Offers, Checkout & Reward', screensRange: 'C18–C21, C25', unlocked: false },
-  { id: 'M6', title: 'Hunt Wallet System', screensRange: 'C22–C24', unlocked: false },
-  { id: 'M7', title: '3D Ticket, Punch & Gifting', screensRange: 'C26–C30', unlocked: false },
-  { id: 'M8', title: 'Directions, Cab, Refunds & Help', screensRange: 'C31–C34', unlocked: false },
+  { id: 'M4', title: 'Cafeteria Food', screensRange: 'C15–C16', unlocked: true },
+  { id: 'M5', title: 'Summary, Offers, Wallet & Checkout', screensRange: 'C17–C25', unlocked: true },
+  { id: 'M6', title: 'Tickets, Gifting, Bookings & Help', screensRange: 'C26–C32', unlocked: false },
+  { id: 'M7', title: 'Directions & Cab', screensRange: 'C33–C34', unlocked: false },
 ];
 
 export const SCREEN_META: Record<
-  'C01' | 'C02' | 'C03' | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10' | 'C11' | 'C12' | 'C13' | 'C14' | 'C15' | 'C16' | 'C17',
+  'C01' | 'C02' | 'C03' | 'C04' | 'C05' | 'C06' | 'C07' | 'C08' | 'C09' | 'C10' | 'C11' | 'C12' | 'C13' | 'C14' | 'C15' | 'C16' | 'C17' | 'C18' | 'C19' | 'C20' | 'C21' | 'C22' | 'C23' | 'C24' | 'C25',
   ScreenInspectorMeta
 > = {
   C15: {
@@ -47,11 +46,67 @@ export const SCREEN_META: Record<
     benchmarkNote: 'Sample menu, pricing and pickup instructions.',
   },
   C17: {
-    id: 'C17', moduleId: 'M4', title: 'Booking Summary',
-    shortDesc: 'Keep the booking, pickup and costs visible together.',
+    id: 'C17', moduleId: 'M5', title: 'Booking Summary',
+    shortDesc: 'Review every cost before paying.',
     availableStates: ['default', 'loading', 'error', 'expired'],
-    uxLaws: [{ law: 'Recognition over recall', applied: 'Keep the booking, pickup and costs visible together.' }],
-    benchmarkNote: 'Sample menu, pricing and pickup instructions.',
+    uxLaws: [{ law: 'Recognition over recall', applied: 'Review every cost before paying.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
+  },
+  C18: {
+    id: 'C18', moduleId: 'M5', title: 'Offers & Coupons',
+    shortDesc: 'Show the actual saving and the reason a code is unavailable.',
+    availableStates: ['default', 'applied', 'empty', 'expired', 'error'],
+    uxLaws: [{ law: 'Visibility', applied: 'Show the actual saving and the reason a code is unavailable.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
+  },
+  C19: {
+    id: 'C19', moduleId: 'M5', title: 'Checkout',
+    shortDesc: 'Confirm the contact, total and payment method in one place.',
+    availableStates: ['default', 'loading', 'error', 'expired'],
+    uxLaws: [{ law: 'Progressive disclosure', applied: 'Confirm the contact, total and payment method in one place.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
+  },
+  C20: {
+    id: 'C20', moduleId: 'M5', title: 'Payment Status',
+    shortDesc: 'Keep the reference visible and block repeat payments while verifying.',
+    availableStates: ['default', 'pending', 'received', 'success', 'failed', 'cancelled', 'expired'],
+    uxLaws: [{ law: 'Error prevention', applied: 'Keep the reference visible and block repeat payments while verifying.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
+  },
+  C21: {
+    id: 'C21', moduleId: 'M5', title: 'Booking Confirmed',
+    shortDesc: 'Keep admission, pickup and next steps together.',
+    availableStates: ['default', 'loading', 'error'],
+    uxLaws: [{ law: 'Peak-end rule', applied: 'Keep admission, pickup and next steps together.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
+  },
+  C22: {
+    id: 'C22', moduleId: 'M5', title: 'Hunt Wallet',
+    shortDesc: 'Separate spendable money from promotional credit.',
+    availableStates: ['default', 'empty', 'loading', 'error'],
+    uxLaws: [{ law: 'Mental models', applied: 'Separate spendable money from promotional credit.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
+  },
+  C23: {
+    id: 'C23', moduleId: 'M5', title: 'Add Money',
+    shortDesc: 'Review the top-up separately from the purchase.',
+    availableStates: ['default', 'pending', 'success', 'failed'],
+    uxLaws: [{ law: 'Error prevention', applied: 'Review the top-up separately from the purchase.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
+  },
+  C24: {
+    id: 'C24', moduleId: 'M5', title: 'Wallet Payment',
+    shortDesc: 'Show the exact shortfall and balance after purchase.',
+    availableStates: ['default', 'insufficient', 'expired'],
+    uxLaws: [{ law: 'Cognitive load', applied: 'Show the exact shortfall and balance after purchase.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
+  },
+  C25: {
+    id: 'C25', moduleId: 'M5', title: 'Your Reward',
+    shortDesc: 'Keep validity and redemption terms close to the code.',
+    availableStates: ['default', 'used', 'expired'],
+    uxLaws: [{ law: 'Recognition over recall', applied: 'Keep validity and redemption terms close to the code.' }],
+    benchmarkNote: 'Demo transactions only. Prices and policies are illustrative.',
   },
   C11: {
     id: 'C11', moduleId: 'M3', title: 'Showtimes & Slots',
@@ -97,15 +152,15 @@ export const SCREEN_META: Record<
   C02: {
     id: 'C02',
     moduleId: 'M1',
-    title: 'Mobile & OTP Sign-Up',
+    title: 'Sign in or sign up',
     shortDesc: 'Indian +91 input, 6-box chunked OTP, paste support, resend timer, invalid/expired errors, and checkout gate.',
     availableStates: ['default', 'loading', 'error', 'expired'],
     uxLaws: [
       { law: 'Miller’s Law', applied: '6 individual OTP digit cells make memorization and scanning effortless.' },
       { law: 'Postel’s Law', applied: 'Accepts pasted OTP strings and strips spaces/dashes automatically.' },
-      { law: 'Fitts’s Law', applied: '52px sticky thumb-zone button with 48dp minimum touch targets.' },
+      { law: 'Fitts’s Law', applied: 'The main action sits beside its input group and stays within reach.' },
     ],
-    benchmarkNote: 'Matched frosted Hunt Green glass shield render; sample OTP 123456 with zero real SMS.',
+    benchmarkNote: 'Cinema entry and ticket envelope illustrations. One mobile flow for sign-in and sign-up. Demo OTP 123456.',
   },
   C03: {
     id: 'C03',
